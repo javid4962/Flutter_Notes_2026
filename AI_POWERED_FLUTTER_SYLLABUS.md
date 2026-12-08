@@ -6,12 +6,18 @@ A complete teaching roadmap for instructors and learners delivering or studying 
 
 ## Course Overview
 
-- **Goal**: Take learners from Flutter UI & architecture foundations to building, securing, testing, and shipping **production AI-powered mobile applications** (Streaming Chat, Structured JSON Extraction, Tool-Calling Agents, Multimodal Vision & Voice, RAG, On-Device ML, and CI/CD).
-- **Recommended Teaching Track**:
-  0. **Course Kickoff**: Module [`00`](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md) (AI vs ML vs GenAI, AI technologies, Mobile Approaches & Frameworks, Why Flutter, Visual Flutter Architecture)
-  1. **Foundation Track**: Modules `01`–`26` (Flutter UI, Layouts, Navigation, Forms, Theming, Animations, Accessibility, i18n)
-  2. **App Engineering & Backend Track**: Modules `27`–`40` (Dart 3, `go_router`, Riverpod/Bloc, Dio APIs, Drift Offline DB, Firebase/Supabase/Serverpod, Testing, Security, CI/CD)
-  3. **AI-Powered Mobile App Track**: Modules `41`–`45` (Core AI Focus)
+- **Goal**: Train students to develop modern cross-platform mobile applications using **Flutter and Dart** while integrating **AI technologies** (Streaming Chat, Structured JSON Extraction, Tool-Calling Agents, Multimodal Vision & Voice, RAG, On-Device ML, and CI/CD).
+- **10-Stage Course Roadmap**:
+  1. Programming Fundamentals ([00](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md))
+  2. Dart Programming Language ([00](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md), [27](27-Dart_Essentials_for_Flutter/Readme.md))
+  3. Flutter Fundamentals ([01](01-Flutter_SDK_Setup/Readme.md)–[26](26-Internationalization/Readme.md))
+  4. State Management and Application Architecture ([28](28-Navigation_and_Deep_Linking/Readme.md), [29](29-State_Management/Readme.md), [33](33-Architecture_and_Monorepos/Readme.md))
+  5. Back-end and API Integration ([30](30-Networking_and_APIs/Readme.md), [32](32-Backend_Integration_Firebase_Supabase_Custom/Readme.md))
+  6. Database and Cloud Integration ([31](31-Local_Storage_and_Offline_Sync/Readme.md), [32](32-Backend_Integration_Firebase_Supabase_Custom/Readme.md))
+  7. Advanced Mobile Application Development ([34](34-Device_Hardware_and_Platform_Channels/Readme.md), [35](35-Payments_Analytics_and_Auth_Flows/Readme.md), [37](37-Performance_Isolates_and_Rendering/Readme.md), [39](39-Web_Desktop_and_Embedded/Readme.md))
+  8. Artificial Intelligence and Machine Learning Fundamentals ([00](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md), [41](41-AI_Foundations_and_LLM_Integration/Readme.md), [44](44-OnDevice_AI_and_ML_in_Flutter/Readme.md))
+  9. AI Integration with Flutter ([41](41-AI_Foundations_and_LLM_Integration/Readme.md)–[45](45-AI_Production_Guardrails_and_Capstone/Readme.md))
+  10. Deployment and Professional Development ([36](36-Testing_and_QA/Readme.md), [38](38-App_Security_and_Hardening/Readme.md), [40](40-Flavors_CICD_and_Deployment/Readme.md))
 
 ---
 

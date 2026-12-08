@@ -24,7 +24,7 @@ A structured, beginner-to-production Flutter learning guide covering core Flutte
 ### Part 1: Foundations & Core Architecture
 | # | Module | Key Topics Covered |
 | --- | --- | --- |
-| 00 | [Course Introduction: AI, Mobile & Flutter Architecture](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md) | What is AI & AI Technologies, Mobile App Approaches, Framework Differences (Flutter vs React Native vs Native vs KMP vs Ionic), Why Flutter, Flutter 3-Layer Architecture, JIT/AOT, Frame Pipeline & Visual Diagrams |
+| 00 | [Course Introduction: AI, Mobile & Flutter Architecture](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md) | 10-Stage Course Roadmap, What is AI & Mobile App Dev, 5 Development Approaches, Cross-Platform Frameworks & Student Portal Code Comparison (Flutter vs React Native vs .NET MAUI), Flutter Architecture Visualizations, Programming & Dart Fundamentals |
 | 01 | [Flutter SDK Setup](01-Flutter_SDK_Setup/Readme.md) | Flutter SDK (Windows/macOS/Linux), `flutter doctor`, Emulators & Physical Devices, IDE setup, FVM, CLI commands, First Run |
 | 02 | [Project Anatomy](02-Project_Anatomy/Readme.md) | Folder structure, `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml`, `main()`, `runApp()`, `lib/` organization, Assets & Fonts |
 | 03 | [App Entry & MaterialApp](03-App_entry&MaterialApp/Readme.md) | `MaterialApp`, `Scaffold`, `AppBar`, `body`, `title`, `debugShowCheckedModeBanner`, `routes`, `initialRoute`, `onUnknownRoute` |
