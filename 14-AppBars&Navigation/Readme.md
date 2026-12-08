@@ -188,7 +188,29 @@ class _BottomNavExampleState extends State<BottomNavExample> {
 | `onTap`               | Called when item is tapped |
 | `selectedItemColor`   | Selected item color        |
 | `unselectedItemColor` | Unselected item color      |
-| `type`                | Fixed or shifting behavior |
+| `showUnselectedLabels`| Show/hide inactive labels  |
+| `type`                | `fixed` or `shifting` behavior |
+
+### Important Note: `BottomNavigationBarType.fixed` vs `.shifting`
+
+When you add **4 or more items**, `BottomNavigationBar` automatically switches to `BottomNavigationBarType.shifting` (white background, hidden unselected labels). To keep a consistent color and always show all labels, explicitly set `type: BottomNavigationBarType.fixed`:
+
+```dart
+BottomNavigationBar(
+  type: BottomNavigationBarType.fixed,
+  currentIndex: selectedIndex,
+  selectedItemColor: Colors.indigo,
+  unselectedItemColor: Colors.grey,
+  showUnselectedLabels: true,
+  onTap: onItemTapped,
+  items: const [
+    BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+    BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+    BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Cart'),
+    BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+  ],
+)
+```
 
 ---
 
@@ -374,14 +396,35 @@ class _NavigationRailExampleState extends State<NavigationRailExample> {
 
 ## When to Use `NavigationRail`
 
-Use it for:
+Use it for wide viewports (tablets, desktop, web dashboards).
 
-```txt
-Tablet landscape layout
-Desktop app
-Flutter web dashboard
-Admin panel
-Large-screen responsive layout
+### `NavigationRail` Properties: `extended`, `labelType`, `leading`, and `trailing`
+
+```dart
+NavigationRail(
+  selectedIndex: selectedIndex,
+  extended: MediaQuery.sizeOf(context).width >= 1000, // Expands rail into full sidebar
+  labelType: NavigationRailLabelType.none, // Must be .none when extended is true
+  leading: FloatingActionButton(
+    elevation: 0,
+    onPressed: () {},
+    child: const Icon(Icons.add),
+  ),
+  trailing: const Expanded(
+    child: Align(
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: 16),
+        child: Icon(Icons.logout),
+      ),
+    ),
+  ),
+  onDestinationSelected: (index) => setState(() => selectedIndex = index),
+  destinations: const [
+    NavigationRailDestination(icon: Icon(Icons.home), label: Text('Home')),
+    NavigationRailDestination(icon: Icon(Icons.settings), label: Text('Settings')),
+  ],
+)
 ```
 
 Common adaptive rule:
@@ -389,7 +432,7 @@ Common adaptive rule:
 ```txt
 Mobile portrait       → NavigationBar / BottomNavigationBar
 Tablet/Desktop width  → NavigationRail
-Large desktop layout  → NavigationRail or permanent side menu
+Large desktop layout  → NavigationRail(extended: true) or NavigationDrawer
 ```
 
 ---
@@ -490,6 +533,29 @@ ListTile(
   onTap: () {
     Navigator.pop(context);
   },
+)
+```
+
+### Opening Drawer Programmatically & Material 3 `NavigationDrawer`
+
+You can open a drawer from any button using `Scaffold.of(context).openDrawer()` (or `GlobalKey<ScaffoldState>`), and use `UserAccountsDrawerHeader` or Material 3's `NavigationDrawer`:
+
+```dart
+NavigationDrawer(
+  selectedIndex: selectedIndex,
+  onDestinationSelected: (index) {
+    setState(() => selectedIndex = index);
+    Navigator.pop(context);
+  },
+  children: const [
+    UserAccountsDrawerHeader(
+      accountName: Text('Javid'),
+      accountEmail: Text('javid@example.com'),
+      currentAccountPicture: CircleAvatar(child: Text('J')),
+    ),
+    NavigationDrawerDestination(icon: Icon(Icons.home), label: Text('Home')),
+    NavigationDrawerDestination(icon: Icon(Icons.settings), label: Text('Settings')),
+  ],
 )
 ```
 
@@ -615,6 +681,63 @@ Use `isScrollable: true` when there are many tabs.
 
 ---
 
+## Explicit `TabController` (Programmatic Tab Switching)
+
+When you want to switch tabs from a button or listen to tab changes, create a `TabController` with `SingleTickerProviderStateMixin`:
+
+```dart
+class CustomTabControllerExample extends StatefulWidget {
+  const CustomTabControllerExample({super.key});
+
+  @override
+  State<CustomTabControllerExample> createState() => _CustomTabControllerExampleState();
+}
+
+class _CustomTabControllerExampleState extends State<CustomTabControllerExample>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('TabController'),
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: const [Tab(text: 'All'), Tab(text: 'Active'), Tab(text: 'Done')],
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabController,
+        children: const [
+          Center(child: Text('All Tasks')),
+          Center(child: Text('Active Tasks')),
+          Center(child: Text('Done Tasks')),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _tabController.animateTo(2), // Jump programmatically to "Done"
+        child: const Icon(Icons.done_all),
+      ),
+    );
+  }
+}
+```
+
+---
+
 # 8. `FloatingActionButton`
 
 ## What is `FloatingActionButton`?
@@ -687,6 +810,37 @@ Scan QR
 ```
 
 Avoid using FAB for secondary actions like settings, help, or logout.
+
+## FAB Variants & Docked `BottomAppBar`
+
+```dart
+// 1. Small FAB
+FloatingActionButton.small(onPressed: () {}, child: const Icon(Icons.edit))
+
+// 2. Large FAB
+FloatingActionButton.large(onPressed: () {}, child: const Icon(Icons.add))
+
+// 3. Center-docked FAB with notched BottomAppBar
+Scaffold(
+  floatingActionButton: FloatingActionButton(
+    onPressed: () {},
+    child: const Icon(Icons.add),
+  ),
+  floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+  bottomNavigationBar: BottomAppBar(
+    shape: const CircularNotchedRectangle(),
+    notchMargin: 8,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        IconButton(icon: const Icon(Icons.home), onPressed: () {}),
+        const SizedBox(width: 48),
+        IconButton(icon: const Icon(Icons.person), onPressed: () {}),
+      ],
+    ),
+  ),
+)
+```
 
 ---
 
@@ -1161,11 +1315,11 @@ Scaffold(
 
 This structure is common in e-commerce apps, doctor apps, admin dashboards, food delivery apps, learning apps, and service-based Flutter applications.
 
-[1]: https://api.flutter.dev/flutter/material/Scaffold-class.html?utm_source=chatgpt.com "Scaffold class - material library - Dart API"
-[2]: https://api.flutter.dev/flutter/material/AppBar-class.html?utm_source=chatgpt.com "AppBar class - material library - Dart API"
-[3]: https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html?utm_source=chatgpt.com "BottomNavigationBar class - material library - Dart API"
-[4]: https://api.flutter.dev/flutter/material/NavigationBar-class.html?utm_source=chatgpt.com "NavigationBar class - material library - Dart API"
-[5]: https://api.flutter.dev/flutter/material/NavigationRail-class.html?utm_source=chatgpt.com "NavigationRail class - material library - Dart API"
-[6]: https://api.flutter.dev/flutter/material/Drawer-class.html?utm_source=chatgpt.com "Drawer class - material library - Dart API"
-[7]: https://api.flutter.dev/flutter/material/TabBar-class.html?utm_source=chatgpt.com "TabBar class - material library - Dart API"
-[8]: https://api.flutter.dev/flutter/material/FloatingActionButton-class.html?utm_source=chatgpt.com "FloatingActionButton class - material library - Dart API"
+[1]: https://api.flutter.dev/flutter/material/Scaffold-class.html "Scaffold class - material library - Dart API"
+[2]: https://api.flutter.dev/flutter/material/AppBar-class.html "AppBar class - material library - Dart API"
+[3]: https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html "BottomNavigationBar class - material library - Dart API"
+[4]: https://api.flutter.dev/flutter/material/NavigationBar-class.html "NavigationBar class - material library - Dart API"
+[5]: https://api.flutter.dev/flutter/material/NavigationRail-class.html "NavigationRail class - material library - Dart API"
+[6]: https://api.flutter.dev/flutter/material/Drawer-class.html "Drawer class - material library - Dart API"
+[7]: https://api.flutter.dev/flutter/material/TabBar-class.html "TabBar class - material library - Dart API"
+[8]: https://api.flutter.dev/flutter/material/FloatingActionButton-class.html "FloatingActionButton class - material library - Dart API"

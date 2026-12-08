@@ -427,6 +427,54 @@ Stack-based UI movement
 | `AnimatedSwitcher`   | Switching child widgets                  |
 | `AnimatedCrossFade`  | Cross-fading between two widgets         |
 
+### Examples of Additional Implicit Animations
+
+#### `AnimatedAlign` & `AnimatedPadding`
+
+```dart
+AnimatedAlign(
+  alignment: isRight ? Alignment.centerRight : Alignment.centerLeft,
+  duration: const Duration(milliseconds: 350),
+  curve: Curves.easeOut,
+  child: const Icon(Icons.directions_run, size: 36),
+)
+
+AnimatedPadding(
+  padding: EdgeInsets.all(isExpanded ? 24 : 8),
+  duration: const Duration(milliseconds: 300),
+  child: const Text('Smooth padding change'),
+)
+```
+
+#### `AnimatedSwitcher` (Remember to Provide Distinct `Key`s!)
+
+`AnimatedSwitcher` animates between old and new children. When the widget type stays the same (e.g. `Text` → `Text`), give each child a `ValueKey` so Flutter detects the change:
+
+```dart
+AnimatedSwitcher(
+  duration: const Duration(milliseconds: 300),
+  transitionBuilder: (child, animation) =>
+      ScaleTransition(scale: animation, child: child),
+  child: Text(
+    '$count',
+    key: ValueKey<int>(count),
+    style: const TextStyle(fontSize: 32),
+  ),
+)
+```
+
+#### `AnimatedCrossFade`
+
+```dart
+AnimatedCrossFade(
+  firstChild: const Text('Loading...'),
+  secondChild: const Text('Loaded!'),
+  crossFadeState:
+      isLoaded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+  duration: const Duration(milliseconds: 400),
+)
+```
+
 ---
 
 # 8. `TweenAnimationBuilder`
@@ -792,6 +840,21 @@ class _MyWidgetState extends State<MyWidget>
 }
 ```
 
+### `TickerProviderStateMixin` & `addStatusListener`
+
+- Use **`TickerProviderStateMixin`** (instead of `SingleTickerProviderStateMixin`) whenever one `State` creates **2 or more** `AnimationController`s.
+- Use **`addStatusListener`** to react when an animation finishes (`completed`) or returns to start (`dismissed`), e.g. to auto-reverse or loop:
+
+```dart
+controller.addStatusListener((status) {
+  if (status == AnimationStatus.completed) {
+    controller.reverse();
+  } else if (status == AnimationStatus.dismissed) {
+    controller.forward();
+  }
+});
+```
+
 ---
 
 # 12. `Tween`
@@ -1103,6 +1166,38 @@ FadeTransition(
     ),
   ),
 )
+```
+
+### Staggered Animations Using `Interval` & `AnimatedWidget`
+
+Use `Interval(start, end)` inside `CurvedAnimation` so different properties animate during different slices of the same `0.0 → 1.0` timeline:
+
+```dart
+// Fade runs from 0% to 50% of duration; scale runs from 40% to 100%
+fadeAnimation = Tween<double>(begin: 0, end: 1).animate(
+  CurvedAnimation(parent: controller, curve: const Interval(0.0, 0.5)),
+);
+scaleAnimation = Tween<double>(begin: 0.5, end: 1).animate(
+  CurvedAnimation(parent: controller, curve: const Interval(0.4, 1.0, curve: Curves.easeOutBack)),
+);
+```
+
+And you can extract clean reusable animated widgets by subclassing **`AnimatedWidget`**:
+
+```dart
+class PulsingLogo extends AnimatedWidget {
+  const PulsingLogo({super.key, required Animation<double> scale})
+      : super(listenable: scale);
+
+  @override
+  Widget build(BuildContext context) {
+    final animation = listenable as Animation<double>;
+    return Transform.scale(
+      scale: animation.value,
+      child: const FlutterLogo(size: 80),
+    );
+  }
+}
 ```
 
 ---
@@ -1773,14 +1868,14 @@ Rive                → interactive illustrations and animated characters
 
 Animations should improve user experience, not distract the user. Keep them smooth, meaningful, and consistent.
 
-[1]: https://docs.flutter.dev/learn/pathway/tutorial/implicit-animations?utm_source=chatgpt.com "Simple animations"
-[2]: https://api.flutter.dev/flutter/widgets/Positioned-class.html?utm_source=chatgpt.com "Positioned class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html?utm_source=chatgpt.com "TweenAnimationBuilder class - widgets library - Dart API"
-[4]: https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder/child.html?utm_source=chatgpt.com "child property - TweenAnimationBuilder class"
-[5]: https://api.flutter.dev/flutter/widgets/Hero-class.html?utm_source=chatgpt.com "Hero class - widgets library - Dart API"
-[6]: https://api.flutter.dev/flutter/widgets/Hero/tag.html?utm_source=chatgpt.com "tag property - Hero class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/animation/AnimationController-class.html?utm_source=chatgpt.com "AnimationController class - animation library - Dart API"
-[8]: https://api.flutter.dev/flutter/animation/Tween-class.html?utm_source=chatgpt.com "Tween class - animation library - Dart API"
-[9]: https://api.flutter.dev/flutter/animation/CurvedAnimation-class.html?utm_source=chatgpt.com "CurvedAnimation class - animation library - Dart API"
-[10]: https://pub.dev/packages/lottie?utm_source=chatgpt.com "lottie | Flutter package"
-[11]: https://pub.dev/packages/rive?utm_source=chatgpt.com "rive | Flutter package"
+[1]: https://docs.flutter.dev/learn/pathway/tutorial/implicit-animations "Simple animations"
+[2]: https://api.flutter.dev/flutter/widgets/Positioned-class.html "Positioned class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html "TweenAnimationBuilder class - widgets library - Dart API"
+[4]: https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder/child.html "child property - TweenAnimationBuilder class"
+[5]: https://api.flutter.dev/flutter/widgets/Hero-class.html "Hero class - widgets library - Dart API"
+[6]: https://api.flutter.dev/flutter/widgets/Hero/tag.html "tag property - Hero class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/animation/AnimationController-class.html "AnimationController class - animation library - Dart API"
+[8]: https://api.flutter.dev/flutter/animation/Tween-class.html "Tween class - animation library - Dart API"
+[9]: https://api.flutter.dev/flutter/animation/CurvedAnimation-class.html "CurvedAnimation class - animation library - Dart API"
+[10]: https://pub.dev/packages/lottie "lottie | Flutter package"
+[11]: https://pub.dev/packages/rive "rive | Flutter package"

@@ -1132,6 +1132,70 @@ class CupertinoTabExample extends StatelessWidget {
 
 ---
 
+# 20.5 More Cupertino Widgets (`CupertinoSlider`, `CupertinoActivityIndicator`, `CupertinoActionSheet`, `CupertinoPicker`)
+
+```dart
+// 1. CupertinoSlider
+CupertinoSlider(
+  value: 0.5,
+  onChanged: (v) {},
+)
+
+// 2. CupertinoActivityIndicator (iOS spinner)
+const CupertinoActivityIndicator(radius: 14)
+
+// 3. CupertinoActionSheet (iOS bottom action sheet)
+void openCupertinoSheet(BuildContext context) {
+  showCupertinoModalPopup(
+    context: context,
+    builder: (context) => CupertinoActionSheet(
+      title: const Text('Photo Options'),
+      actions: [
+        CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Choose from Library'),
+        ),
+        CupertinoActionSheetAction(
+          isDestructiveAction: true,
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Delete Photo'),
+        ),
+      ],
+      cancelButton: CupertinoActionSheetAction(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancel'),
+      ),
+    ),
+  );
+}
+
+// 4. CupertinoPicker (iOS wheel picker)
+SizedBox(
+  height: 150,
+  child: CupertinoPicker(
+    itemExtent: 36,
+    onSelectedItemChanged: (index) => debugPrint('Picked index: $index'),
+    children: const [
+      Center(child: Text('Small')),
+      Center(child: Text('Medium')),
+      Center(child: Text('Large')),
+    ],
+  ),
+)
+```
+
+### Built-In `.adaptive` Constructors
+
+Flutter also provides `.adaptive` constructors that automatically render Material on Android/Web/Windows and Cupertino on iOS/macOS without manual `Platform.isIOS` checks:
+
+```dart
+Switch.adaptive(value: true, onChanged: (v) {})
+Slider.adaptive(value: 0.4, onChanged: (v) {})
+const CircularProgressIndicator.adaptive()
+```
+
+---
+
 # 21. `MaterialApp` vs `CupertinoApp`
 
 | Feature         | `MaterialApp`                        | `CupertinoApp`           |
@@ -1767,7 +1831,7 @@ This gives a clean, modern, maintainable theme system for Flutter applications.
 [2]: https://api.flutter.dev/flutter/material/ThemeData-class.html "ThemeData class - material library - Dart API"
 [3]: https://docs.flutter.dev/release/breaking-changes/new-color-scheme-roles "Introduce new ColorScheme roles for Material 3"
 [4]: https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html "ColorScheme.fromSeed constructor - ColorScheme - material library - Dart API"
-[5]: https://api.flutter.dev/flutter/material/NavigationBar-class.html?utm_source=chatgpt.com "NavigationBar class - material library - Dart API"
-[6]: https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html?utm_source=chatgpt.com "BottomNavigationBar class - material library - Dart API"
+[5]: https://api.flutter.dev/flutter/material/NavigationBar-class.html "NavigationBar class - material library - Dart API"
+[6]: https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html "BottomNavigationBar class - material library - Dart API"
 [7]: https://pub.dev/packages/dynamic_color "dynamic_color | Flutter package"
 [8]: https://api.flutter.dev/flutter/cupertino/CupertinoApp-class.html "CupertinoApp class - cupertino library - Dart API"

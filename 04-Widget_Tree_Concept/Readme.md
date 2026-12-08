@@ -82,6 +82,29 @@ How should it behave?
 | Empty space          | `SizedBox`       |
 | Navigation app setup | `MaterialApp`    |
 
+Example combining visible and layout widgets:
+
+```dart
+Scaffold(
+  appBar: AppBar(title: const Text('Widgets Demo')),
+  body: Padding(
+    padding: const EdgeInsets.all(16),
+    child: Column(
+      children: [
+        const Icon(Icons.flutter_dash, size: 48, color: Colors.blue),
+        const SizedBox(height: 12),
+        const Text('Everything is a Widget'),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () {},
+          child: const Text('Tap Me'),
+        ),
+      ],
+    ),
+  ),
+)
+```
+
 ---
 
 ## 2.3 Visible and Invisible Widgets
@@ -747,6 +770,35 @@ Same element location
 New widget: Text('Welcome')
 ```
 
+### `Widget.canUpdate` — How Elements Reuse or Replace Nodes
+
+When `build()` creates a new widget tree, the Element tree checks:
+
+```dart
+Widget.canUpdate(oldWidget, newWidget)
+// returns: oldWidget.runtimeType == newWidget.runtimeType && oldWidget.key == newWidget.key
+```
+
+- **Same `runtimeType` and `key`**: Element stays alive, updates its `widget` reference, and keeps its `State` and `RenderObject` (fast!).
+- **Different `runtimeType` or `key`**: Old element (and its `State`) is deactivated/unmounted, and a new element is created.
+
+```dart
+// Same type (Text -> Text): Element reused, only text content updates
+Text('Count: 0')  // rebuilds to -> Text('Count: 1')
+
+// Different type (Text -> Icon): Element replaced
+isDone ? const Icon(Icons.check) : const Text('Pending')
+```
+
+### Types of Elements and RenderObjectWidgets
+
+| Category | Element Type | Examples |
+| --- | --- | --- |
+| Component widgets | `StatelessElement`, `StatefulElement` | `MyCard`, `CounterScreen` (compose other widgets; no direct `RenderObject`) |
+| Leaf render widgets | `LeafRenderObjectElement` | `RichText`, `RawImage` (no widget children) |
+| Single-child render widgets | `SingleChildRenderObjectElement` | `Padding`, `Align`, `Opacity`, `Transform` |
+| Multi-child render widgets | `MultiChildRenderObjectElement` | `Row`, `Column`, `Stack`, `Wrap` |
+
 ---
 
 # 12. Render Tree
@@ -1276,11 +1328,11 @@ RenderObject draws it.
 
 Once this concept is clear, topics like `BuildContext`, `StatefulWidget`, `setState()`, keys, rebuilds, and performance become much easier to understand.
 
-[1]: https://docs.flutter.dev/ui/layout?utm_source=chatgpt.com "Layouts in Flutter"
-[2]: https://api.flutter.dev/flutter/widgets/Widget-class.html?utm_source=chatgpt.com "Widget class - widgets library - Dart API"
-[3]: https://docs.flutter.dev/ui?utm_source=chatgpt.com "Building user interfaces with Flutter"
-[4]: https://docs.flutter.dev/resources/inside-flutter?utm_source=chatgpt.com "Inside Flutter"
-[5]: https://docs.flutter.dev/learn/pathway/how-flutter-works?utm_source=chatgpt.com "How Flutter works"
-[6]: https://api.flutter.dev/flutter/widgets/Element-class.html?utm_source=chatgpt.com "Element class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/widgets/RenderObjectElement-class.html?utm_source=chatgpt.com "RenderObjectElement class - widgets library - Dart API"
-[8]: https://docs.flutter.dev/resources/architectural-overview?utm_source=chatgpt.com "Flutter architectural overview"
+[1]: https://docs.flutter.dev/ui/layout "Layouts in Flutter"
+[2]: https://api.flutter.dev/flutter/widgets/Widget-class.html "Widget class - widgets library - Dart API"
+[3]: https://docs.flutter.dev/ui "Building user interfaces with Flutter"
+[4]: https://docs.flutter.dev/resources/inside-flutter "Inside Flutter"
+[5]: https://docs.flutter.dev/learn/pathway/how-flutter-works "How Flutter works"
+[6]: https://api.flutter.dev/flutter/widgets/Element-class.html "Element class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/widgets/RenderObjectElement-class.html "RenderObjectElement class - widgets library - Dart API"
+[8]: https://docs.flutter.dev/resources/architectural-overview "Flutter architectural overview"

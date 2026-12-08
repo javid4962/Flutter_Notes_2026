@@ -2,7 +2,7 @@
 
 ## Topics Covered
 
-```txt id="03mmqs"
+```txt
 Semantics widget
 Screen readers
 Contrast
@@ -18,7 +18,7 @@ Accessibility testing
 
 Accessibility means making your app usable for everyone, including users who may have:
 
-```txt id="r0kdyo"
+```txt
 Low vision
 Blindness
 Color blindness
@@ -31,7 +31,7 @@ Screen reader usage
 
 In Flutter, accessibility mainly involves:
 
-```txt id="2gip0w"
+```txt
 Meaningful semantic labels
 Readable colors and contrast
 Scalable text
@@ -53,7 +53,7 @@ Flutter’s accessibility guide recommends testing with TalkBack on Android and 
 
 Simple meaning:
 
-```txt id="ybp1th"
+```txt
 Semantics = extra information for screen readers
 ```
 
@@ -67,7 +67,7 @@ Some widgets are visually clear but not clear to screen readers.
 
 Example:
 
-```dart id="zgn8zg"
+```dart
 IconButton(
   icon: const Icon(Icons.delete),
   onPressed: () {},
@@ -76,13 +76,13 @@ IconButton(
 
 A sighted user can understand the trash icon. But a screen reader user needs a clear label like:
 
-```txt id="b9h3m5"
+```txt
 Delete item
 ```
 
 Better:
 
-```dart id="u7h2yb"
+```dart
 IconButton(
   tooltip: 'Delete item',
   icon: const Icon(Icons.delete),
@@ -92,7 +92,7 @@ IconButton(
 
 Or with explicit semantics:
 
-```dart id="tvhub9"
+```dart
 Semantics(
   label: 'Delete item',
   button: true,
@@ -109,7 +109,7 @@ Semantics(
 
 # 3. Common Semantics Properties
 
-```dart id="nlbhks"
+```dart
 Semantics(
   label: 'Add product to cart',
   hint: 'Double tap to add this product to your cart',
@@ -135,6 +135,44 @@ Semantics(
 
 Flutter’s `SemanticsProperties` contains many state and role properties, including `button`, `checked`, `enabled`, `focusable`, `header`, `hint`, `image`, `label`, `selected`, `textField`, and `toggled`. ([Flutter API Docs][4])
 
+### Examples for State & Live-Update `Semantics` Properties
+
+```dart
+// 1. Custom Toggle / Switch / Checkbox Semantics
+Semantics(
+  label: 'Dark Mode',
+  toggled: isDarkMode,
+  enabled: true,
+  onTap: toggleDarkMode,
+  child: CustomToggleWidget(isOn: isDarkMode),
+)
+
+// 2. Selected Tab / Filter Chip Semantics
+Semantics(
+  label: 'Vegetarian Filter',
+  selected: isSelected,
+  button: true,
+  child: CustomChip(selected: isSelected),
+)
+
+// 3. liveRegion (Screen reader automatically announces dynamic changes like timers or errors)
+Semantics(
+  liveRegion: true,
+  child: Text(errorMessage),
+)
+```
+
+### `BlockSemantics` & `SemanticsService.announce`
+
+- **`BlockSemantics`**: Prevents screen readers from reading widgets behind a custom modal/overlay (`blocking: true`).
+- **`SemanticsService.announce`**: Programmatically triggers a screen reader announcement after an action (e.g., item added to cart):
+
+```dart
+import 'package:flutter/semantics.dart';
+
+SemanticsService.announce('Item added to cart', TextDirection.ltr);
+```
+
 ---
 
 # 4. `label`, `value`, and `hint`
@@ -143,7 +181,7 @@ Flutter’s `SemanticsProperties` contains many state and role properties, inclu
 
 The label describes what the widget is.
 
-```dart id="v3ayyi"
+```dart
 Semantics(
   label: 'Profile photo of Javid',
   image: true,
@@ -159,7 +197,7 @@ Semantics(
 
 The value describes the current value or state.
 
-```dart id="rzwfe8"
+```dart
 Semantics(
   label: 'Volume',
   value: '70 percent',
@@ -176,7 +214,7 @@ Semantics(
 
 The hint describes what happens after the action.
 
-```dart id="0zie82"
+```dart
 Semantics(
   label: 'Checkout',
   hint: 'Double tap to continue to payment',
@@ -198,7 +236,7 @@ A custom card made with `GestureDetector` may not automatically announce itself 
 
 ## Not Accessible Enough
 
-```dart id="5b9gqo"
+```dart
 GestureDetector(
   onTap: () {},
   child: Card(
@@ -219,7 +257,7 @@ A screen reader may read separate parts, but the complete action may not be clea
 
 ## Better Accessible Version
 
-```dart id="3rmem8"
+```dart
 Semantics(
   label: 'Chicken Biryani, price 180 rupees',
   hint: 'Double tap to view product details',
@@ -243,7 +281,7 @@ Semantics(
 
 Now the screen reader gets a clear meaning:
 
-```txt id="0v0xyc"
+```txt
 Chicken Biryani, price 180 rupees, button
 Double tap to view product details
 ```
@@ -260,7 +298,7 @@ Use it for decorative content.
 
 Example:
 
-```dart id="0d271f"
+```dart
 ExcludeSemantics(
   child: Icon(
     Icons.star,
@@ -271,7 +309,7 @@ ExcludeSemantics(
 
 Use when:
 
-```txt id="zirueo"
+```txt
 Icon is only decorative
 Image does not add meaning
 Background shape is decorative
@@ -290,13 +328,13 @@ Flutter’s `Semantics` API documentation lists `ExcludeSemantics` as useful whe
 
 Simple meaning:
 
-```txt id="6whq3c"
+```txt
 MergeSemantics = read a group as one item
 ```
 
 Example:
 
-```dart id="1t7mqu"
+```dart
 MergeSemantics(
   child: Row(
     children: [
@@ -314,7 +352,7 @@ MergeSemantics(
 
 Better option for this specific case:
 
-```dart id="0qpx2b"
+```dart
 CheckboxListTile(
   title: const Text('I accept the terms and conditions'),
   value: accepted,
@@ -334,7 +372,7 @@ A screen reader reads the app UI aloud and allows users to interact without rely
 
 Common screen readers:
 
-```txt id="u9p0su"
+```txt
 Android → TalkBack
 iOS → VoiceOver
 Web/Desktop → Browser/OS screen readers
@@ -348,7 +386,7 @@ Flutter’s accessibility guide recommends testing apps with TalkBack on Android
 
 Screen readers need:
 
-```txt id="euemzy"
+```txt
 Clear labels
 Correct roles
 Correct states
@@ -360,19 +398,19 @@ No hidden important information
 
 Example of a poor label:
 
-```txt id="unn10m"
+```txt
 Button
 ```
 
 Better:
 
-```txt id="l94avi"
+```txt
 Add to cart, button
 ```
 
 Even better:
 
-```txt id="2415jz"
+```txt
 Add Chicken Biryani to cart, button
 ```
 
@@ -384,7 +422,7 @@ Add Chicken Biryani to cart, button
 
 If the image gives useful information, add a label.
 
-```dart id="a3wpfn"
+```dart
 Semantics(
   label: 'Doctor profile photo of Dr. Ramesh',
   image: true,
@@ -398,7 +436,7 @@ Semantics(
 
 If the image is only decoration, exclude it.
 
-```dart id="4mav19"
+```dart
 ExcludeSemantics(
   child: Image.asset('assets/images/background_pattern.png'),
 )
@@ -408,7 +446,7 @@ ExcludeSemantics(
 
 ## Product Image
 
-```dart id="p1d9gq"
+```dart
 Semantics(
   label: 'Image of Chicken Biryani',
   image: true,
@@ -422,7 +460,7 @@ Semantics(
 
 ## Bad Custom Button
 
-```dart id="iw55i7"
+```dart
 GestureDetector(
   onTap: () {},
   child: Container(
@@ -439,7 +477,7 @@ It works visually, but the role may not be clear enough for assistive technology
 
 ## Better Custom Button
 
-```dart id="v91b6e"
+```dart
 Semantics(
   button: true,
   enabled: true,
@@ -468,7 +506,7 @@ Semantics(
 
 Use built-in Material buttons when possible:
 
-```dart id="2z4yiq"
+```dart
 FilledButton(
   onPressed: () {},
   child: const Text('Pay Now'),
@@ -487,13 +525,13 @@ Contrast is the difference between foreground and background color.
 
 Simple meaning:
 
-```txt id="f42g3f"
+```txt
 Contrast = how clearly text stands out from background
 ```
 
 Bad contrast:
 
-```txt id="8kap7k"
+```txt
 Light grey text on white background
 Dark blue text on black background
 Yellow text on white background
@@ -501,7 +539,7 @@ Yellow text on white background
 
 Good contrast:
 
-```txt id="u54b57"
+```txt
 Black text on white background
 White text on dark blue background
 Dark text on light surface
@@ -513,7 +551,7 @@ Flutter’s accessibility guide recommends at least a 4.5:1 contrast ratio betwe
 
 ## Bad Example
 
-```dart id="qfrw7i"
+```dart
 Text(
   'Profile updated',
   style: TextStyle(
@@ -528,7 +566,7 @@ On white background, this is difficult to read.
 
 ## Better Example
 
-```dart id="yg1ky2"
+```dart
 Text(
   'Profile updated',
   style: TextStyle(
@@ -541,7 +579,7 @@ Text(
 
 ## Use `ColorScheme` Correctly
 
-```dart id="d3x8dq"
+```dart
 final colors = Theme.of(context).colorScheme;
 
 Container(
@@ -555,7 +593,7 @@ Container(
 
 Important pairing:
 
-```txt id="mfrgh8"
+```txt
 primary background → onPrimary text
 surface background → onSurface text
 error background → onError text
@@ -567,7 +605,7 @@ error background → onError text
 
 Bad:
 
-```txt id="q7nyfz"
+```txt
 Green means accepted
 Red means rejected
 ```
@@ -576,14 +614,14 @@ This is difficult for color-blind users.
 
 Better:
 
-```txt id="8p3wqf"
+```txt
 Green check icon + Accepted text
 Red error icon + Rejected text
 ```
 
 Example:
 
-```dart id="ak9bpi"
+```dart
 Row(
   children: [
     Icon(
@@ -607,7 +645,7 @@ Scalable text means your app respects the user’s device text-size setting.
 
 Simple meaning:
 
-```txt id="kwvlek"
+```txt
 Scalable text = text can become larger when user needs larger font
 ```
 
@@ -617,7 +655,7 @@ Flutter provides text scaling information through `MediaQuery`. The current text
 
 ## Good Text Example
 
-```dart id="9mvkib"
+```dart
 Text(
   'Welcome to Flutter',
   style: Theme.of(context).textTheme.titleLarge,
@@ -632,7 +670,7 @@ Flutter text normally responds to system text scaling unless you deliberately re
 
 Bad:
 
-```dart id="bsvc73"
+```dart
 Container(
   height: 40,
   child: const Text('Create Appointment'),
@@ -643,7 +681,7 @@ If text becomes large, it may overflow.
 
 Better:
 
-```dart id="z51tpn"
+```dart
 Padding(
   padding: const EdgeInsets.symmetric(
     horizontal: 16,
@@ -662,7 +700,7 @@ Padding(
 
 Bad:
 
-```dart id="3jyo7v"
+```dart
 Row(
   children: [
     Text('Very long product name'),
@@ -673,7 +711,7 @@ Row(
 
 Better:
 
-```dart id="8e6sa3"
+```dart
 Row(
   children: [
     Expanded(
@@ -693,7 +731,7 @@ Row(
 
 # 14. Reading Text Scale
 
-```dart id="y62fzv"
+```dart
 final textScaler = MediaQuery.textScalerOf(context);
 final scaledSize = textScaler.scale(16);
 
@@ -714,13 +752,13 @@ Focus traversal means moving keyboard focus from one widget to another.
 
 Simple meaning:
 
-```txt id="pez1mj"
+```txt
 Focus traversal = keyboard/tab navigation order
 ```
 
 This is important for:
 
-```txt id="v4tpz4"
+```txt
 Desktop apps
 Web apps
 Keyboard users
@@ -737,7 +775,7 @@ Flutter’s focus documentation says `FocusTraversalGroup` should wrap subtrees 
 
 Many built-in widgets already support focus:
 
-```txt id="tdhrf1"
+```txt
 TextField
 ElevatedButton
 FilledButton
@@ -750,7 +788,7 @@ DropdownMenu
 
 Example:
 
-```dart id="d9dx6a"
+```dart
 Column(
   children: [
     TextField(
@@ -783,7 +821,7 @@ Flutter’s API describes `FocusTraversalGroup` as a widget that describes the i
 
 ## Example
 
-```dart id="qr4j35"
+```dart
 FocusTraversalGroup(
   child: Column(
     children: [
@@ -812,14 +850,14 @@ Sometimes screen layout and focus order do not match.
 
 Example:
 
-```txt id="hm0y6k"
+```txt
 Visual order: 1, 2, 3, 4
 Flutter focus order may become unexpected because of layout nesting
 ```
 
 Use:
 
-```txt id="1zxcq8"
+```txt
 FocusTraversalOrder
 NumericFocusOrder
 OrderedTraversalPolicy
@@ -831,7 +869,7 @@ Flutter’s `FocusOrder` documentation describes `FocusTraversalOrder`, `Numeric
 
 ## Example: Numeric Focus Order
 
-```dart id="a0wb4a"
+```dart
 FocusTraversalGroup(
   policy: OrderedTraversalPolicy(),
   child: Column(
@@ -868,7 +906,7 @@ Keyboard users need to see which widget is focused.
 
 Built-in Material widgets usually provide focus visuals. For custom widgets, add your own focus style.
 
-```dart id="rcjct8"
+```dart
 class AccessibleFocusCard extends StatefulWidget {
   const AccessibleFocusCard({super.key});
 
@@ -916,7 +954,7 @@ Tap target size means the clickable/tappable area of a control.
 
 Simple meaning:
 
-```txt id="7ecfbx"
+```txt
 Tap target = actual area user can touch/click
 ```
 
@@ -930,7 +968,7 @@ Flutter’s `MaterialTapTargetSize.padded` expands the minimum tap target size t
 
 ## Bad Tap Target
 
-```dart id="w7dz0b"
+```dart
 GestureDetector(
   onTap: () {},
   child: const Icon(
@@ -946,7 +984,7 @@ The icon is small, and the tap area may also be small.
 
 ## Better Tap Target
 
-```dart id="95kbyv"
+```dart
 SizedBox(
   width: 48,
   height: 48,
@@ -962,7 +1000,7 @@ SizedBox(
 
 ## Custom Tap Target
 
-```dart id="f720m2"
+```dart
 Semantics(
   button: true,
   label: 'Close',
@@ -982,7 +1020,7 @@ Semantics(
 
 Important:
 
-```txt id="5vuqa9"
+```txt
 Icon can be small.
 Tap area should still be large.
 ```
@@ -991,7 +1029,7 @@ Tap area should still be large.
 
 # 21. Complete Accessible Login Form Example
 
-```dart id="3c4w06"
+```dart
 import 'package:flutter/material.dart';
 
 void main() {
@@ -1186,7 +1224,7 @@ Flutter provides a semantics debugger overlay that helps visualize the semantics
 
 Example:
 
-```dart id="rgzv88"
+```dart
 MaterialApp(
   showSemanticsDebugger: true,
   home: const HomeScreen(),
@@ -1195,7 +1233,7 @@ MaterialApp(
 
 Use this during development to check:
 
-```txt id="2m4vku"
+```txt
 What labels are exposed
 What widgets are focusable
 What screen readers may announce
@@ -1205,9 +1243,54 @@ Whether custom widgets have correct meaning
 
 ---
 
+# 22.5 Automated Accessibility Testing (`meetsGuideline`)
+
+Flutter's `flutter_test` package includes built-in accessibility guidelines that verify tap target sizes, text contrast, and labeled buttons automatically in widget tests:
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('Screen meets accessibility guidelines', (tester) async {
+    final SemanticsHandle handle = tester.ensureSemantics();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: FilledButton(
+              onPressed: () {},
+              child: const Text('Continue'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // 1. Android 48x48 dp tap target check
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    // 2. iOS 44x44 pt tap target check
+    await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    // 3. Labeled tap target check
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    // 4. WCAG text contrast check
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+    handle.dispose();
+  });
+}
+```
+
+### Manual Screen Reader Testing Checklist
+- **Android**: Enable **Settings > Accessibility > TalkBack**, swipe right/left to move focus, and double-tap to activate.
+- **iOS**: Enable **Settings > Accessibility > VoiceOver** on a physical iPhone (VoiceOver is not available on the iOS Simulator).
+
+---
+
 # 23. Accessibility Checklist
 
-```txt id="fy6s9u"
+```txt
 Every icon-only button has tooltip/semantic label.
 Every custom clickable widget has role and label.
 Images are either labeled or excluded as decorative.
@@ -1231,7 +1314,7 @@ Built-in widgets are preferred over custom widgets when possible.
 
 Bad:
 
-```dart id="aa0n1c"
+```dart
 IconButton(
   icon: const Icon(Icons.search),
   onPressed: () {},
@@ -1240,7 +1323,7 @@ IconButton(
 
 Better:
 
-```dart id="qzmt44"
+```dart
 IconButton(
   tooltip: 'Search products',
   icon: const Icon(Icons.search),
@@ -1254,13 +1337,13 @@ IconButton(
 
 Bad:
 
-```dart id="0gkdud"
+```dart
 Image.asset('assets/images/bg_pattern.png')
 ```
 
 Better:
 
-```dart id="mw80ji"
+```dart
 ExcludeSemantics(
   child: Image.asset('assets/images/bg_pattern.png'),
 )
@@ -1272,7 +1355,7 @@ ExcludeSemantics(
 
 Bad:
 
-```dart id="3li452"
+```dart
 GestureDetector(
   onTap: () {},
   child: const Icon(Icons.close, size: 18),
@@ -1281,7 +1364,7 @@ GestureDetector(
 
 Better:
 
-```dart id="50me5f"
+```dart
 SizedBox(
   width: 48,
   height: 48,
@@ -1299,7 +1382,7 @@ SizedBox(
 
 Bad:
 
-```dart id="nq86m8"
+```dart
 SizedBox(
   height: 40,
   child: Text('Very long title'),
@@ -1308,7 +1391,7 @@ SizedBox(
 
 Better:
 
-```dart id="rut2kb"
+```dart
 Padding(
   padding: const EdgeInsets.all(12),
   child: Text(
@@ -1324,7 +1407,7 @@ Padding(
 
 Bad:
 
-```dart id="fjesd9"
+```dart
 Container(
   color: Colors.green,
 )
@@ -1332,7 +1415,7 @@ Container(
 
 Better:
 
-```dart id="e97hb3"
+```dart
 Row(
   children: const [
     Icon(Icons.check_circle, color: Colors.green),
@@ -1348,7 +1431,7 @@ Row(
 
 Bad:
 
-```dart id="7ygl8b"
+```dart
 GestureDetector(
   onTap: () {},
   child: Container(
@@ -1359,7 +1442,7 @@ GestureDetector(
 
 Better:
 
-```dart id="ra646o"
+```dart
 Semantics(
   button: true,
   label: 'Continue',
@@ -1374,7 +1457,7 @@ Semantics(
 
 Best:
 
-```dart id="9js3s7"
+```dart
 FilledButton(
   onPressed: () {},
   child: const Text('Continue'),
@@ -1385,7 +1468,7 @@ FilledButton(
 
 # 25. Best Practices
 
-```txt id="y5tpc3"
+```txt
 Prefer built-in Material/Cupertino widgets because they usually include useful semantics.
 Use Semantics for custom widgets.
 Use ExcludeSemantics for decorative images/icons.
@@ -1411,7 +1494,7 @@ Use showSemanticsDebugger during development.
 
 Create an AppBar with:
 
-```txt id="pmbyh6"
+```txt
 Search
 Notifications
 Cart
@@ -1426,7 +1509,7 @@ Each icon button should have a clear `tooltip`.
 
 Create a product card using:
 
-```txt id="lr15rg"
+```txt
 Semantics
 label
 hint
@@ -1436,7 +1519,7 @@ GestureDetector
 
 The screen reader should announce:
 
-```txt id="e1q6w1"
+```txt
 Chicken Biryani, price 180 rupees, button
 Double tap to view product details
 ```
@@ -1447,7 +1530,7 @@ Double tap to view product details
 
 Create two images:
 
-```txt id="6k9394"
+```txt
 Background pattern → ExcludeSemantics
 Doctor profile photo → Semantics label + image: true
 ```
@@ -1458,7 +1541,7 @@ Doctor profile photo → Semantics label + image: true
 
 Create two text examples:
 
-```txt id="oq39x6"
+```txt
 Low contrast grey text on white
 High contrast text using colorScheme.onSurface
 ```
@@ -1473,7 +1556,7 @@ Create a card that still works when text size becomes large.
 
 Use:
 
-```txt id="b4sg0l"
+```txt
 Flexible
 Expanded
 softWrap
@@ -1487,7 +1570,7 @@ No fixed text height
 
 Create a web/desktop form with:
 
-```txt id="e6nlrd"
+```txt
 Name
 Email
 Phone
@@ -1497,7 +1580,7 @@ Cancel
 
 Use:
 
-```txt id="bkaqp1"
+```txt
 FocusTraversalGroup
 FocusTraversalOrder
 NumericFocusOrder
@@ -1510,7 +1593,7 @@ OrderedTraversalPolicy
 
 Create a small close icon and then improve it using:
 
-```txt id="pqfmi0"
+```txt
 SizedBox 48x48
 IconButton
 tooltip
@@ -1520,7 +1603,7 @@ tooltip
 
 # 27. Quick Revision
 
-```txt id="7x1t5t"
+```txt
 Semantics
 Adds meaning for accessibility tools.
 
@@ -1552,7 +1635,7 @@ Combines multiple child semantics into one node.
 
 Use this decision guide:
 
-```txt id="pb02gx"
+```txt
 Custom clickable widget?
 Add Semantics with label, role, and hint.
 
@@ -1580,20 +1663,20 @@ Keep tap targets around 48x48 dp on mobile.
 
 Most important accessibility rule:
 
-```txt id="kn2xk2"
+```txt
 Do not design only for eyes and fingers.
 Design also for screen readers, keyboards, large text, and users who need bigger touch areas.
 ```
 
-[1]: https://docs.flutter.dev/ui/accessibility?utm_source=chatgpt.com "Accessibility"
-[2]: https://api.flutter.dev/flutter/widgets/Semantics-class.html?utm_source=chatgpt.com "Semantics class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html?utm_source=chatgpt.com "label property - SemanticsProperties class - semantics library"
-[4]: https://api.flutter.dev/flutter/semantics/SemanticsProperties-class.html?utm_source=chatgpt.com "SemanticsProperties class - semantics library - Dart API"
-[5]: https://api.flutter.dev/flutter/semantics/SemanticsProperties/hint.html?utm_source=chatgpt.com "hint property - SemanticsProperties class - semantics library"
-[6]: https://api.flutter.dev/flutter/material/CheckboxListTile-class.html?utm_source=chatgpt.com "CheckboxListTile class - material library - Dart API"
-[7]: https://docs.flutter.dev/ui/accessibility/web-accessibility?utm_source=chatgpt.com "Web accessibility"
-[8]: https://docs.flutter.dev/ui/interactivity/focus?utm_source=chatgpt.com "Understanding Flutter's keyboard focus system"
-[9]: https://api.flutter.dev/flutter/widgets/FocusTraversalGroup-class.html?utm_source=chatgpt.com "FocusTraversalGroup class - widgets library - Dart API"
-[10]: https://api.flutter.dev/flutter/widgets/FocusOrder-class.html?utm_source=chatgpt.com "FocusOrder class - widgets library - Dart API"
-[11]: https://docs.flutter.dev/ui/accessibility/ui-design-and-styling?utm_source=chatgpt.com "UI design & styling"
-[12]: https://api.flutter.dev/flutter/material/MaterialTapTargetSize.html?utm_source=chatgpt.com "MaterialTapTargetSize enum - material library - Dart API"
+[1]: https://docs.flutter.dev/ui/accessibility "Accessibility"
+[2]: https://api.flutter.dev/flutter/widgets/Semantics-class.html "Semantics class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/semantics/SemanticsProperties/label.html "label property - SemanticsProperties class - semantics library"
+[4]: https://api.flutter.dev/flutter/semantics/SemanticsProperties-class.html "SemanticsProperties class - semantics library - Dart API"
+[5]: https://api.flutter.dev/flutter/semantics/SemanticsProperties/hint.html "hint property - SemanticsProperties class - semantics library"
+[6]: https://api.flutter.dev/flutter/material/CheckboxListTile-class.html "CheckboxListTile class - material library - Dart API"
+[7]: https://docs.flutter.dev/ui/accessibility/web-accessibility "Web accessibility"
+[8]: https://docs.flutter.dev/ui/interactivity/focus "Understanding Flutter's keyboard focus system"
+[9]: https://api.flutter.dev/flutter/widgets/FocusTraversalGroup-class.html "FocusTraversalGroup class - widgets library - Dart API"
+[10]: https://api.flutter.dev/flutter/widgets/FocusOrder-class.html "FocusOrder class - widgets library - Dart API"
+[11]: https://docs.flutter.dev/ui/accessibility/ui-design-and-styling "UI design & styling"
+[12]: https://api.flutter.dev/flutter/material/MaterialTapTargetSize.html "MaterialTapTargetSize enum - material library - Dart API"

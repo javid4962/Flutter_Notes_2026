@@ -119,6 +119,7 @@ GlobalKey
 Key
 ├── LocalKey
 │   ├── ValueKey
+│   ├── PageStorageKey   (subclass of ValueKey for saving scroll state)
 │   ├── ObjectKey
 │   └── UniqueKey
 │
@@ -519,6 +520,36 @@ formKey.currentState!.validate()
 
 accesses the `FormState`.
 
+### Example 2: Accessing Widget Size & Position via `GlobalKey`
+
+```dart
+final GlobalKey boxKey = GlobalKey();
+
+void printBoxSize() {
+  final renderBox = boxKey.currentContext?.findRenderObject() as RenderBox?;
+  if (renderBox != null) {
+    debugPrint('Size: ${renderBox.size}');
+    debugPrint('Top-Left Position: ${renderBox.localToGlobal(Offset.zero)}');
+  }
+}
+```
+
+---
+
+## 8.3.5 `PageStorageKey` (Preserving Scroll Position Across Tabs)
+
+`PageStorageKey` is a `ValueKey` that automatically saves and restores scroll offset (or expansion state) when switching between tabs or pages:
+
+```dart
+ListView.builder(
+  key: const PageStorageKey<String>('products_tab_scroll'),
+  itemCount: 50,
+  itemBuilder: (context, index) => ListTile(title: Text('Product $index')),
+)
+```
+
+Even if the user switches to another tab and comes back, `ListView` restores its exact scroll position!
+
 ---
 
 ## 8.4 Important Warning About `GlobalKey`
@@ -625,6 +656,48 @@ Animation state may attach to the wrong item.
 ```
 
 Keys solve this by giving each item a stable identity.
+
+### Runnable Demo: Swapping Two Stateful Tiles (Without Keys vs With Keys)
+
+```dart
+class ColorTile extends StatefulWidget {
+  final Color initialColor;
+  const ColorTile({super.key, required this.initialColor});
+
+  @override
+  State<ColorTile> createState() => _ColorTileState();
+}
+
+class _ColorTileState extends State<ColorTile> {
+  late Color color;
+
+  @override
+  void initState() {
+    super.initState();
+    color = widget.initialColor; // Stored in State!
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(width: 80, height: 80, color: color);
+  }
+}
+
+// WITHOUT keys: Swapping the two ColorTile widgets leaves colors unchanged
+// because Flutter matches position 0 -> position 0 and reuses the old State!
+// WITH ValueKey('red') and ValueKey('blue'): Flutter matches by key and swaps correctly!
+Row(
+  children: swapped
+      ? const [
+          ColorTile(key: ValueKey('blue'), initialColor: Colors.blue),
+          ColorTile(key: ValueKey('red'), initialColor: Colors.red),
+        ]
+      : const [
+          ColorTile(key: ValueKey('red'), initialColor: Colors.red),
+          ColorTile(key: ValueKey('blue'), initialColor: Colors.blue),
+        ],
+)
+```
 
 ---
 
@@ -1414,10 +1487,10 @@ ValueKey(item.id)
 
 It is simple, stable, readable, and perfect for lists and reorderable UI.
 
-[1]: https://api.flutter.dev/flutter/foundation/Key-class.html?utm_source=chatgpt.com "Key class - foundation library - Dart API"
-[2]: https://api.flutter.dev/flutter/foundation/LocalKey-class.html?utm_source=chatgpt.com "LocalKey class - foundation library - Dart API"
-[3]: https://api.flutter.dev/flutter/foundation/ValueKey-class.html?utm_source=chatgpt.com "ValueKey class - foundation library - Dart API"
-[4]: https://api.flutter.dev/flutter/widgets/ObjectKey-class.html?utm_source=chatgpt.com "ObjectKey class - widgets library - Dart API"
-[5]: https://api.flutter.dev/flutter/foundation/UniqueKey-class.html?utm_source=chatgpt.com "UniqueKey class - foundation library - Dart API"
-[6]: https://api.flutter.dev/flutter/widgets/GlobalKey-class.html?utm_source=chatgpt.com "GlobalKey class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/material/ReorderableListView-class.html?utm_source=chatgpt.com "ReorderableListView class - material library - Dart API"
+[1]: https://api.flutter.dev/flutter/foundation/Key-class.html "Key class - foundation library - Dart API"
+[2]: https://api.flutter.dev/flutter/foundation/LocalKey-class.html "LocalKey class - foundation library - Dart API"
+[3]: https://api.flutter.dev/flutter/foundation/ValueKey-class.html "ValueKey class - foundation library - Dart API"
+[4]: https://api.flutter.dev/flutter/widgets/ObjectKey-class.html "ObjectKey class - widgets library - Dart API"
+[5]: https://api.flutter.dev/flutter/foundation/UniqueKey-class.html "UniqueKey class - foundation library - Dart API"
+[6]: https://api.flutter.dev/flutter/widgets/GlobalKey-class.html "GlobalKey class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/material/ReorderableListView-class.html "ReorderableListView class - material library - Dart API"

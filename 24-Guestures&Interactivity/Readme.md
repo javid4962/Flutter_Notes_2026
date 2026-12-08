@@ -989,6 +989,70 @@ Without `opaque`, only the visible child area may be easy to hit depending on wi
 
 With `opaque`, the whole `SizedBox` area can receive taps.
 
+### `HitTestBehavior.translucent` Example (Tap Passes Through to Widgets Behind)
+
+```dart
+Stack(
+  children: [
+    GestureDetector(
+      onTap: () => debugPrint('Background tapped too!'),
+      child: Container(width: 200, height: 200, color: Colors.blue.shade100),
+    ),
+    GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => debugPrint('Foreground overlay tapped'),
+      child: const SizedBox(width: 200, height: 200),
+    ),
+  ],
+)
+```
+
+---
+
+# 8.5 `LongPressDraggable`, `Listener`, `IgnorePointer`, and `AbsorbPointer`
+
+### `LongPressDraggable` (Drag Inside a Scrollable List)
+
+Inside a `ListView`, normal `Draggable` steals vertical scroll gestures. Use `LongPressDraggable` so scrolling works normally and dragging begins only after a long press:
+
+```dart
+LongPressDraggable<String>(
+  data: 'Task 1',
+  feedback: const Material(child: Chip(label: Text('Moving Task 1'))),
+  child: const ListTile(title: Text('Hold & drag me')),
+)
+```
+
+### `Listener` (Raw Pointer Events)
+
+When you need raw touch coordinates/pressure without Gesture Arena disambiguation:
+
+```dart
+Listener(
+  onPointerDown: (event) => debugPrint('Down at ${event.position}'),
+  onPointerMove: (event) => debugPrint('Moved delta ${event.delta}'),
+  onPointerUp: (event) => debugPrint('Released'),
+  child: Container(width: 150, height: 150, color: Colors.amber.shade100),
+)
+```
+
+### `IgnorePointer` vs `AbsorbPointer`
+
+| Widget | Blocks Child Taps? | Allows Widgets Behind to Receive Taps? |
+| --- | --- | --- |
+| `IgnorePointer(ignoring: true)` | Yes | **Yes** (taps pass right through) |
+| `AbsorbPointer(absorbing: true)` | Yes | **No** (swallows taps so nothing behind gets clicked) |
+
+```dart
+AbsorbPointer(
+  absorbing: isSubmitting,
+  child: Opacity(
+    opacity: isSubmitting ? 0.5 : 1.0,
+    child: FilledButton(onPressed: () {}, child: const Text('Submit')),
+  ),
+)
+```
+
 ---
 
 ## Default GestureDetector Behavior
@@ -1626,13 +1690,13 @@ Hit testing decides which widget receives the touch.
 Gesture arena decides which gesture wins.
 ```
 
-[1]: https://docs.flutter.dev/ui/interactivity/gestures?utm_source=chatgpt.com "Taps, drags, and other gestures"
-[2]: https://api.flutter.dev/flutter/widgets/GestureDetector-class.html?utm_source=chatgpt.com "GestureDetector class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/material/InkWell-class.html?utm_source=chatgpt.com "InkWell class - material library - Dart API"
+[1]: https://docs.flutter.dev/ui/interactivity/gestures "Taps, drags, and other gestures"
+[2]: https://api.flutter.dev/flutter/widgets/GestureDetector-class.html "GestureDetector class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/material/InkWell-class.html "InkWell class - material library - Dart API"
 [4]: https://api.flutter.dev/flutter/widgets/Draggable-class.html "Draggable class - widgets library - Dart API"
 [5]: https://api.flutter.dev/flutter/widgets/DragTarget-class.html "DragTarget class - widgets library - Dart API"
-[6]: https://api.flutter.dev/flutter/widgets/Dismissible-class.html?utm_source=chatgpt.com "Dismissible class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/widgets/Dismissible/onDismissed.html?utm_source=chatgpt.com "onDismissed property - Dismissible class - widgets library"
+[6]: https://api.flutter.dev/flutter/widgets/Dismissible-class.html "Dismissible class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/widgets/Dismissible/onDismissed.html "onDismissed property - Dismissible class - widgets library"
 [8]: https://api.flutter.dev/flutter/widgets/InteractiveViewer-class.html "InteractiveViewer class - widgets library - Dart API"
-[9]: https://api.flutter.dev/flutter/rendering/HitTestBehavior.html?utm_source=chatgpt.com "HitTestBehavior enum - rendering library - Dart API"
-[10]: https://api.flutter.dev/flutter/widgets/GestureDetector/behavior.html?utm_source=chatgpt.com "behavior property - GestureDetector class - widgets library"
+[9]: https://api.flutter.dev/flutter/rendering/HitTestBehavior.html "HitTestBehavior enum - rendering library - Dart API"
+[10]: https://api.flutter.dev/flutter/widgets/GestureDetector/behavior.html "behavior property - GestureDetector class - widgets library"

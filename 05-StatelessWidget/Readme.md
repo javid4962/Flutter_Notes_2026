@@ -543,30 +543,38 @@ Here, `context` helps `Navigator` find the navigation system above the current w
 
 ---
 
-## Example 2: Theme
+## Example 2: Theme (`Theme.of` vs `ColorScheme.of` / `TextTheme.of`)
 
 ```dart
 Text(
   'Hello',
   style: Theme.of(context).textTheme.headlineMedium,
 )
+
+// Granular lookups in newer Flutter versions (only rebuild when that sub-aspect changes):
+final colors = ColorScheme.of(context);
+final textTheme = TextTheme.of(context);
 ```
 
 Here, `context` helps Flutter find the nearest `Theme`.
 
 ---
 
-## Example 3: Screen Size
+## Example 3: Screen Size (`MediaQuery.sizeOf` vs `MediaQuery.of`)
 
 ```dart
-final screenWidth = MediaQuery.of(context).size.width;
+// Recommended: rebuilds ONLY when screen size changes (not when keyboard opens)
+final screenWidth = MediaQuery.sizeOf(context).width;
+
+// Reads full MediaQueryData (rebuilds on any MediaQuery property change)
+final mediaData = MediaQuery.of(context);
 ```
 
 Here, `context` helps Flutter access screen size information.
 
 ---
 
-## Example 4: SnackBar
+## Example 4: SnackBar & Dialog
 
 ```dart
 ScaffoldMessenger.of(context).showSnackBar(
@@ -576,7 +584,22 @@ ScaffoldMessenger.of(context).showSnackBar(
 );
 ```
 
-Here, `context` helps Flutter find `ScaffoldMessenger`.
+And checking `context.mounted` after `await` in a `StatelessWidget` callback:
+
+```dart
+ElevatedButton(
+  onPressed: () async {
+    await Future.delayed(const Duration(seconds: 1));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Done after async wait')),
+    );
+  },
+  child: const Text('Save'),
+)
+```
+
+Here, `context` helps Flutter find `ScaffoldMessenger` safely.
 
 ---
 
@@ -859,6 +882,78 @@ CustomButton(
   text: 'Delete',
   color: Colors.red,
 )
+```
+
+---
+
+## Passing Callbacks & Child Widgets via Constructor
+
+Reusable widgets often accept functions (`VoidCallback` or `ValueChanged<T>`) and child widgets (`Widget child`) so the parent controls behavior and content:
+
+```dart
+class ActionCard extends StatelessWidget {
+  final String title;
+  final VoidCallback onConfirm;
+  final ValueChanged<bool> onToggle;
+  final Widget? trailing;
+
+  const ActionCard({
+    super.key,
+    required this.title,
+    required this.onConfirm,
+    required this.onToggle,
+    this.trailing,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        title: Text(title),
+        trailing: trailing ??
+            ElevatedButton(
+              onPressed: onConfirm,
+              child: const Text('Confirm'),
+            ),
+        onTap: () => onToggle(true),
+      ),
+    );
+  }
+}
+```
+
+Usage:
+
+```dart
+ActionCard(
+  title: 'Enable Notifications',
+  onConfirm: () => debugPrint('Confirmed'),
+  onToggle: (enabled) => debugPrint('Toggled: $enabled'),
+)
+```
+
+---
+
+## Why `const` Constructors Matter
+
+When a widget has all `final` fields and a `const` constructor, calling `const MyBadge()` tells Dart to reuse the exact same object instance across rebuilds, helping Flutter skip redundant subtree work:
+
+```dart
+class SectionHeader extends StatelessWidget {
+  final String title;
+  const SectionHeader({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+    );
+  }
+}
+
+// Usage: Flutter skips recreating this widget when title is constant
+const SectionHeader(title: 'Featured Products')
 ```
 
 ---
@@ -1633,13 +1728,13 @@ Text(course)
 
 That is the foundation of reusable Flutter widget development.
 
-[1]: https://api.flutter.dev/flutter/widgets/Widget-class.html?utm_source=chatgpt.com "Widget class - widgets library - Dart API"
-[2]: https://docs.flutter.dev/ui?utm_source=chatgpt.com "Building user interfaces with Flutter"
-[3]: https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html?utm_source=chatgpt.com "StatelessWidget class - widgets library - Dart API"
-[4]: https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html?utm_source=chatgpt.com "StatefulWidget class - widgets library - Dart API"
-[5]: https://api.flutter.dev/flutter/widgets/State/build.html?utm_source=chatgpt.com "build method - State class - widgets library - Dart API"
-[6]: https://api.flutter.dev/flutter/widgets/State/initState.html?utm_source=chatgpt.com "initState method - State class - widgets library - Dart API"
-[7]: https://docs.flutter.dev/resources/architectural-overview?utm_source=chatgpt.com "Flutter architectural overview"
-[8]: https://api.flutter.dev/flutter/widgets/State-class.html?utm_source=chatgpt.com "State class - widgets library - Dart API"
-[9]: https://api.flutter.dev/flutter/widgets/BuildContext-class.html?utm_source=chatgpt.com "BuildContext class - widgets library - Dart API"
-[10]: https://docs.flutter.dev/cookbook/navigation/passing-data?utm_source=chatgpt.com "Send data to a new screen"
+[1]: https://api.flutter.dev/flutter/widgets/Widget-class.html "Widget class - widgets library - Dart API"
+[2]: https://docs.flutter.dev/ui "Building user interfaces with Flutter"
+[3]: https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html "StatelessWidget class - widgets library - Dart API"
+[4]: https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html "StatefulWidget class - widgets library - Dart API"
+[5]: https://api.flutter.dev/flutter/widgets/State/build.html "build method - State class - widgets library - Dart API"
+[6]: https://api.flutter.dev/flutter/widgets/State/initState.html "initState method - State class - widgets library - Dart API"
+[7]: https://docs.flutter.dev/resources/architectural-overview "Flutter architectural overview"
+[8]: https://api.flutter.dev/flutter/widgets/State-class.html "State class - widgets library - Dart API"
+[9]: https://api.flutter.dev/flutter/widgets/BuildContext-class.html "BuildContext class - widgets library - Dart API"
+[10]: https://docs.flutter.dev/cookbook/navigation/passing-data "Send data to a new screen"

@@ -440,6 +440,30 @@ TextFormField(
 
 ---
 
+# 8.5 `AutovalidateMode` (When Validation Runs)
+
+Instead of validating only when clicking Submit, `Form` and `TextFormField` accept `autovalidateMode`:
+
+| Mode | When Validation Runs |
+| --- | --- |
+| `AutovalidateMode.disabled` | Only when `formKey.currentState!.validate()` is called (default) |
+| `AutovalidateMode.onUserInteraction` | Automatically after the user starts typing in a field (best UX!) |
+| `AutovalidateMode.always` | Immediately on first build (shows red errors before user types) |
+| `AutovalidateMode.onUnfocus` | When the field loses focus |
+
+```dart
+Form(
+  key: formKey,
+  autovalidateMode: AutovalidateMode.onUserInteraction,
+  child: TextFormField(
+    decoration: const InputDecoration(labelText: 'Email'),
+    validator: (v) => (v == null || !v.contains('@')) ? 'Invalid email' : null,
+  ),
+)
+```
+
+---
+
 # 9. Complete Login Form Example
 
 ```dart
@@ -679,6 +703,27 @@ DropdownButtonFormField<String>(
 
 ---
 
+## Material 3 `DropdownMenu` (Searchable Dropdown)
+
+In Material 3, `DropdownMenu<T>` supports filtering/typing right inside the field:
+
+```dart
+DropdownMenu<String>(
+  label: const Text('Course'),
+  enableFilter: true,
+  requestFocusOnTap: true,
+  initialSelection: 'Flutter',
+  dropdownMenuEntries: const [
+    DropdownMenuEntry(value: 'Flutter', label: 'Flutter'),
+    DropdownMenuEntry(value: 'Dart', label: 'Dart'),
+    DropdownMenuEntry(value: 'Firebase', label: 'Firebase'),
+  ],
+  onSelected: (value) => debugPrint('Selected: $value'),
+)
+```
+
+---
+
 # 11. `Checkbox`
 
 ## What is Checkbox?
@@ -745,6 +790,20 @@ CheckboxListTile(
       acceptedTerms = value ?? false;
     });
   },
+)
+```
+
+### `tristate` Checkbox (`true`, `false`, `null`)
+
+Useful for "Select All" headers where some items are checked (`value == null` shows a dash `-`):
+
+```dart
+bool? selectAll = null; // null = indeterminate dash
+
+Checkbox(
+  tristate: true,
+  value: selectAll,
+  onChanged: (value) => setState(() => selectAll = value),
 )
 ```
 
@@ -944,6 +1003,30 @@ Slider(
     setState(() {
       rating = value;
     });
+  },
+)
+```
+
+---
+
+## `RangeSlider` (Min & Max Range Selection)
+
+`RangeSlider` provides two draggable thumbs (great for price filters):
+
+```dart
+RangeValues priceRange = const RangeValues(200, 1500);
+
+RangeSlider(
+  values: priceRange,
+  min: 0,
+  max: 3000,
+  divisions: 30,
+  labels: RangeLabels(
+    '₹${priceRange.start.round()}',
+    '₹${priceRange.end.round()}',
+  ),
+  onChanged: (newRange) {
+    setState(() => priceRange = newRange);
   },
 )
 ```
@@ -1562,17 +1645,17 @@ Form(
 
 This is the foundation for login forms, registration forms, profile update forms, filter screens, checkout pages, and settings screens.
 
-[1]: https://docs.flutter.dev/cookbook/forms/text-input?utm_source=chatgpt.com "Create and style a text field"
-[2]: https://api.flutter.dev/flutter/material/TextField-class.html?utm_source=chatgpt.com "TextField class - material library - Dart API"
-[3]: https://api.flutter.dev/flutter/material/TextFormField-class.html?utm_source=chatgpt.com "TextFormField class - material library - Dart API"
-[4]: https://api.flutter.dev/flutter/widgets/Form-class.html?utm_source=chatgpt.com "Form class - widgets library - Dart API"
-[5]: https://docs.flutter.dev/cookbook/forms/validation?utm_source=chatgpt.com "Build a form with validation"
-[6]: https://api.flutter.dev/flutter/widgets/FormState/validate.html?utm_source=chatgpt.com "validate method - FormState class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/material/DropdownButton-class.html?utm_source=chatgpt.com "DropdownButton class - material library - Dart API"
-[8]: https://api.flutter.dev/flutter/material/DropdownButtonFormField-class.html?utm_source=chatgpt.com "DropdownButtonFormField class - material library - Dart API"
-[9]: https://api.flutter.dev/flutter/material/Checkbox-class.html?utm_source=chatgpt.com "Checkbox class - material library - Dart API"
-[10]: https://api.flutter.dev/flutter/material/CheckboxListTile-class.html?utm_source=chatgpt.com "CheckboxListTile class - material library - Dart API"
-[11]: https://api.flutter.dev/flutter/material/Radio-class.html?utm_source=chatgpt.com "Radio class - material library - Dart API"
-[12]: https://api.flutter.dev/flutter/material/Switch-class.html?utm_source=chatgpt.com "Switch class - material library - Dart API"
-[13]: https://api.flutter.dev/flutter/material/Slider-class.html?utm_source=chatgpt.com "Slider class - material library - Dart API"
-[14]: https://api.flutter.dev/flutter/material/Slider/label.html?utm_source=chatgpt.com "label property - Slider class - material library - Dart API"
+[1]: https://docs.flutter.dev/cookbook/forms/text-input "Create and style a text field"
+[2]: https://api.flutter.dev/flutter/material/TextField-class.html "TextField class - material library - Dart API"
+[3]: https://api.flutter.dev/flutter/material/TextFormField-class.html "TextFormField class - material library - Dart API"
+[4]: https://api.flutter.dev/flutter/widgets/Form-class.html "Form class - widgets library - Dart API"
+[5]: https://docs.flutter.dev/cookbook/forms/validation "Build a form with validation"
+[6]: https://api.flutter.dev/flutter/widgets/FormState/validate.html "validate method - FormState class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/material/DropdownButton-class.html "DropdownButton class - material library - Dart API"
+[8]: https://api.flutter.dev/flutter/material/DropdownButtonFormField-class.html "DropdownButtonFormField class - material library - Dart API"
+[9]: https://api.flutter.dev/flutter/material/Checkbox-class.html "Checkbox class - material library - Dart API"
+[10]: https://api.flutter.dev/flutter/material/CheckboxListTile-class.html "CheckboxListTile class - material library - Dart API"
+[11]: https://api.flutter.dev/flutter/material/Radio-class.html "Radio class - material library - Dart API"
+[12]: https://api.flutter.dev/flutter/material/Switch-class.html "Switch class - material library - Dart API"
+[13]: https://api.flutter.dev/flutter/material/Slider-class.html "Slider class - material library - Dart API"
+[14]: https://api.flutter.dev/flutter/material/Slider/label.html "label property - Slider class - material library - Dart API"

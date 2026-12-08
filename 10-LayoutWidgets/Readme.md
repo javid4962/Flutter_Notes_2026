@@ -87,7 +87,38 @@ Row(
 | `children`           | Widgets inside the row                        |
 | `mainAxisAlignment`  | Horizontal alignment                          |
 | `crossAxisAlignment` | Vertical alignment                            |
-| `mainAxisSize`       | Whether row takes full width or minimum width |
+| `mainAxisSize`       | Whether row takes full width (`max`) or minimum width (`min`) |
+| `spacing`            | Uniform gap between children (Flutter 3.27+)  |
+
+### All `MainAxisAlignment` & `CrossAxisAlignment` Values Explained
+
+| `MainAxisAlignment` | Visual Spacing Result |
+| --- | --- |
+| `start` | `[A][B][C]          ` |
+| `end` | `          [A][B][C]` |
+| `center` | `     [A][B][C]     ` |
+| `spaceBetween` | `[A]      [B]      [C]` (no outer space) |
+| `spaceAround` | `  [A]    [B]    [C]  ` (half space on edges) |
+| `spaceEvenly` | `   [A]   [B]   [C]   ` (equal space everywhere) |
+
+| `CrossAxisAlignment` | Behavior |
+| --- | --- |
+| `start` / `center` / `end` | Aligns children along the cross axis |
+| `stretch` | Forces children to fill cross-axis width/height |
+| `baseline` | Aligns text baselines (requires `textBaseline: TextBaseline.alphabetic`) |
+
+```dart
+Row(
+  mainAxisSize: MainAxisSize.min, // Shrinks Row to fit children
+  crossAxisAlignment: CrossAxisAlignment.baseline,
+  textBaseline: TextBaseline.alphabetic,
+  spacing: 12, // Built-in gap between children (Flutter 3.27+)
+  children: const [
+    Text('₹', style: TextStyle(fontSize: 16)),
+    Text('499', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+  ],
+)
+```
 
 ---
 
@@ -365,6 +396,26 @@ Row(
 
 Here, text can take available space and wrap instead of forcing overflow.
 
+### `FlexFit.loose` vs `FlexFit.tight`
+
+- `Flexible(fit: FlexFit.loose, ...)` (default): Child can be smaller than its allocated flex space.
+- `Flexible(fit: FlexFit.tight, ...)` (identical to `Expanded`): Child must fill 100% of its allocated flex space.
+
+```dart
+Row(
+  children: [
+    Flexible(
+      fit: FlexFit.loose,
+      child: Container(color: Colors.amber, child: const Text('Short')), // Wraps content
+    ),
+    Flexible(
+      fit: FlexFit.tight,
+      child: Container(color: Colors.lightBlue, child: const Text('Stretched')),
+    ),
+  ],
+)
+```
+
 ---
 
 ## `Expanded` vs `Flexible`
@@ -491,6 +542,33 @@ Stack(
 
 The first child is painted at the bottom, and later children appear above it. ([Flutter API Docs][8])
 
+### Important `Stack` Properties (`alignment`, `fit`, `clipBehavior`)
+
+| Property | Purpose |
+| --- | --- |
+| `alignment` | Default alignment for **non-`Positioned`** children (`Alignment.center`, `topRight`, etc.) |
+| `fit` | How non-`Positioned` children are sized (`StackFit.loose`, `StackFit.expand`, `StackFit.passthrough`) |
+| `clipBehavior` | `Clip.hardEdge` (default) or `Clip.none` so a badge can extend slightly outside the `Stack` bounds |
+
+```dart
+Stack(
+  clipBehavior: Clip.none,
+  alignment: Alignment.center,
+  children: [
+    const Icon(Icons.notifications, size: 40),
+    Positioned(
+      top: -4,
+      right: -4,
+      child: CircleAvatar(
+        radius: 10,
+        backgroundColor: Colors.red,
+        child: const Text('3', style: TextStyle(fontSize: 11, color: Colors.white)),
+      ),
+    ),
+  ],
+)
+```
+
 ---
 
 ## When to Use `Stack`
@@ -560,6 +638,27 @@ Stack(
 | `width`  | Fixed width          |
 | `height` | Fixed height         |
 | `child`  | Widget to position   |
+
+### `Positioned.fill` and `Positioned.directional`
+
+```dart
+Stack(
+  children: [
+    Image.network('https://example.com/banner.jpg', fit: BoxFit.cover),
+    // Covers entire Stack with a dark tint overlay
+    Positioned.fill(
+      child: Container(color: Colors.black38),
+    ),
+    // Automatically flips start/end in RTL languages (Arabic/Hebrew)
+    const Positioned.directional(
+      textDirection: TextDirection.ltr,
+      top: 12,
+      start: 12,
+      child: Chip(label: Text('NEW')),
+    ),
+  ],
+)
+```
 
 ---
 
@@ -778,12 +877,14 @@ Padding(
 
 ---
 
-## Common Padding Types
+## Common Padding Types (All `EdgeInsets` Constructors)
 
 ```dart
-EdgeInsets.all(16)
-EdgeInsets.symmetric(horizontal: 20, vertical: 10)
-EdgeInsets.only(left: 16, top: 8)
+EdgeInsets.all(16)                                  // 16 on all 4 sides
+EdgeInsets.symmetric(horizontal: 20, vertical: 10)  // 20 left/right, 10 top/bottom
+EdgeInsets.only(left: 16, top: 8)                   // Only specific sides
+EdgeInsets.fromLTRB(12, 8, 12, 20)                  // Left, Top, Right, Bottom
+EdgeInsetsDirectional.only(start: 16, end: 8)       // RTL-aware start/end padding
 ```
 
 ---
@@ -892,6 +993,30 @@ Alignment.centerRight
 Alignment.bottomLeft
 Alignment.bottomCenter
 Alignment.bottomRight
+```
+
+### Custom `Alignment(x, y)` Coordinates, `widthFactor` / `heightFactor`, & `FractionalOffset`
+
+`Alignment(x, y)` treats the center as `(0, 0)`, top-left as `(-1, -1)`, and bottom-right as `(1, 1)`. By contrast, `FractionalOffset(dx, dy)` uses `(0, 0)` at top-left and `(1, 1)` at bottom-right.
+
+```dart
+Container(
+  color: Colors.blue.shade50,
+  height: 150,
+  width: 250,
+  child: const Align(
+    alignment: Alignment(0.5, -0.5), // Upper-right quadrant
+    child: Icon(Icons.star, color: Colors.orange, size: 32),
+  ),
+)
+
+// Shrink-wrap parent to 1.5x the child's size using widthFactor/heightFactor
+const Align(
+  alignment: Alignment.center,
+  widthFactor: 1.5,
+  heightFactor: 1.5,
+  child: Text('Padded by factor'),
+)
 ```
 
 ---
@@ -1385,17 +1510,17 @@ Use Wrap for responsive chips/tags.
 Use Padding/Center/Align for positioning and spacing.
 ```
 
-[1]: https://docs.flutter.dev/ui/layout?utm_source=chatgpt.com "Layouts in Flutter"
-[2]: https://api.flutter.dev/flutter/widgets/Row-class.html?utm_source=chatgpt.com "Row class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/widgets/Column-class.html?utm_source=chatgpt.com "Column class - widgets library - Dart API"
-[4]: https://api.flutter.dev/flutter/widgets/Expanded-class.html?utm_source=chatgpt.com "Expanded class - widgets library - Dart API"
-[5]: https://api.flutter.dev/flutter/widgets/Flexible-class.html?utm_source=chatgpt.com "Flexible class - widgets library - Dart API"
-[6]: https://docs.flutter.dev/ui/layout/constraints?utm_source=chatgpt.com "Understanding constraints"
-[7]: https://api.flutter.dev/flutter/widgets/Spacer-class.html?utm_source=chatgpt.com "Spacer class - widgets library - Dart API"
-[8]: https://api.flutter.dev/flutter/widgets/Stack-class.html?utm_source=chatgpt.com "Stack class - widgets library - Dart API"
-[9]: https://api.flutter.dev/flutter/widgets/Positioned-class.html?utm_source=chatgpt.com "Positioned class - widgets library - Dart API"
-[10]: https://api.flutter.dev/flutter/widgets/Wrap-class.html?utm_source=chatgpt.com "Wrap class - widgets library - Dart API"
-[11]: https://api.flutter.dev/flutter/widgets/Flow-class.html?utm_source=chatgpt.com "Flow class - widgets library - Dart API"
-[12]: https://api.flutter.dev/flutter/widgets/Padding-class.html?utm_source=chatgpt.com "Padding class - widgets library - Dart API"
-[13]: https://api.flutter.dev/flutter/widgets/Center-class.html?utm_source=chatgpt.com "Center class - widgets library - Dart API"
-[14]: https://api.flutter.dev/flutter/widgets/Align-class.html?utm_source=chatgpt.com "Align class - widgets library - Dart API"
+[1]: https://docs.flutter.dev/ui/layout "Layouts in Flutter"
+[2]: https://api.flutter.dev/flutter/widgets/Row-class.html "Row class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/widgets/Column-class.html "Column class - widgets library - Dart API"
+[4]: https://api.flutter.dev/flutter/widgets/Expanded-class.html "Expanded class - widgets library - Dart API"
+[5]: https://api.flutter.dev/flutter/widgets/Flexible-class.html "Flexible class - widgets library - Dart API"
+[6]: https://docs.flutter.dev/ui/layout/constraints "Understanding constraints"
+[7]: https://api.flutter.dev/flutter/widgets/Spacer-class.html "Spacer class - widgets library - Dart API"
+[8]: https://api.flutter.dev/flutter/widgets/Stack-class.html "Stack class - widgets library - Dart API"
+[9]: https://api.flutter.dev/flutter/widgets/Positioned-class.html "Positioned class - widgets library - Dart API"
+[10]: https://api.flutter.dev/flutter/widgets/Wrap-class.html "Wrap class - widgets library - Dart API"
+[11]: https://api.flutter.dev/flutter/widgets/Flow-class.html "Flow class - widgets library - Dart API"
+[12]: https://api.flutter.dev/flutter/widgets/Padding-class.html "Padding class - widgets library - Dart API"
+[13]: https://api.flutter.dev/flutter/widgets/Center-class.html "Center class - widgets library - Dart API"
+[14]: https://api.flutter.dev/flutter/widgets/Align-class.html "Align class - widgets library - Dart API"

@@ -544,6 +544,50 @@ Use `MediaQuery.paddingOf(context)` when you need custom calculations.
 
 ---
 
+# 11.5 `OrientationBuilder`, `FittedBox`, and `MediaQuery.viewInsetsOf` (Keyboard)
+
+### `OrientationBuilder`
+
+Builds different UIs depending on whether the **parent constraints** are portrait or landscape:
+
+```dart
+OrientationBuilder(
+  builder: (context, orientation) {
+    return GridView.count(
+      crossAxisCount: orientation == Orientation.portrait ? 2 : 4,
+      children: List.generate(8, (i) => Card(child: Center(child: Text('Item $i')))),
+    );
+  },
+)
+```
+
+### `FittedBox`
+
+Scales its child down (or up) to fit inside constrained space — great for preventing text/logo overflow on narrow watches or small phones:
+
+```dart
+const SizedBox(
+  width: 140,
+  child: FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text('Long Dashboard Heading', style: TextStyle(fontSize: 28)),
+  ),
+)
+```
+
+### `MediaQuery.viewInsetsOf(context)` (Keyboard Height)
+
+When the software keyboard opens, `viewInsets.bottom` grows to the keyboard's height. Add it as bottom padding inside modals or custom bottom bars so input fields are never hidden:
+
+```dart
+Padding(
+  padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+  child: const TextField(decoration: InputDecoration(labelText: 'Comment')),
+)
+```
+
+---
+
 # 12. Breakpoints
 
 ## What are Breakpoints?
@@ -1528,9 +1572,9 @@ SafeArea(
 
 This approach gives a clean, maintainable, and production-ready responsive UI structure.
 
-[1]: https://docs.flutter.dev/ui/adaptive-responsive?utm_source=chatgpt.com "Adaptive and responsive design in Flutter"
-[2]: https://api.flutter.dev/flutter/widgets/MediaQuery-class.html?utm_source=chatgpt.com "MediaQuery class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/widgets/MediaQueryData/size.html?utm_source=chatgpt.com "size property - MediaQueryData class - widgets library"
-[4]: https://api.flutter.dev/flutter/widgets/LayoutBuilder-class.html?utm_source=chatgpt.com "LayoutBuilder class - widgets library - Dart API"
-[5]: https://api.flutter.dev/flutter/widgets/SafeArea-class.html?utm_source=chatgpt.com "SafeArea class - widgets library - Dart API"
-[6]: https://pub.dev/packages/flutter_screenutil/example?utm_source=chatgpt.com "flutter_screenutil example | Flutter package"
+[1]: https://docs.flutter.dev/ui/adaptive-responsive "Adaptive and responsive design in Flutter"
+[2]: https://api.flutter.dev/flutter/widgets/MediaQuery-class.html "MediaQuery class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/widgets/MediaQueryData/size.html "size property - MediaQueryData class - widgets library"
+[4]: https://api.flutter.dev/flutter/widgets/LayoutBuilder-class.html "LayoutBuilder class - widgets library - Dart API"
+[5]: https://api.flutter.dev/flutter/widgets/SafeArea-class.html "SafeArea class - widgets library - Dart API"
+[6]: https://pub.dev/packages/flutter_screenutil/example "flutter_screenutil example | Flutter package"

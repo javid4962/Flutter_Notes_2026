@@ -95,6 +95,37 @@ Text(
 | `overflow`  | Control overflow behavior      |
 | `softWrap`  | Allow/prevent wrapping         |
 
+### Detailed `TextStyle` & `TextOverflow` Subtopics with Examples
+
+```dart
+const Text(
+  'Flutter 2026 Complete Learning Guide',
+  textAlign: TextAlign.start,
+  maxLines: 2,
+  overflow: TextOverflow.ellipsis, // Shows "..." if text exceeds 2 lines
+  softWrap: true,
+  style: TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    fontStyle: FontStyle.italic,
+    letterSpacing: 0.8,
+    wordSpacing: 2.0,
+    height: 1.4, // Line height multiplier
+    color: Colors.indigo,
+    decoration: TextDecoration.underline,
+    decorationColor: Colors.orange,
+    decorationThickness: 2,
+  ),
+)
+```
+
+| `TextOverflow` Value | Behavior |
+| --- | --- |
+| `TextOverflow.clip` | Cuts off overflowing text sharply |
+| `TextOverflow.ellipsis` | Truncates with `...` |
+| `TextOverflow.fade` | Fades overflowing edge to transparent |
+| `TextOverflow.visible` | Renders outside its layout box |
+
 ---
 
 ## Example: Product Price
@@ -182,9 +213,9 @@ Here, `Hello` is black and `Flutter` is blue/bold.
 
 ---
 
-## Better Alternative: `Text.rich`
+## Better Alternative: `Text.rich` (Plus Clickable `TextSpan` & `WidgetSpan`)
 
-For many cases, `Text.rich` is easier than direct `RichText`.
+For many cases, `Text.rich` is easier than direct `RichText` because it inherits the nearest `DefaultTextStyle` automatically.
 
 ```dart
 const Text.rich(
@@ -197,6 +228,37 @@ const Text.rich(
           color: Colors.green,
           fontWeight: FontWeight.bold,
         ),
+      ),
+    ],
+  ),
+)
+```
+
+### Clickable `TextSpan` & Inline `WidgetSpan` Example
+
+Use `TapGestureRecognizer` for clickable words (like "Terms") and `WidgetSpan` to embed icons/badges inline inside text:
+
+```dart
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+
+Text.rich(
+  TextSpan(
+    text: 'Verified ',
+    children: [
+      const WidgetSpan(
+        alignment: PlaceholderAlignment.middle,
+        child: Icon(Icons.verified, color: Colors.blue, size: 18),
+      ),
+      const TextSpan(text: ' — Read our '),
+      TextSpan(
+        text: 'Terms & Conditions',
+        style: const TextStyle(
+          color: Colors.blue,
+          decoration: TextDecoration.underline,
+        ),
+        recognizer: TapGestureRecognizer()
+          ..onTap = () => debugPrint('Terms tapped'),
       ),
     ],
   ),
@@ -278,7 +340,7 @@ flutter:
 
 ---
 
-## Network Image Example
+## Network Image Example (With `loadingBuilder` & `errorBuilder`)
 
 ```dart
 Image.network(
@@ -286,6 +348,39 @@ Image.network(
   width: 200,
   height: 120,
   fit: BoxFit.cover,
+  loadingBuilder: (context, child, loadingProgress) {
+    if (loadingProgress == null) return child;
+    return const SizedBox(
+      width: 200,
+      height: 120,
+      child: Center(child: CircularProgressIndicator()),
+    );
+  },
+  errorBuilder: (context, error, stackTrace) {
+    return const Icon(Icons.broken_image, size: 48, color: Colors.grey);
+  },
+)
+```
+
+---
+
+## File & Memory Image Examples (`Image.file` & `Image.memory`)
+
+```dart
+// 1. Image.file (requires dart:io File, e.g. from image_picker)
+Image.file(
+  File('/path/to/photo.jpg'),
+  width: 150,
+  height: 150,
+  fit: BoxFit.cover,
+)
+
+// 2. Image.memory (from Uint8List bytes, e.g. base64 or camera buffer)
+Image.memory(
+  imageBytes,
+  width: 150,
+  height: 150,
+  fit: BoxFit.contain,
 )
 ```
 
@@ -312,15 +407,25 @@ Image.asset(
 
 ---
 
-## Common `BoxFit` Values
+## Common `BoxFit` Values (With Explanations)
 
-| Value              | Meaning                                |
-| ------------------ | -------------------------------------- |
-| `BoxFit.cover`     | Fill box, may crop                     |
-| `BoxFit.contain`   | Show full image, may leave empty space |
-| `BoxFit.fill`      | Stretch image                          |
-| `BoxFit.fitWidth`  | Fit based on width                     |
-| `BoxFit.fitHeight` | Fit based on height                    |
+| Value | Meaning |
+| --- | --- |
+| `BoxFit.cover` | Scales to fill entire box while keeping aspect ratio (may crop edges) |
+| `BoxFit.contain` | Shows full image without cropping (may leave empty space) |
+| `BoxFit.fill` | Stretches image to fill exact width & height (may distort aspect ratio) |
+| `BoxFit.fitWidth` | Matches box width exactly; height scales proportionally |
+| `BoxFit.fitHeight` | Matches box height exactly; width scales proportionally |
+| `BoxFit.none` | Keeps original image size centered; crops if larger than box |
+| `BoxFit.scaleDown` | Like `none` if image is smaller, or `contain` if larger |
+
+```dart
+SizedBox(
+  width: 160,
+  height: 100,
+  child: Image.asset('assets/images/food.png', fit: BoxFit.contain),
+)
+```
 
 ---
 
@@ -482,7 +587,27 @@ Container(
 | `alignment`  | Child alignment                  |
 | `color`      | Background color                 |
 | `decoration` | Border, radius, shadow, gradient |
+| `constraints`| Min/max width & height           |
+| `transform`  | 2D/3D `Matrix4` transform        |
 | `child`      | Widget inside container          |
+
+### `Container` with Gradient, Border, Constraints & Transform
+
+```dart
+Container(
+  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+  constraints: const BoxConstraints(minWidth: 180, maxWidth: 300),
+  transform: Matrix4.rotationZ(-0.03),
+  decoration: BoxDecoration(
+    gradient: const LinearGradient(
+      colors: [Colors.deepPurple, Colors.indigo],
+    ),
+    border: Border.all(color: Colors.white, width: 2),
+    borderRadius: BorderRadius.circular(14),
+  ),
+  child: const Text('Promo Badge', style: TextStyle(color: Colors.white)),
+)
+```
 
 ---
 
@@ -569,6 +694,14 @@ SizedBox(
 ```
 
 This makes the button 200 width and 50 height.
+
+### Named Constructors of `SizedBox`
+
+```dart
+const SizedBox.shrink()                   // 0x0 empty widget (great conditional placeholder)
+const SizedBox.square(dimension: 48, child: Icon(Icons.star)) // Equal width & height
+const SizedBox.expand(child: Center(child: Text('Full')))     // Fills parent completely
+```
 
 ---
 
@@ -667,6 +800,18 @@ Card(
 | `shape`        | Border radius/shape |
 | `color`        | Background color    |
 | `clipBehavior` | Clip child content  |
+
+### Material 3 `Card` Variants (`elevated`, `Card.filled`, `Card.outlined`)
+
+```dart
+Column(
+  children: const [
+    Card(child: ListTile(title: Text('Elevated Card (default)'))),
+    Card.filled(child: ListTile(title: Text('Filled Card'))),
+    Card.outlined(child: ListTile(title: Text('Outlined Card'))),
+  ],
+)
+```
 
 ---
 
@@ -825,6 +970,21 @@ Column(
 )
 ```
 
+### `VerticalDivider` (Used Inside `Row`)
+
+```dart
+const IntrinsicHeight(
+  child: Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Text('120\nPosts', textAlign: TextAlign.center),
+      VerticalDivider(width: 32, thickness: 1, color: Colors.grey),
+      Text('4.5K\nFollowers', textAlign: TextAlign.center),
+    ],
+  ),
+)
+```
+
 ---
 
 # 11. `ListTile` Widget
@@ -857,8 +1017,28 @@ const ListTile(
 | `subtitle` | Secondary text    |
 | `trailing` | Right-side widget |
 | `onTap`    | Tap action        |
+| `onLongPress` | Long-press action |
 | `dense`    | Compact layout    |
+| `isThreeLine` | Aligns leading/trailing for 3-line subtitle |
 | `selected` | Selected state    |
+| `enabled`  | Disables tap & dims row when `false` |
+
+### Example: `selected`, `isThreeLine`, `dense`, and `onLongPress`
+
+```dart
+ListTile(
+  leading: const Icon(Icons.notifications),
+  title: const Text('Order #1024 Shipped'),
+  subtitle: const Text('Your package left the sorting hub.\nExpected delivery: Tomorrow.'),
+  isThreeLine: true,
+  dense: true,
+  selected: true,
+  selectedTileColor: Colors.blue.withValues(alpha: 0.1),
+  trailing: const Icon(Icons.chevron_right),
+  onTap: () => debugPrint('Tapped'),
+  onLongPress: () => debugPrint('Long pressed'),
+)
+```
 
 ---
 
@@ -1293,14 +1473,14 @@ Card(
 
 This combination is commonly used in profile screens, settings screens, product lists, chat lists, doctor lists, and dashboard menus.
 
-[1]: https://docs.flutter.dev/ui/widgets?utm_source=chatgpt.com "Widget catalog"
-[2]: https://api.flutter.dev/flutter/widgets/Text-class.html?utm_source=chatgpt.com "Text class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/widgets/RichText-class.html?utm_source=chatgpt.com "RichText class - widgets library - Dart API"
-[4]: https://api.flutter.dev/flutter/widgets/Image-class.html?utm_source=chatgpt.com "Image class - widgets library - Dart API"
-[5]: https://api.flutter.dev/flutter/material/Icons-class.html?utm_source=chatgpt.com "Icons class - material library - Dart API"
-[6]: https://api.flutter.dev/flutter/widgets/Container-class.html?utm_source=chatgpt.com "Container class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/widgets/SizedBox-class.html?utm_source=chatgpt.com "SizedBox class - widgets library - Dart API"
-[8]: https://api.flutter.dev/flutter/material/Card-class.html?utm_source=chatgpt.com "Card class - material library - Dart API"
-[9]: https://api.flutter.dev/flutter/material/CircleAvatar-class.html?utm_source=chatgpt.com "CircleAvatar class - material library - Dart API"
-[10]: https://api.flutter.dev/flutter/material/Divider-class.html?utm_source=chatgpt.com "Divider class - material library - Dart API"
-[11]: https://api.flutter.dev/flutter/material/ListTile-class.html?utm_source=chatgpt.com "ListTile class - material library - Dart API"
+[1]: https://docs.flutter.dev/ui/widgets "Widget catalog"
+[2]: https://api.flutter.dev/flutter/widgets/Text-class.html "Text class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/widgets/RichText-class.html "RichText class - widgets library - Dart API"
+[4]: https://api.flutter.dev/flutter/widgets/Image-class.html "Image class - widgets library - Dart API"
+[5]: https://api.flutter.dev/flutter/material/Icons-class.html "Icons class - material library - Dart API"
+[6]: https://api.flutter.dev/flutter/widgets/Container-class.html "Container class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/widgets/SizedBox-class.html "SizedBox class - widgets library - Dart API"
+[8]: https://api.flutter.dev/flutter/material/Card-class.html "Card class - material library - Dart API"
+[9]: https://api.flutter.dev/flutter/material/CircleAvatar-class.html "CircleAvatar class - material library - Dart API"
+[10]: https://api.flutter.dev/flutter/material/Divider-class.html "Divider class - material library - Dart API"
+[11]: https://api.flutter.dev/flutter/material/ListTile-class.html "ListTile class - material library - Dart API"

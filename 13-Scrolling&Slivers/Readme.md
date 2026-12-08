@@ -393,9 +393,38 @@ CustomScrollView(
 | `floating`        | App bar appears as soon as user scrolls up    |
 | `pinned`          | App bar remains visible at top when collapsed |
 | `snap`            | Floating app bar snaps fully visible/hidden   |
+| `stretch`         | Stretches header on overscroll (`BouncingScrollPhysics`) |
 | `flexibleSpace`   | Expandable area behind app bar                |
 | `bottom`          | TabBar or extra bottom widget                 |
 | `actions`         | Right-side icons                              |
+
+### Example: Stretchable `SliverAppBar` with `actions` and `StretchMode`
+
+```dart
+CustomScrollView(
+  physics: const BouncingScrollPhysics(),
+  slivers: [
+    SliverAppBar(
+      expandedHeight: 220,
+      collapsedHeight: 64,
+      pinned: true,
+      stretch: true,
+      actions: [
+        IconButton(icon: const Icon(Icons.share), onPressed: () {}),
+      ],
+      flexibleSpace: const FlexibleSpaceBar(
+        title: Text('Profile'),
+        stretchModes: [
+          StretchMode.zoomBackground,
+          StretchMode.blurBackground,
+          StretchMode.fadeTitle,
+        ],
+        background: FlutterLogo(size: 120),
+      ),
+    ),
+  ],
+)
+```
 
 ---
 
@@ -610,6 +639,53 @@ SliverList(
 ```
 
 Use this when the list is small and fixed.
+
+---
+
+# 15.5 `SliverFixedExtentList` & `SliverPadding` & `SliverFillRemaining`
+
+### `SliverFixedExtentList`
+
+Much faster than `SliverList` when every item has the exact same height (`itemExtent`):
+
+```dart
+SliverFixedExtentList(
+  itemExtent: 64,
+  delegate: SliverChildBuilderDelegate(
+    (context, index) => ListTile(title: Text('Fixed Row $index')),
+    childCount: 100,
+  ),
+)
+```
+
+### `SliverPadding`
+
+Adds padding around any sliver (you cannot wrap a sliver in normal `Padding`):
+
+```dart
+SliverPadding(
+  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  sliver: SliverList(
+    delegate: SliverChildBuilderDelegate(
+      (context, index) => Card(child: ListTile(title: Text('Item $index'))),
+      childCount: 10,
+    ),
+  ),
+)
+```
+
+### `SliverFillRemaining`
+
+Fills whatever vertical viewport space remains below earlier slivers (ideal for empty states or bottom-pinned footers inside `CustomScrollView`):
+
+```dart
+SliverFillRemaining(
+  hasScrollBody: false,
+  child: Center(
+    child: Text('No more results'),
+  ),
+)
+```
 
 ---
 
@@ -1461,8 +1537,8 @@ CustomScrollView(
 
 This pattern is used in professional Flutter apps for dashboards, product pages, profile pages, social feeds, e-commerce screens, and advanced scrollable layouts.
 
-[1]: https://api.flutter.dev/flutter/widgets/CustomScrollView-class.html?utm_source=chatgpt.com "CustomScrollView class - widgets library - Dart API"
-[2]: https://api.flutter.dev/flutter/widgets/SingleChildScrollView-class.html?utm_source=chatgpt.com "SingleChildScrollView class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/widgets/CustomScrollView/slivers.html?utm_source=chatgpt.com "slivers property - CustomScrollView class - widgets library"
-[4]: https://api.flutter.dev/flutter/material/SliverAppBar-class.html?utm_source=chatgpt.com "SliverAppBar class - material library - Dart API"
-[5]: https://api.flutter.dev/flutter/widgets/PinnedHeaderSliver-class.html?utm_source=chatgpt.com "PinnedHeaderSliver class - widgets library - Dart API"
+[1]: https://api.flutter.dev/flutter/widgets/CustomScrollView-class.html "CustomScrollView class - widgets library - Dart API"
+[2]: https://api.flutter.dev/flutter/widgets/SingleChildScrollView-class.html "SingleChildScrollView class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/widgets/CustomScrollView/slivers.html "slivers property - CustomScrollView class - widgets library"
+[4]: https://api.flutter.dev/flutter/material/SliverAppBar-class.html "SliverAppBar class - material library - Dart API"
+[5]: https://api.flutter.dev/flutter/widgets/PinnedHeaderSliver-class.html "PinnedHeaderSliver class - widgets library - Dart API"

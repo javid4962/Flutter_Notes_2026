@@ -903,6 +903,50 @@ Circle/oval          → ClipOval
 Custom wave/blob     → ClipPath
 ```
 
+### Examples of `ClipRect`, `ClipRRect`, and `ClipOval`
+
+```dart
+// 1. ClipRRect (rounded image corners)
+ClipRRect(
+  borderRadius: BorderRadius.circular(16),
+  child: Image.network('https://example.com/photo.jpg', width: 120, height: 120, fit: BoxFit.cover),
+)
+
+// 2. ClipOval (circular/oval crop)
+ClipOval(
+  child: Image.network('https://example.com/avatar.jpg', width: 80, height: 80, fit: BoxFit.cover),
+)
+```
+
+---
+
+# 18.5 Canvas Transforms (`save`, `restore`, `translate`, `rotate`) & `TextPainter`
+
+When drawing rotated or translated elements on `Canvas`, wrap them with `canvas.save()` and `canvas.restore()` so transforms don't affect later shapes. Use `TextPainter` to render text directly on `Canvas`:
+
+```dart
+void paintLabelAndRotatedBox(Canvas canvas, Size size) {
+  canvas.save();
+  canvas.translate(size.width / 2, size.height / 2);
+  canvas.rotate(0.4); // Radians
+  canvas.drawRect(
+    const Rect.fromLTWH(-40, -20, 80, 40),
+    Paint()..color = Colors.teal,
+  );
+  canvas.restore(); // Resets translate/rotate back to (0, 0)
+
+  final textPainter = TextPainter(
+    text: const TextSpan(
+      text: 'Canvas Text',
+      style: TextStyle(color: Colors.black, fontSize: 16),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+
+  textPainter.paint(canvas, const Offset(16, 16));
+}
+```
+
 ---
 
 # 19. CustomPaint vs ClipPath Example
@@ -1196,6 +1240,37 @@ final FragmentProgram program =
     await FragmentProgram.fromAsset('assets/shaders/gradient.frag');
 
 final FragmentShader shader = program.fragmentShader();
+```
+
+### Example GLSL `.frag` File & Setting Uniforms in Dart
+
+`assets/shaders/gradient.frag`:
+
+```glsl
+#include <flutter/runtime_effect.glsl>
+
+uniform vec2 uSize;
+uniform float uTime;
+out vec4 fragColor;
+
+void main() {
+  vec2 uv = FlutterFragCoord().xy / uSize;
+  float wave = 0.5 + 0.5 * sin(uTime + uv.x * 6.2831);
+  fragColor = vec4(uv.x, wave, uv.y, 1.0);
+}
+```
+
+Passing `uSize` (indices `0`, `1`) and `uTime` (index `2`) from Dart:
+
+```dart
+shader.setFloat(0, size.width);
+shader.setFloat(1, size.height);
+shader.setFloat(2, elapsedSeconds);
+
+canvas.drawRect(
+  Offset.zero & size,
+  Paint()..shader = shader,
+);
 ```
 
 `FragmentProgram` creates shader objects used by `Paint.shader`, and the API provides `FragmentProgram.fromAsset` for loading shader programs from assets. ([Flutter API Docs][8])
@@ -1867,11 +1942,11 @@ Path is the custom shape.
 Shader is the advanced coloring/effect system.
 ```
 
-[1]: https://api.flutter.dev/flutter/widgets/CustomPaint-class.html?utm_source=chatgpt.com "CustomPaint class - widgets library - Dart API"
-[2]: https://api.flutter.dev/flutter/rendering/CustomPainter/paint.html?utm_source=chatgpt.com "paint method - CustomPainter class - rendering library"
-[3]: https://api.flutter.dev/flutter/dart-ui/Canvas-class.html?utm_source=chatgpt.com "Canvas class - dart:ui library"
-[4]: https://api.flutter.dev/flutter/widgets/ClipPath-class.html?utm_source=chatgpt.com "ClipPath class - widgets library - Dart API"
-[5]: https://api.flutter.dev/flutter/rendering/CustomClipper-class.html?utm_source=chatgpt.com "CustomClipper class - rendering library - Dart API"
-[6]: https://docs.flutter.dev/ui/design/graphics/fragment-shaders?utm_source=chatgpt.com "Writing and using fragment shaders"
-[7]: https://api.flutter.dev/flutter/dart-ui/FragmentShader-class.html?utm_source=chatgpt.com "FragmentShader class - dart:ui library"
-[8]: https://api.flutter.dev/flutter/dart-ui/FragmentProgram-class.html?utm_source=chatgpt.com "FragmentProgram class - dart:ui library"
+[1]: https://api.flutter.dev/flutter/widgets/CustomPaint-class.html "CustomPaint class - widgets library - Dart API"
+[2]: https://api.flutter.dev/flutter/rendering/CustomPainter/paint.html "paint method - CustomPainter class - rendering library"
+[3]: https://api.flutter.dev/flutter/dart-ui/Canvas-class.html "Canvas class - dart:ui library"
+[4]: https://api.flutter.dev/flutter/widgets/ClipPath-class.html "ClipPath class - widgets library - Dart API"
+[5]: https://api.flutter.dev/flutter/rendering/CustomClipper-class.html "CustomClipper class - rendering library - Dart API"
+[6]: https://docs.flutter.dev/ui/design/graphics/fragment-shaders "Writing and using fragment shaders"
+[7]: https://api.flutter.dev/flutter/dart-ui/FragmentShader-class.html "FragmentShader class - dart:ui library"
+[8]: https://api.flutter.dev/flutter/dart-ui/FragmentProgram-class.html "FragmentProgram class - dart:ui library"

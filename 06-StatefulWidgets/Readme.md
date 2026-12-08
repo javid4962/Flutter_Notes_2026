@@ -890,6 +890,80 @@ dispose() releases them
 This prevents memory leaks
 ```
 
+### Example: `StreamSubscription` Lifecycle (`initState` + `dispose`)
+
+Always store subscriptions so you can cancel them in `dispose()`:
+
+```dart
+import 'dart:async';
+import 'package:flutter/material.dart';
+
+class ClockWatcher extends StatefulWidget {
+  const ClockWatcher({super.key});
+
+  @override
+  State<ClockWatcher> createState() => _ClockWatcherState();
+}
+
+class _ClockWatcherState extends State<ClockWatcher> {
+  late StreamSubscription<int> _subscription;
+  int _seconds = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscription = Stream.periodic(
+      const Duration(seconds: 1),
+      (count) => count + 1,
+    ).listen((tick) {
+      if (!mounted) return;
+      setState(() => _seconds = tick);
+    });
+  }
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Text('Elapsed: $_seconds s');
+  }
+}
+```
+
+---
+
+# 13.5 `deactivate()` and `reassemble()`
+
+### `deactivate()`
+
+`deactivate()` is called when the framework temporarily or permanently removes the `State` object from the widget tree (for example, right before `dispose()`, or when a `GlobalKey` moves a widget to a different parent in the same frame):
+
+```dart
+@override
+void deactivate() {
+  debugPrint('State deactivated from current tree location');
+  super.deactivate();
+}
+```
+
+If the widget is NOT reinserted into the tree by the end of the frame, Flutter next calls `dispose()`.
+
+### `reassemble()`
+
+`reassemble()` is called only in **debug mode** whenever you trigger **Hot Reload**. It lets you refresh debug caches without losing state:
+
+```dart
+@override
+void reassemble() {
+  super.reassemble();
+  debugPrint('Hot reload triggered!');
+}
+```
+
 ---
 
 # 14. `mounted`
@@ -1684,10 +1758,10 @@ Controller leaks
 Unexpected UI bugs
 ```
 
-[1]: https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html?utm_source=chatgpt.com "StatefulWidget class - widgets library - Dart API"
-[2]: https://api.flutter.dev/flutter/widgets/State-class.html?utm_source=chatgpt.com "State class - widgets library - Dart API"
-[3]: https://api.flutter.dev/flutter/widgets/State/initState.html?utm_source=chatgpt.com "initState method - State class - widgets library - Dart API"
-[4]: https://api.flutter.dev/flutter/widgets/State/setState.html?utm_source=chatgpt.com "setState method - State class - widgets library - Dart API"
-[5]: https://api.flutter.dev/flutter/widgets/State/didUpdateWidget.html?utm_source=chatgpt.com "didUpdateWidget method - State class - widgets library"
-[6]: https://api.flutter.dev/flutter/widgets/State/mounted.html?utm_source=chatgpt.com "mounted property - State class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/widgets/State/dispose.html?utm_source=chatgpt.com "dispose method - State class - widgets library - Dart API"
+[1]: https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html "StatefulWidget class - widgets library - Dart API"
+[2]: https://api.flutter.dev/flutter/widgets/State-class.html "State class - widgets library - Dart API"
+[3]: https://api.flutter.dev/flutter/widgets/State/initState.html "initState method - State class - widgets library - Dart API"
+[4]: https://api.flutter.dev/flutter/widgets/State/setState.html "setState method - State class - widgets library - Dart API"
+[5]: https://api.flutter.dev/flutter/widgets/State/didUpdateWidget.html "didUpdateWidget method - State class - widgets library"
+[6]: https://api.flutter.dev/flutter/widgets/State/mounted.html "mounted property - State class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/widgets/State/dispose.html "dispose method - State class - widgets library - Dart API"

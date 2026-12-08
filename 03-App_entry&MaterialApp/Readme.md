@@ -146,13 +146,75 @@ Start the app with HomeScreen.
 
 ## Common Properties of `MaterialApp`
 
-| Property                     | Purpose                      |
-| ---------------------------- | ---------------------------- |
-| `title`                      | App title used by the system |
-| `home`                       | First screen of the app      |
-| `routes`                     | Named navigation pages       |
-| `theme`                      | App colors, fonts, styles    |
-| `debugShowCheckedModeBanner` | Shows/hides debug banner     |
+| Property | Purpose |
+| --- | --- |
+| `title` | App title used by the OS task switcher |
+| `home` | First screen of the app (default `/` route) |
+| `routes` | Named navigation route table |
+| `initialRoute` | Starting route name when using `routes` |
+| `onGenerateRoute` | Dynamic route factory (handles route arguments) |
+| `onUnknownRoute` | Fallback 404 screen when a route name is not found |
+| `theme` / `darkTheme` / `themeMode` | App colors, typography, and light/dark switching |
+| `debugShowCheckedModeBanner` | Shows/hides the top-right DEBUG ribbon |
+| `navigatorKey` | Global key to navigate without local `BuildContext` |
+| `builder` | Wraps every route (e.g., global text scale clamp or loading overlay) |
+| `locale` / `supportedLocales` / `localizationsDelegates` | Multi-language and RTL setup |
+
+### Examples for Important `MaterialApp` Properties
+
+#### `theme`, `darkTheme`, and `themeMode`
+
+```dart
+MaterialApp(
+  theme: ThemeData.light(useMaterial3: true),
+  darkTheme: ThemeData.dark(useMaterial3: true),
+  themeMode: ThemeMode.system, // Follows device light/dark mode
+  home: const HomeScreen(),
+)
+```
+
+#### `onGenerateRoute` (Passing Arguments to Named Routes)
+
+```dart
+MaterialApp(
+  onGenerateRoute: (settings) {
+    if (settings.name == '/details') {
+      final productId = settings.arguments as int;
+      return MaterialPageRoute(
+        builder: (_) => DetailsScreen(productId: productId),
+      );
+    }
+    return MaterialPageRoute(builder: (_) => const HomeScreen());
+  },
+)
+```
+
+#### `onUnknownRoute` (404 Fallback Screen)
+
+```dart
+MaterialApp(
+  routes: {'/': (_) => const HomeScreen()},
+  onUnknownRoute: (settings) {
+    return MaterialPageRoute(
+      builder: (_) => Scaffold(
+        appBar: AppBar(title: const Text('Not Found')),
+        body: Center(child: Text('No route defined for ${settings.name}')),
+      ),
+    );
+  },
+)
+```
+
+#### `builder` (Wrapping Every Screen)
+
+```dart
+MaterialApp(
+  builder: (context, child) {
+    return SafeArea(child: child ?? const SizedBox.shrink());
+  },
+  home: const HomeScreen(),
+)
+```
 
 ---
 
@@ -217,6 +279,41 @@ Floating button
 
 `Scaffold` provides these areas easily.
 
+### All Major `Scaffold` Slots with Example
+
+| Property | Purpose |
+| --- | --- |
+| `appBar` | Top bar widget (`AppBar`) |
+| `body` | Primary screen content |
+| `floatingActionButton` | Primary circular/extended action button |
+| `floatingActionButtonLocation` | Placement of the FAB (`endFloat`, `centerDocked`, etc.) |
+| `drawer` / `endDrawer` | Left and right slide-out navigation drawers |
+| `bottomNavigationBar` | Bottom tabs (`NavigationBar` / `BottomNavigationBar`) |
+| `backgroundColor` | Custom page background color |
+| `resizeToAvoidBottomInset` | Whether body resizes when keyboard opens (`true` by default) |
+
+```dart
+Scaffold(
+  backgroundColor: Colors.grey.shade50,
+  appBar: AppBar(title: const Text('Store')),
+  drawer: const Drawer(
+    child: Center(child: Text('Menu Drawer')),
+  ),
+  body: const Center(child: Text('Main Store Body')),
+  floatingActionButton: FloatingActionButton(
+    onPressed: () {},
+    child: const Icon(Icons.add_shopping_cart),
+  ),
+  floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+  bottomNavigationBar: NavigationBar(
+    destinations: const [
+      NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+      NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+    ],
+  ),
+)
+```
+
 ---
 
 # 5. `AppBar`
@@ -248,14 +345,38 @@ Scaffold(
 
 ## Common Properties of `AppBar`
 
-| Property          | Purpose                                  |
-| ----------------- | ---------------------------------------- |
-| `title`           | Shows screen title                       |
-| `backgroundColor` | Sets app bar color                       |
-| `centerTitle`     | Centers the title                        |
-| `leading`         | Left-side widget, usually back/menu icon |
-| `actions`         | Right-side buttons/icons                 |
-| `elevation`       | Shadow below app bar                     |
+| Property | Purpose |
+| --- | --- |
+| `title` | Shows screen title |
+| `backgroundColor` | Sets app bar background color |
+| `foregroundColor` | Sets default color for title and icons |
+| `centerTitle` | Centers the title (`bool`) |
+| `leading` | Left-side widget, usually back/menu icon |
+| `automaticallyImplyLeading` | Auto-adds back arrow or drawer button when `true` |
+| `actions` | Right-side buttons/icons (`List<Widget>`) |
+| `elevation` | Shadow below app bar |
+| `scrolledUnderElevation` | Material 3 elevation when content scrolls under the bar |
+| `bottom` | Extra widget below title (typically `TabBar`) |
+| `flexibleSpace` | Background widget stacked behind title (e.g., gradient) |
+
+### Example: `AppBar` with Gradient `flexibleSpace` and `foregroundColor`
+
+```dart
+AppBar(
+  title: const Text('Catalog'),
+  centerTitle: true,
+  foregroundColor: Colors.white,
+  automaticallyImplyLeading: false,
+  scrolledUnderElevation: 0,
+  flexibleSpace: Container(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        colors: [Colors.indigo, Colors.blue],
+      ),
+    ),
+  ),
+)
+```
 
 ---
 
@@ -1354,11 +1475,11 @@ debugShowCheckedModeBanner = debug label control
 
 This structure is the foundation for building almost every beginner Flutter screen.
 
-[1]: https://api.flutter.dev/flutter/material/MaterialApp-class.html?utm_source=chatgpt.com "MaterialApp class - material library - Dart API"
-[2]: https://api.flutter.dev/flutter/material/Scaffold-class.html?utm_source=chatgpt.com "Scaffold class - material library - Dart API"
-[3]: https://api.flutter.dev/flutter/material/AppBar-class.html?utm_source=chatgpt.com "AppBar class - material library - Dart API"
-[4]: https://api.flutter.dev/flutter/material/AppBar/title.html?utm_source=chatgpt.com "title property - AppBar class - material library - Dart API"
-[5]: https://api.flutter.dev/flutter/material/MaterialApp/debugShowCheckedModeBanner.html?utm_source=chatgpt.com "debugShowCheckedModeBanner - material.dart"
-[6]: https://api.flutter.dev/flutter/material/MaterialApp/routes.html?utm_source=chatgpt.com "routes property - MaterialApp class - material library"
-[7]: https://api.flutter.dev/flutter/material/MaterialApp/home.html?utm_source=chatgpt.com "home property - MaterialApp class - material library - Dart API"
-[8]: https://api.flutter.dev/flutter/material/MaterialApp/MaterialApp.html?utm_source=chatgpt.com "MaterialApp constructor - Dart API"
+[1]: https://api.flutter.dev/flutter/material/MaterialApp-class.html "MaterialApp class - material library - Dart API"
+[2]: https://api.flutter.dev/flutter/material/Scaffold-class.html "Scaffold class - material library - Dart API"
+[3]: https://api.flutter.dev/flutter/material/AppBar-class.html "AppBar class - material library - Dart API"
+[4]: https://api.flutter.dev/flutter/material/AppBar/title.html "title property - AppBar class - material library - Dart API"
+[5]: https://api.flutter.dev/flutter/material/MaterialApp/debugShowCheckedModeBanner.html "debugShowCheckedModeBanner - material.dart"
+[6]: https://api.flutter.dev/flutter/material/MaterialApp/routes.html "routes property - MaterialApp class - material library"
+[7]: https://api.flutter.dev/flutter/material/MaterialApp/home.html "home property - MaterialApp class - material library - Dart API"
+[8]: https://api.flutter.dev/flutter/material/MaterialApp/MaterialApp.html "MaterialApp constructor - Dart API"

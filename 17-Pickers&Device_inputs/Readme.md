@@ -144,6 +144,29 @@ Delivery date
 Event date
 ```
 
+### `showDateRangePicker` & `selectableDayPredicate`
+
+Use `showDateRangePicker` for hotel/trip bookings, and `selectableDayPredicate` to disable unavailable dates (such as weekends):
+
+```dart
+// 1. Date Range Picker
+final DateTimeRange? range = await showDateRangePicker(
+  context: context,
+  firstDate: DateTime.now(),
+  lastDate: DateTime(2030),
+  helpText: 'Select Check-in & Check-out',
+);
+
+// 2. Disable Sundays in showDatePicker
+final DateTime? weekdayOnly = await showDatePicker(
+  context: context,
+  initialDate: DateTime.now(),
+  firstDate: DateTime(2024),
+  lastDate: DateTime(2030),
+  selectableDayPredicate: (day) => day.weekday != DateTime.sunday,
+);
+```
+
 ---
 
 # 3. Time Picker
@@ -687,6 +710,30 @@ TextFormField(
 
 ---
 
+## Custom `TextInputFormatter` (Example: Auto Uppercase)
+
+You can extend `TextInputFormatter` to transform input in real time (e.g., PAN card, promo code, or vehicle plate):
+
+```dart
+class UpperCaseTextFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    return newValue.copyWith(text: newValue.text.toUpperCase());
+  }
+}
+
+// Usage:
+TextField(
+  inputFormatters: [UpperCaseTextFormatter()],
+  decoration: const InputDecoration(labelText: 'Promo Code'),
+)
+```
+
+---
+
 # 9. Keyboard Types
 
 ## What is `keyboardType`?
@@ -716,6 +763,31 @@ Flutter’s `TextField.keyboardType` property controls the type of keyboard used
 | `TextInputType.multiline`       | Multi-line text        |
 | `TextInputType.datetime`        | Date/time input        |
 | `TextInputType.visiblePassword` | Password visible input |
+
+### Examples for Additional `TextInputType` & `TextInputAction` Values
+
+```dart
+// Decimal & signed numbers (e.g., price or temperature)
+const TextField(
+  keyboardType: TextInputType.numberWithOptions(decimal: true, signed: true),
+  decoration: InputDecoration(labelText: 'Price (₹)'),
+)
+
+// URL keyboard with "Go" action
+const TextField(
+  keyboardType: TextInputType.url,
+  textInputAction: TextInputAction.go,
+  decoration: InputDecoration(labelText: 'Website'),
+)
+
+// Person name with auto-capitalized words + autofill
+const TextField(
+  keyboardType: TextInputType.name,
+  textCapitalization: TextCapitalization.words,
+  autofillHints: [AutofillHints.name],
+  decoration: InputDecoration(labelText: 'Full Name'),
+)
+```
 
 ---
 
@@ -1531,9 +1603,9 @@ Validation
 
 These concepts are essential for building professional registration forms, booking forms, doctor profile forms, product upload forms, job application forms, and profile update screens.
 
-[1]: https://api.flutter.dev/flutter/material/showDatePicker.html?utm_source=chatgpt.com "showDatePicker function - material library - Dart API"
-[2]: https://pub.dev/packages/file_picker?utm_source=chatgpt.com "file_picker | Flutter package"
-[3]: https://pub.dev/packages/image_picker?utm_source=chatgpt.com "image_picker | Flutter package"
-[4]: https://api.flutter.dev/flutter/services/TextInputFormatter-class.html?utm_source=chatgpt.com "TextInputFormatter class - services library - Dart API"
-[5]: https://api.flutter.dev/flutter/material/TextField/keyboardType.html?utm_source=chatgpt.com "keyboardType property - TextField class - material library"
-[6]: https://docs.flutter.dev/ui/interactivity/focus?utm_source=chatgpt.com "Understanding Flutter's keyboard focus system"
+[1]: https://api.flutter.dev/flutter/material/showDatePicker.html "showDatePicker function - material library - Dart API"
+[2]: https://pub.dev/packages/file_picker "file_picker | Flutter package"
+[3]: https://pub.dev/packages/image_picker "image_picker | Flutter package"
+[4]: https://api.flutter.dev/flutter/services/TextInputFormatter-class.html "TextInputFormatter class - services library - Dart API"
+[5]: https://api.flutter.dev/flutter/material/TextField/keyboardType.html "keyboardType property - TextField class - material library"
+[6]: https://docs.flutter.dev/ui/interactivity/focus "Understanding Flutter's keyboard focus system"

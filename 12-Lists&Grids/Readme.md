@@ -486,6 +486,40 @@ class ProductGridScreen extends StatelessWidget {
 
 ---
 
+## 8.3 `GridView.extent` & `SliverGridDelegateWithMaxCrossAxisExtent` (Responsive Grid)
+
+Instead of hardcoding columns, specify `maxCrossAxisExtent` (maximum width per tile) so phones show 2 columns while tablets automatically show 4+:
+
+```dart
+GridView.extent(
+  maxCrossAxisExtent: 180,
+  crossAxisSpacing: 12,
+  mainAxisSpacing: 12,
+  padding: const EdgeInsets.all(12),
+  children: List.generate(
+    10,
+    (i) => Card(child: Center(child: Text('Tile ${i + 1}'))),
+  ),
+)
+```
+
+Or with `GridView.builder`:
+
+```dart
+GridView.builder(
+  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+    maxCrossAxisExtent: 200,
+    crossAxisSpacing: 12,
+    mainAxisSpacing: 12,
+    childAspectRatio: 1,
+  ),
+  itemCount: 20,
+  itemBuilder: (context, index) => Card(child: Center(child: Text('Product $index'))),
+)
+```
+
+---
+
 # 9. Grid Important Properties
 
 ## `crossAxisCount`
@@ -629,6 +663,83 @@ ListView.builder(
 ```
 
 `NeverScrollableScrollPhysics` does not allow the user to scroll that scrollable widget. ([Flutter API Docs][10])
+
+---
+
+## Example: Always Scrollable (`AlwaysScrollableScrollPhysics`)
+
+Useful when wrapping a short list in `RefreshIndicator` (pull-to-refresh) so the user can still pull down even when items don't fill the screen:
+
+```dart
+RefreshIndicator(
+  onRefresh: () async => await Future.delayed(const Duration(seconds: 1)),
+  child: ListView(
+    physics: const AlwaysScrollableScrollPhysics(),
+    children: const [
+      ListTile(title: Text('Only 1 item — still pull-to-refreshable!')),
+    ],
+  ),
+)
+```
+
+---
+
+# 11.5 `ScrollController` (Programmatic Scroll & Infinite Pagination)
+
+`ScrollController` lets you jump/animate to a position and detect when the user scrolls near the bottom to load the next page:
+
+```dart
+class PaginatedListExample extends StatefulWidget {
+  const PaginatedListExample({super.key});
+
+  @override
+  State<PaginatedListExample> createState() => _PaginatedListExampleState();
+}
+
+class _PaginatedListExampleState extends State<PaginatedListExample> {
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(() {
+      if (_controller.position.pixels >=
+          _controller.position.maxScrollExtent - 200) {
+        debugPrint('Near bottom — load more items!');
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void scrollToTop() {
+    _controller.animateTo(
+      0,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOut,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ListView.builder(
+        controller: _controller,
+        itemCount: 50,
+        itemBuilder: (_, i) => ListTile(title: Text('Row $i')),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: scrollToTop,
+        child: const Icon(Icons.arrow_upward),
+      ),
+    );
+  }
+}
+```
 
 ---
 
@@ -1317,13 +1428,13 @@ ListView.builder(
 
 This pattern is used in product lists, user lists, medicine lists, order history, doctor lists, settings screens, and many production Flutter apps.
 
-[1]: https://api.flutter.dev/flutter/widgets/ListView-class.html?utm_source=chatgpt.com "ListView class - widgets library - Dart API"
-[2]: https://api.flutter.dev/flutter/widgets/ListView/ListView.builder.html?utm_source=chatgpt.com "ListView.builder constructor - widgets.dart"
-[3]: https://api.flutter.dev/flutter/widgets/ListView/ListView.separated.html?utm_source=chatgpt.com "ListView.separated constructor - widgets.dart"
-[4]: https://api.flutter.dev/flutter/material/ListTile-class.html?utm_source=chatgpt.com "ListTile class - material library - Dart API"
-[5]: https://api.flutter.dev/flutter/widgets/GridView-class.html?utm_source=chatgpt.com "GridView class - widgets library - Dart API"
-[6]: https://api.flutter.dev/flutter/rendering/SliverGridDelegateWithFixedCrossAxisCount-class.html?utm_source=chatgpt.com "SliverGridDelegateWithFixedCro..."
-[7]: https://api.flutter.dev/flutter/widgets/ScrollPhysics-class.html?utm_source=chatgpt.com "ScrollPhysics class - widgets library - Dart API"
-[8]: https://api.flutter.dev/flutter/widgets/BouncingScrollPhysics/BouncingScrollPhysics.html?utm_source=chatgpt.com "BouncingScrollPhysics constructor - widgets.dart"
-[9]: https://api.flutter.dev/flutter/widgets/ClampingScrollPhysics/ClampingScrollPhysics.html?utm_source=chatgpt.com "ClampingScrollPhysics.new constructor - widgets.dart"
-[10]: https://api.flutter.dev/flutter/widgets/NeverScrollableScrollPhysics-class.html?utm_source=chatgpt.com "NeverScrollableScrollPhysics class - widgets library"
+[1]: https://api.flutter.dev/flutter/widgets/ListView-class.html "ListView class - widgets library - Dart API"
+[2]: https://api.flutter.dev/flutter/widgets/ListView/ListView.builder.html "ListView.builder constructor - widgets.dart"
+[3]: https://api.flutter.dev/flutter/widgets/ListView/ListView.separated.html "ListView.separated constructor - widgets.dart"
+[4]: https://api.flutter.dev/flutter/material/ListTile-class.html "ListTile class - material library - Dart API"
+[5]: https://api.flutter.dev/flutter/widgets/GridView-class.html "GridView class - widgets library - Dart API"
+[6]: https://api.flutter.dev/flutter/rendering/SliverGridDelegateWithFixedCrossAxisCount-class.html "SliverGridDelegateWithFixedCro..."
+[7]: https://api.flutter.dev/flutter/widgets/ScrollPhysics-class.html "ScrollPhysics class - widgets library - Dart API"
+[8]: https://api.flutter.dev/flutter/widgets/BouncingScrollPhysics/BouncingScrollPhysics.html "BouncingScrollPhysics constructor - widgets.dart"
+[9]: https://api.flutter.dev/flutter/widgets/ClampingScrollPhysics/ClampingScrollPhysics.html "ClampingScrollPhysics.new constructor - widgets.dart"
+[10]: https://api.flutter.dev/flutter/widgets/NeverScrollableScrollPhysics-class.html "NeverScrollableScrollPhysics class - widgets library"

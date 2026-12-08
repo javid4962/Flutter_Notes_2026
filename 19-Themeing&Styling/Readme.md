@@ -550,6 +550,31 @@ Flutter’s API describes `TextTheme` as Material Design text theme definitions 
 | `labelMedium`    | Small labels                  |
 | `labelSmall`     | Very small labels             |
 
+### Practical Showcase: All `TextTheme` Roles Together
+
+```dart
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text('Display Large', style: Theme.of(context).textTheme.displaySmall),
+    Text('Headline Medium', style: Theme.of(context).textTheme.headlineMedium),
+    Text('Title Large', style: Theme.of(context).textTheme.titleLarge),
+    Text('Body Large — main reading paragraph', style: Theme.of(context).textTheme.bodyLarge),
+    Text('Body Small — helper caption', style: Theme.of(context).textTheme.bodySmall),
+    Text('LABEL LARGE', style: Theme.of(context).textTheme.labelLarge),
+  ],
+)
+```
+
+### Granular Theme Lookups (`ColorScheme.of` & `TextTheme.of`)
+
+In modern Flutter, `ColorScheme.of(context)` and `TextTheme.of(context)` are concise alternatives to `Theme.of(context).colorScheme` and `Theme.of(context).textTheme`:
+
+```dart
+final colors = ColorScheme.of(context);
+final textTheme = TextTheme.of(context);
+```
+
 ---
 
 ## Defining a TextTheme
@@ -1920,10 +1945,10 @@ Make light/dark mode easy.
 Keep the app consistent and maintainable.
 ```
 
-[1]: https://docs.flutter.dev/cookbook/design/themes?utm_source=chatgpt.com "Use themes to share colors and font styles"
-[2]: https://api.flutter.dev/flutter/material/ThemeData-class.html?utm_source=chatgpt.com "ThemeData class - material library - Dart API"
-[3]: https://api.flutter.dev/flutter/material/ColorScheme-class.html?utm_source=chatgpt.com "ColorScheme class - material library - Dart API"
-[4]: https://docs.flutter.dev/release/breaking-changes/theme-data-accent-properties?utm_source=chatgpt.com "ThemeData's accent properties have been deprecated"
-[5]: https://docs.flutter.dev/release/breaking-changes/new-color-scheme-roles?utm_source=chatgpt.com "Introduce new ColorScheme roles for Material 3"
-[6]: https://api.flutter.dev/flutter/material/TextTheme-class.html?utm_source=chatgpt.com "TextTheme class - material library - Dart API"
-[7]: https://api.flutter.dev/flutter/material/ThemeExtension-class.html?utm_source=chatgpt.com "ThemeExtension class - material library - Dart API"
+[1]: https://docs.flutter.dev/cookbook/design/themes "Use themes to share colors and font styles"
+[2]: https://api.flutter.dev/flutter/material/ThemeData-class.html "ThemeData class - material library - Dart API"
+[3]: https://api.flutter.dev/flutter/material/ColorScheme-class.html "ColorScheme class - material library - Dart API"
+[4]: https://docs.flutter.dev/release/breaking-changes/theme-data-accent-properties "ThemeData's accent properties have been deprecated"
+[5]: https://docs.flutter.dev/release/breaking-changes/new-color-scheme-roles "Introduce new ColorScheme roles for Material 3"
+[6]: https://api.flutter.dev/flutter/material/TextTheme-class.html "TextTheme class - material library - Dart API"
+[7]: https://api.flutter.dev/flutter/material/ThemeExtension-class.html "ThemeExtension class - material library - Dart API"

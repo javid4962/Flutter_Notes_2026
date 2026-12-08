@@ -668,7 +668,7 @@ Hot reload/restart
 Test again
 ```
 
-Flutter DevTools is Flutter’s official suite of performance and debugging tools for Dart and Flutter apps. ([docs.flutter.dev](https://docs.flutter.dev/tools/devtools?utm_source=chatgpt.com))
+Flutter DevTools is Flutter’s official suite of performance and debugging tools for Dart and Flutter apps. ([Flutter DevTools][3])
 
 ---
 
@@ -764,47 +764,56 @@ Loop debugging
 
 ---
 
-## Step 5: Use Flutter Inspector
+## Step 5: Use Flutter Inspector (With Debug Paint & Overflow Debugging)
 
-Flutter Inspector helps inspect the widget tree.
+Flutter Inspector helps inspect the live widget tree and layout constraints. You can also toggle visual helpers directly in Dart code:
+
+```dart
+import 'package:flutter/rendering.dart';
+
+void main() {
+  debugPaintSizeEnabled = true; // Draws layout boundaries, padding, and alignment arrows
+  runApp(const MyApp());
+}
+```
 
 Use it to check:
 
 ```txt
 Which widget is selected?
 Padding/margin issue
-Widget size
+Widget size and BoxConstraints
 Layout structure
 Parent-child relation
 Overflow reason
 ```
 
-Useful for UI bugs.
-
 ---
 
-## Step 6: Use DevTools
+## Step 6: Use DevTools & Build Modes (`kDebugMode`, `kProfileMode`, `kReleaseMode`)
 
 Flutter DevTools can help with:
 
-```txt
-Widget inspection
-Performance
-Memory
-Network
-Logging
-CPU profiling
-Debugging layout
-```
+- **Widget Inspector**: Inspect properties, constraints, and rebuild counts.
+- **Performance View**: Spot frame drops (jank above 16.6 ms at 60fps).
+- **Memory View**: Detect undisposed controllers or image leaks.
+- **Network View**: Inspect HTTP request URLs, headers, status codes, and response JSON.
 
-Use DevTools especially when:
+### Checking Build Mode in Code
 
-```txt
-App is slow
-UI rebuilds too much
-Memory increases
-Network request fails
-Layout is hard to understand
+Flutter has three build modes: **Debug** (hot reload enabled), **Profile** (performance testing), and **Release** (production). Use `package:flutter/foundation.dart`:
+
+```dart
+import 'package:flutter/foundation.dart';
+
+void logDebugOnly(String message) {
+  if (kDebugMode) {
+    debugPrint('[DEBUG] $message');
+  }
+}
+
+// assert() runs ONLY in debug mode and is stripped completely in release builds:
+assert(price >= 0, 'Price must not be negative');
 ```
 
 ---
@@ -1371,5 +1380,6 @@ Choose hot reload or hot restart correctly
 Test again
 ```
 
-[1]: https://docs.flutter.dev/tools/hot-reload?utm_source=chatgpt.com "Hot reload"
-[2]: https://docs.flutter.dev/testing/build-modes?utm_source=chatgpt.com "Flutter's build modes"
+[1]: https://docs.flutter.dev/tools/hot-reload "Hot reload"
+[2]: https://docs.flutter.dev/testing/build-modes "Flutter's build modes"
+[3]: https://docs.flutter.dev/tools/devtools "Flutter DevTools"

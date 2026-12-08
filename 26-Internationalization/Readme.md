@@ -2,7 +2,7 @@
 
 ## Topics :
 
-```txt id="dr8ztw"
+```txt
 intl package
 ARB files
 flutter gen-l10n
@@ -23,21 +23,21 @@ Practice tasks
 
 When an app supports multiple languages and regions, we use two important concepts:
 
-```txt id="es3529"
+```txt
 Internationalization → Preparing app for many languages/regions
 Localization         → Providing actual translated content
 ```
 
 Short forms:
 
-```txt id="7m5nb5"
+```txt
 Internationalization → i18n
 Localization         → l10n
 ```
 
 Examples:
 
-```txt id="oa2mkx"
+```txt
 English → Hello
 Hindi   → नमस्ते
 Telugu  → నమస్కారం
@@ -46,7 +46,7 @@ Arabic  → مرحباً
 
 Localization is not only text translation. It also includes:
 
-```txt id="c1uuhr"
+```txt
 Date format
 Time format
 Number format
@@ -64,7 +64,7 @@ Flutter’s official internationalization guide says Flutter provides only US En
 
 For Flutter localization, commonly use:
 
-```yaml id="sqkbpp"
+```yaml
 dependencies:
   flutter:
     sdk: flutter
@@ -79,7 +79,7 @@ Official Flutter docs recommend adding `flutter_localizations` from the Flutter 
 
 Commands:
 
-```bash id="eumw5i"
+```bash
 flutter pub add flutter_localizations --sdk=flutter
 flutter pub add intl:any
 ```
@@ -94,7 +94,7 @@ flutter pub add intl:any
 
 Simple meaning:
 
-```txt id="c3qiio"
+```txt
 intl = package for translated messages, date formatting, number formatting, currency formatting, and bidirectional text
 ```
 
@@ -111,6 +111,17 @@ The `intl` package provides internationalization/localization facilities includi
 | `NumberFormat`  | Format numbers, currency, percentages             |
 | `BidiFormatter` | Bidirectional text support                        |
 
+### Example: `BidiFormatter` (Mixing LTR & RTL Text Safely)
+
+When displaying an English username inside an Arabic RTL sentence (or vice versa), `BidiFormatter` wraps the value so punctuation and direction do not scramble:
+
+```dart
+import 'package:intl/intl.dart';
+
+final bidi = BidiFormatter.RTL();
+final safeText = bidi.wrapWithSpan('Flutter_2026!');
+```
+
 ---
 
 # 4. Project Setup for `gen-l10n`
@@ -121,7 +132,7 @@ It reads `.arb` files and generates Dart localization classes.
 
 ## Step 1: Enable generation in `pubspec.yaml`
 
-```yaml id="g2jfe9"
+```yaml
 flutter:
   generate: true
 ```
@@ -134,7 +145,7 @@ Flutter docs say to enable the `generate` flag in the `flutter` section of `pubs
 
 Create this file at the project root:
 
-```txt id="jxb1u0"
+```txt
 project/
 ├── lib/
 ├── pubspec.yaml
@@ -143,7 +154,7 @@ project/
 
 Example:
 
-```yaml id="gp1v21"
+```yaml
 arb-dir: lib/l10n
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
@@ -163,7 +174,7 @@ Flutter docs use this same `l10n.yaml` structure and explain that `.arb` files p
 
 # 5. Recommended Folder Structure
 
-```txt id="k9rk72"
+```txt
 lib/
 ├── l10n/
 │   ├── app_en.arb
@@ -193,13 +204,13 @@ ARB means **Application Resource Bundle**.
 
 Simple meaning:
 
-```txt id="ii8zr1"
+```txt
 ARB file = JSON-like translation file
 ```
 
 Example:
 
-```json id="mx7aze"
+```json
 {
   "appTitle": "Food App",
   "welcomeMessage": "Welcome",
@@ -217,11 +228,11 @@ Flutter’s localization tool reads these files and generates Dart getters/metho
 
 Create:
 
-```txt id="kxuewq"
+```txt
 lib/l10n/app_en.arb
 ```
 
-```json id="823c9p"
+```json
 {
   "appTitle": "Food App",
   "@appTitle": {
@@ -247,7 +258,7 @@ lib/l10n/app_en.arb
 
 Explanation:
 
-```txt id="tmwtuj"
+```txt
 "appTitle"     → translation key
 "Food App"     → translated text
 "@appTitle"    → metadata for translators
@@ -262,11 +273,11 @@ Flutter docs show the same pattern: the key becomes the generated getter name, a
 
 Create:
 
-```txt id="77soke"
+```txt
 lib/l10n/app_hi.arb
 ```
 
-```json id="sgt0l3"
+```json
 {
   "appTitle": "फूड ऐप",
   "welcomeMessage": "स्वागत है",
@@ -281,11 +292,11 @@ lib/l10n/app_hi.arb
 
 Create:
 
-```txt id="gcm54c"
+```txt
 lib/l10n/app_te.arb
 ```
 
-```json id="rs3cwa"
+```json
 {
   "appTitle": "ఫుడ్ యాప్",
   "welcomeMessage": "స్వాగతం",
@@ -300,11 +311,11 @@ lib/l10n/app_te.arb
 
 Create:
 
-```txt id="h9dp4c"
+```txt
 lib/l10n/app_ar.arb
 ```
 
-```json id="yqbgjc"
+```json
 {
   "appTitle": "تطبيق الطعام",
   "welcomeMessage": "مرحباً",
@@ -321,13 +332,13 @@ Arabic is a right-to-left language, so this file is useful for testing RTL suppo
 
 Run:
 
-```bash id="9vaw2v"
+```bash
 flutter gen-l10n
 ```
 
 or simply:
 
-```bash id="eyexyq"
+```bash
 flutter pub get
 flutter run
 ```
@@ -340,7 +351,7 @@ Flutter docs say localization code generation runs automatically with `flutter p
 
 Depending on your output setup, your import commonly looks like:
 
-```dart id="y5m36m"
+```dart
 import 'l10n/app_localizations.dart';
 ```
 
@@ -350,7 +361,7 @@ If your project uses a different output directory, import from that generated lo
 
 # 13. Configure `MaterialApp`
 
-```dart id="z6hx14"
+```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -385,7 +396,7 @@ Flutter docs show that `AppLocalizations` provides auto-generated `localizations
 
 You may also see this style:
 
-```dart id="znkq6p"
+```dart
 MaterialApp(
   localizationsDelegates: const [
     AppLocalizations.delegate,
@@ -416,13 +427,13 @@ Meaning:
 
 # 15. Using Localized Text in UI
 
-```dart id="m7accr"
+```dart
 Text(AppLocalizations.of(context)!.welcomeMessage)
 ```
 
 Example:
 
-```dart id="zdnc3t"
+```dart
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -444,20 +455,20 @@ class HomeScreen extends StatelessWidget {
 
 Important:
 
-```txt id="ff7l4n"
+```txt
 Do not hardcode user-visible text.
 Use AppLocalizations instead.
 ```
 
 Bad:
 
-```dart id="sq7pjl"
+```dart
 Text('Welcome')
 ```
 
 Better:
 
-```dart id="4g5twb"
+```dart
 Text(AppLocalizations.of(context)!.welcomeMessage)
 ```
 
@@ -469,7 +480,7 @@ Sometimes translated text needs dynamic values.
 
 Example:
 
-```txt id="1413k4"
+```txt
 Hello Javid
 Hello Rahul
 Hello Anusha
@@ -477,7 +488,7 @@ Hello Anusha
 
 In `app_en.arb`:
 
-```json id="qslskh"
+```json
 {
   "helloUser": "Hello {userName}",
   "@helloUser": {
@@ -494,7 +505,7 @@ In `app_en.arb`:
 
 In `app_hi.arb`:
 
-```json id="szas75"
+```json
 {
   "helloUser": "नमस्ते {userName}"
 }
@@ -502,7 +513,7 @@ In `app_hi.arb`:
 
 Use in Dart:
 
-```dart id="sn11ez"
+```dart
 Text(AppLocalizations.of(context)!.helloUser('Javid'))
 ```
 
@@ -516,7 +527,7 @@ Plural messages change based on count.
 
 Example:
 
-```txt id="yi2rln"
+```txt
 0 items
 1 item
 5 items
@@ -524,7 +535,7 @@ Example:
 
 In `app_en.arb`:
 
-```json id="c2c2hf"
+```json
 {
   "cartItems": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
   "@cartItems": {
@@ -541,13 +552,13 @@ In `app_en.arb`:
 
 Use:
 
-```dart id="otzxv6"
+```dart
 Text(AppLocalizations.of(context)!.cartItems(3))
 ```
 
 Output:
 
-```txt id="18x42b"
+```txt
 3 items
 ```
 
@@ -561,7 +572,7 @@ Use select when text changes based on a category.
 
 Example:
 
-```txt id="1joby5"
+```txt
 Male/Female/Other
 Admin/User/Guest
 Online/Offline
@@ -569,7 +580,7 @@ Online/Offline
 
 ARB:
 
-```json id="xu28c2"
+```json
 {
   "userRole": "{role, select, admin{Admin dashboard} doctor{Doctor dashboard} patient{Patient dashboard} other{User dashboard}}",
   "@userRole": {
@@ -586,13 +597,13 @@ ARB:
 
 Use:
 
-```dart id="s7cpes"
+```dart
 Text(AppLocalizations.of(context)!.userRole('doctor'))
 ```
 
 Output:
 
-```txt id="hgmjzt"
+```txt
 Doctor dashboard
 ```
 
@@ -606,7 +617,7 @@ Locale switching means changing the app language while the app is running.
 
 Example:
 
-```txt id="bl5lur"
+```txt
 English → Hindi
 Hindi → Telugu
 Telugu → Arabic
@@ -616,7 +627,7 @@ Telugu → Arabic
 
 ## Step 1: Store Selected Locale in State
 
-```dart id="87r49h"
+```dart
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
@@ -653,7 +664,7 @@ class _MyAppState extends State<MyApp> {
 
 # 20. Simple Locale Provider Using `InheritedWidget`
 
-```dart id="51226l"
+```dart
 class LocaleProvider extends InheritedWidget {
   const LocaleProvider({
     super.key,
@@ -685,7 +696,7 @@ class LocaleProvider extends InheritedWidget {
 
 # 21. Language Selection Screen
 
-```dart id="3h5wa1"
+```dart
 class LanguageScreen extends StatelessWidget {
   const LanguageScreen({super.key});
 
@@ -754,13 +765,13 @@ For production apps, store selected locale so the app remembers the language aft
 
 Add package:
 
-```bash id="f615w4"
+```bash
 flutter pub add shared_preferences
 ```
 
 Save:
 
-```dart id="95vr48"
+```dart
 Future<void> saveLocale(Locale locale) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.setString('languageCode', locale.languageCode);
@@ -769,7 +780,7 @@ Future<void> saveLocale(Locale locale) async {
 
 Load:
 
-```dart id="812aum"
+```dart
 Future<Locale?> loadLocale() async {
   final prefs = await SharedPreferences.getInstance();
   final code = prefs.getString('languageCode');
@@ -786,7 +797,7 @@ Use it inside your app state.
 
 # 23. Complete Locale Switching Example
 
-```dart id="nh4y4g"
+```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -953,7 +964,7 @@ Some languages are written from right to left.
 
 Examples:
 
-```txt id="v9uxyj"
+```txt
 Arabic
 Hebrew
 Persian
@@ -962,7 +973,7 @@ Urdu
 
 When RTL language is selected, UI should adapt:
 
-```txt id="1k51vn"
+```txt
 Text aligns right
 Rows may flip direction
 Back arrow direction changes
@@ -980,13 +991,13 @@ For RTL support, avoid fixed left/right when the meaning is “start/end”.
 
 ## Avoid
 
-```dart id="uubt32"
+```dart
 EdgeInsets.only(left: 16, right: 8)
 ```
 
 ## Prefer
 
-```dart id="m12l26"
+```dart
 EdgeInsetsDirectional.only(start: 16, end: 8)
 ```
 
@@ -1005,7 +1016,7 @@ EdgeInsetsDirectional.only(start: 16, end: 8)
 
 # 26. RTL-Friendly Example
 
-```dart id="pndgvp"
+```dart
 Container(
   padding: const EdgeInsetsDirectional.only(
     start: 16,
@@ -1014,13 +1025,22 @@ Container(
     bottom: 10,
   ),
   alignment: AlignmentDirectional.centerStart,
-  child: const Text('Localized text'),
+  decoration: const BoxDecoration(
+    borderRadius: BorderRadiusDirectional.only(
+      topStart: Radius.circular(16),
+      bottomStart: Radius.circular(16),
+    ),
+  ),
+  child: const Text(
+    'Localized text',
+    textAlign: TextAlign.start,
+  ),
 )
 ```
 
 Meaning:
 
-```txt id="0ztyji"
+```txt
 In English: start = left
 In Arabic:  start = right
 ```
@@ -1029,7 +1049,7 @@ In Arabic:  start = right
 
 # 27. Checking Current Text Direction
 
-```dart id="3j2nff"
+```dart
 final direction = Directionality.of(context);
 
 if (direction == TextDirection.rtl) {
@@ -1043,7 +1063,7 @@ if (direction == TextDirection.rtl) {
 
 # 28. Forcing Directionality for Testing
 
-```dart id="rngydx"
+```dart
 Directionality(
   textDirection: TextDirection.rtl,
   child: YourWidget(),
@@ -1062,7 +1082,7 @@ Some icons should mirror in RTL.
 
 Examples:
 
-```txt id="ykrlww"
+```txt
 Back arrow
 Forward arrow
 Navigation arrow
@@ -1073,7 +1093,7 @@ Use Material icons that already support direction where possible, or use `Transf
 
 Example:
 
-```dart id="x3bqnz"
+```dart
 Icon(Icons.arrow_back)
 ```
 
@@ -1091,7 +1111,7 @@ Different countries write dates differently.
 
 Example:
 
-```txt id="9oj4hl"
+```txt
 US English → 6/14/2026
 British English → 14/06/2026
 Hindi/India style → 14 जून 2026
@@ -1104,7 +1124,7 @@ Arabic → ١٤‏/٦‏/٢٠٢٦
 
 ## Import
 
-```dart id="fy3fe5"
+```dart
 import 'package:intl/intl.dart';
 ```
 
@@ -1112,7 +1132,7 @@ import 'package:intl/intl.dart';
 
 ## Basic Date Formatting
 
-```dart id="umh2g2"
+```dart
 final DateTime now = DateTime.now();
 
 final String formattedDate = DateFormat.yMMMd().format(now);
@@ -1122,7 +1142,7 @@ debugPrint(formattedDate);
 
 Example output:
 
-```txt id="r93tmv"
+```txt
 Jun 14, 2026
 ```
 
@@ -1130,7 +1150,7 @@ Jun 14, 2026
 
 ## Date Formatting with Locale
 
-```dart id="4o9ymu"
+```dart
 final DateTime now = DateTime.now();
 
 final String english = DateFormat.yMMMd('en').format(now);
@@ -1148,7 +1168,7 @@ debugPrint(arabic);
 
 ## Time Formatting
 
-```dart id="zihphb"
+```dart
 final String time = DateFormat.jm().format(DateTime.now());
 
 debugPrint(time);
@@ -1156,7 +1176,7 @@ debugPrint(time);
 
 Example:
 
-```txt id="fxq6mi"
+```txt
 3:45 PM
 ```
 
@@ -1164,7 +1184,7 @@ Example:
 
 ## Date + Time Formatting
 
-```dart id="jaj1md"
+```dart
 final String dateTime = DateFormat.yMMMd().add_jm().format(DateTime.now());
 
 debugPrint(dateTime);
@@ -1172,7 +1192,7 @@ debugPrint(dateTime);
 
 Example:
 
-```txt id="k1usqw"
+```txt
 Jun 14, 2026 3:45 PM
 ```
 
@@ -1180,7 +1200,7 @@ Jun 14, 2026 3:45 PM
 
 ## Custom Date Pattern
 
-```dart id="tyyx1o"
+```dart
 final String customDate = DateFormat('dd-MM-yyyy').format(DateTime.now());
 
 debugPrint(customDate);
@@ -1188,7 +1208,7 @@ debugPrint(customDate);
 
 Output:
 
-```txt id="j36z7y"
+```txt
 14-06-2026
 ```
 
@@ -1196,7 +1216,7 @@ Use custom patterns carefully because they may not feel natural in every locale.
 
 Prefer locale-aware constructors where possible:
 
-```dart id="vxrsrd"
+```dart
 DateFormat.yMMMd()
 DateFormat.yMd()
 DateFormat.jm()
@@ -1211,7 +1231,7 @@ For default `en_US`, date formatting does not require initialization. For other 
 
 Example:
 
-```dart id="6y125r"
+```dart
 import 'package:intl/date_symbol_data_local.dart';
 
 Future<void> main() async {
@@ -1233,7 +1253,7 @@ Different regions write numbers differently.
 
 Example:
 
-```txt id="if2ulw"
+```txt
 English → 1,234,567.89
 German  → 1.234.567,89
 Hindi/India grouping → 12,34,567.89
@@ -1245,7 +1265,7 @@ Flutter’s localization generation tool uses `NumberFormat` from the `intl` pac
 
 ## Basic Number Format
 
-```dart id="7l40vg"
+```dart
 final number = 1234567;
 
 final formatted = NumberFormat.decimalPattern().format(number);
@@ -1255,7 +1275,7 @@ debugPrint(formatted);
 
 Output:
 
-```txt id="alxx9r"
+```txt
 1,234,567
 ```
 
@@ -1263,7 +1283,7 @@ Output:
 
 ## Number Format with Locale
 
-```dart id="r7lfgz"
+```dart
 final number = 1234567.89;
 
 final english = NumberFormat.decimalPattern('en_US').format(number);
@@ -1277,7 +1297,7 @@ debugPrint(arabic);
 
 Example idea:
 
-```txt id="gpaxqv"
+```txt
 en_US → 1,234,567.89
 en_IN → 12,34,567.89
 ```
@@ -1286,7 +1306,7 @@ en_IN → 12,34,567.89
 
 # 33. Currency Formatting
 
-```dart id="w0y30c"
+```dart
 final price = 1299.50;
 
 final rupees = NumberFormat.currency(
@@ -1299,7 +1319,7 @@ debugPrint(rupees);
 
 Output:
 
-```txt id="spg4v8"
+```txt
 ₹1,299.50
 ```
 
@@ -1307,7 +1327,7 @@ Output:
 
 ## Currency Without Decimal Digits
 
-```dart id="2kr4gl"
+```dart
 final price = 1299;
 
 final rupees = NumberFormat.currency(
@@ -1321,7 +1341,7 @@ debugPrint(rupees);
 
 Output:
 
-```txt id="ytuk0x"
+```txt
 ₹1,299
 ```
 
@@ -1329,7 +1349,7 @@ Output:
 
 ## Percentage Formatting
 
-```dart id="6faqk5"
+```dart
 final discount = 0.25;
 
 final formattedDiscount = NumberFormat.percentPattern().format(discount);
@@ -1339,7 +1359,7 @@ debugPrint(formattedDiscount);
 
 Output:
 
-```txt id="i7lsoi"
+```txt
 25%
 ```
 
@@ -1349,14 +1369,14 @@ Output:
 
 You can read the current locale from Flutter:
 
-```dart id="eact09"
+```dart
 final Locale locale = Localizations.localeOf(context);
 final String localeName = locale.toLanguageTag();
 ```
 
 Use with `intl`:
 
-```dart id="mdw5l7"
+```dart
 final formattedDate = DateFormat.yMMMd(localeName).format(DateTime.now());
 
 final formattedPrice = NumberFormat.currency(
@@ -1367,7 +1387,7 @@ final formattedPrice = NumberFormat.currency(
 
 Complete example:
 
-```dart id="0c0hz4"
+```dart
 class FormatExample extends StatelessWidget {
   const FormatExample({super.key});
 
@@ -1401,7 +1421,7 @@ Flutter `gen-l10n` can format date and number placeholders from ARB metadata.
 
 Example ARB date:
 
-```json id="22th97"
+```json
 {
   "orderDate": "Order date: {date}",
   "@orderDate": {
@@ -1418,7 +1438,7 @@ Example ARB date:
 
 Use:
 
-```dart id="g9lrb2"
+```dart
 Text(AppLocalizations.of(context)!.orderDate(DateTime.now()))
 ```
 
@@ -1428,7 +1448,7 @@ Flutter’s docs explain that `DateTime` placeholder values are formatted with `
 
 ## Currency Placeholder Example
 
-```json id="y8w8v5"
+```json
 {
   "productPrice": "Price: {price}",
   "@productPrice": {
@@ -1449,7 +1469,7 @@ Flutter’s docs explain that `DateTime` placeholder values are formatted with `
 
 Use:
 
-```dart id="ifcc8y"
+```dart
 Text(AppLocalizations.of(context)!.productPrice(1299))
 ```
 
@@ -1459,7 +1479,7 @@ Text(AppLocalizations.of(context)!.productPrice(1299))
 
 ## `app_en.arb`
 
-```json id="g6sdlu"
+```json
 {
   "appTitle": "Food App",
   "@appTitle": {
@@ -1525,7 +1545,7 @@ Text(AppLocalizations.of(context)!.productPrice(1299))
 
 ## `app_hi.arb`
 
-```json id="lc5kj6"
+```json
 {
   "appTitle": "फूड ऐप",
   "welcomeMessage": "फूड ऐप में आपका स्वागत है",
@@ -1544,7 +1564,7 @@ Text(AppLocalizations.of(context)!.productPrice(1299))
 
 Wrong:
 
-```yaml id="r88nzm"
+```yaml
 flutter:
   assets:
     - assets/images/
@@ -1552,7 +1572,7 @@ flutter:
 
 Correct:
 
-```yaml id="cft5zz"
+```yaml
 flutter:
   generate: true
   assets:
@@ -1565,19 +1585,19 @@ flutter:
 
 If `l10n.yaml` says:
 
-```yaml id="o3ekap"
+```yaml
 template-arb-file: app_en.arb
 ```
 
 Then this file must exist:
 
-```txt id="n6kr3h"
+```txt
 lib/l10n/app_en.arb
 ```
 
 Wrong:
 
-```txt id="34jcw3"
+```txt
 english.arb
 en_app.arb
 app_english.arb
@@ -1589,7 +1609,7 @@ app_english.arb
 
 English:
 
-```json id="sh2azf"
+```json
 {
   "login": "Login",
   "logout": "Logout"
@@ -1598,7 +1618,7 @@ English:
 
 Hindi:
 
-```json id="5a8sw3"
+```json
 {
   "login": "लॉगिन"
 }
@@ -1606,7 +1626,7 @@ Hindi:
 
 Problem:
 
-```txt id="0i7qwe"
+```txt
 logout key is missing in Hindi file.
 ```
 
@@ -1618,13 +1638,13 @@ Keep keys consistent across all ARB files.
 
 Bad:
 
-```dart id="6tpw79"
+```dart
 Text('Login')
 ```
 
 Better:
 
-```dart id="58bltz"
+```dart
 Text(AppLocalizations.of(context)!.login)
 ```
 
@@ -1634,13 +1654,13 @@ Text(AppLocalizations.of(context)!.login)
 
 Bad for RTL:
 
-```dart id="524z3q"
+```dart
 padding: EdgeInsets.only(left: 16)
 ```
 
 Better:
 
-```dart id="k3n6nm"
+```dart
 padding: EdgeInsetsDirectional.only(start: 16)
 ```
 
@@ -1650,13 +1670,13 @@ padding: EdgeInsetsDirectional.only(start: 16)
 
 Bad:
 
-```dart id="ir2v7a"
+```dart
 '${date.day}/${date.month}/${date.year}'
 ```
 
 Better:
 
-```dart id="5j2y5l"
+```dart
 DateFormat.yMMMd(localeName).format(date)
 ```
 
@@ -1668,13 +1688,13 @@ Manual formatting does not adapt well to locale.
 
 Bad:
 
-```dart id="shecs8"
+```dart
 '₹$price'
 ```
 
 Better:
 
-```dart id="26wxot"
+```dart
 NumberFormat.currency(
   locale: 'en_IN',
   symbol: '₹',
@@ -1685,7 +1705,7 @@ NumberFormat.currency(
 
 # 38. Best Practices
 
-```txt id="r6ctva"
+```txt
 Use Flutter built-in gen-l10n for standard localization.
 Keep ARB files inside lib/l10n.
 Use clear key names like loginButton, cartItems, orderDate.
@@ -1711,7 +1731,7 @@ Avoid hardcoded user-facing text.
 
 Create localization files:
 
-```txt id="ly7bhg"
+```txt
 app_en.arb
 app_hi.arb
 app_te.arb
@@ -1719,7 +1739,7 @@ app_te.arb
 
 Add translations for:
 
-```txt id="g38c7h"
+```txt
 appTitle
 welcomeMessage
 login
@@ -1734,7 +1754,7 @@ settings
 
 Create a home screen that displays:
 
-```txt id="ejmim4"
+```txt
 App title in AppBar
 Welcome message in body
 Login button
@@ -1749,7 +1769,7 @@ Use only `AppLocalizations`.
 
 Create language selection using:
 
-```txt id="dx83ix"
+```txt
 RadioListTile
 Locale('en')
 Locale('hi')
@@ -1767,7 +1787,7 @@ Add Arabic ARB file.
 
 Test:
 
-```txt id="6ryrjb"
+```txt
 Text direction
 AppBar alignment
 Padding start/end
@@ -1783,7 +1803,7 @@ Replace left/right layout values with directional values.
 
 Show current date in:
 
-```txt id="ywks7e"
+```txt
 English
 Hindi
 Telugu
@@ -1792,7 +1812,7 @@ Arabic
 
 Use:
 
-```dart id="x6u87d"
+```dart
 DateFormat.yMMMd(localeName)
 ```
 
@@ -1802,7 +1822,7 @@ DateFormat.yMMMd(localeName)
 
 Format:
 
-```txt id="pdzi7z"
+```txt
 1234567.89
 1299.50
 0.25 as percentage
@@ -1810,7 +1830,7 @@ Format:
 
 Use:
 
-```txt id="sjtto4"
+```txt
 NumberFormat.decimalPattern
 NumberFormat.currency
 NumberFormat.percentPattern
@@ -1820,7 +1840,7 @@ NumberFormat.percentPattern
 
 # 40. Quick Revision
 
-```txt id="8tj6i2"
+```txt
 intl
 Package for i18n/l10n, date formatting, number formatting, plurals, and bidi text.
 
@@ -1852,7 +1872,7 @@ Formats numbers, currency, percentages based on locale.
 
 Use this decision guide:
 
-```txt id="02snp8"
+```txt
 Need translated app text?
 Use ARB files + flutter gen-l10n.
 
@@ -1883,7 +1903,7 @@ Use NumberFormat.
 
 Most professional Flutter apps use this structure:
 
-```txt id="1t09z4"
+```txt
 lib/l10n/
 ├── app_en.arb
 ├── app_hi.arb
@@ -1897,7 +1917,7 @@ main.dart
 
 Most important rule:
 
-```txt id="rslse5"
+```txt
 Do not hardcode user-facing text, dates, numbers, or currency.
 Use localization and formatting tools so the app feels native in every language and region.
 ```

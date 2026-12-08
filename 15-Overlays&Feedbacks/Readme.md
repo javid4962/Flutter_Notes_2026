@@ -256,6 +256,42 @@ showDialog(
 
 Use custom dialogs when the default `AlertDialog` design is not enough.
 
+### `SimpleDialog`, `barrierDismissible`, and `AlertDialog.adaptive`
+
+```dart
+// 1. SimpleDialog for choosing from a quick list of options
+final choice = await showDialog<String>(
+  context: context,
+  barrierDismissible: false, // Prevents closing when tapping outside
+  builder: (context) => SimpleDialog(
+    title: const Text('Select Language'),
+    children: [
+      SimpleDialogOption(
+        onPressed: () => Navigator.pop(context, 'English'),
+        child: const Text('English'),
+      ),
+      SimpleDialogOption(
+        onPressed: () => Navigator.pop(context, 'Hindi'),
+        child: const Text('Hindi'),
+      ),
+    ],
+  ),
+);
+
+// 2. Platform-adaptive AlertDialog (Cupertino style on iOS/macOS, Material elsewhere)
+showAdaptiveDialog(
+  context: context,
+  builder: (context) => AlertDialog.adaptive(
+    title: const Text('Log out?'),
+    content: const Text('You will need to sign in again.'),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+      TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Log out')),
+    ],
+  ),
+);
+```
+
 ---
 
 # 4. BottomSheet
@@ -281,6 +317,24 @@ Flutter’s `showModalBottomSheet()` creates a modal bottom sheet that prevents 
 | Modal bottom sheet      | Opens over screen and blocks background interaction |
 | Persistent bottom sheet | Stays attached to the scaffold                      |
 | `Scaffold.bottomSheet`  | Fixed bottom sheet inside Scaffold                  |
+
+### Fixed `Scaffold.bottomSheet` Example
+
+```dart
+Scaffold(
+  appBar: AppBar(title: const Text('Checkout')),
+  body: const Center(child: Text('Cart Items')),
+  bottomSheet: Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(16),
+    color: Colors.grey.shade100,
+    child: FilledButton(
+      onPressed: () {},
+      child: const Text('Pay ₹499'),
+    ),
+  ),
+)
+```
 
 ---
 
@@ -707,6 +761,64 @@ IconButton(
   icon: const Icon(Icons.delete),
   onPressed: () {},
 )
+```
+
+---
+
+# 9.5 `PopupMenuButton` & `OverlayPortal`
+
+### `PopupMenuButton` (Contextual Dropdown Menu)
+
+```dart
+PopupMenuButton<String>(
+  onSelected: (value) => debugPrint('Selected: $value'),
+  itemBuilder: (context) => const [
+    PopupMenuItem(value: 'edit', child: Text('Edit')),
+    PopupMenuItem(value: 'share', child: Text('Share')),
+    PopupMenuDivider(),
+    PopupMenuItem(value: 'delete', child: Text('Delete')),
+  ],
+)
+```
+
+### `OverlayPortal` (Custom Floating Overlays)
+
+`OverlayPortal` renders a widget above the entire screen (like custom dropdowns or coachmarks) without manually pushing routes:
+
+```dart
+class FloatingTipDemo extends StatefulWidget {
+  const FloatingTipDemo({super.key});
+
+  @override
+  State<FloatingTipDemo> createState() => _FloatingTipDemoState();
+}
+
+class _FloatingTipDemoState extends State<FloatingTipDemo> {
+  final OverlayPortalController _controller = OverlayPortalController();
+
+  @override
+  Widget build(BuildContext context) {
+    return OverlayPortal(
+      controller: _controller,
+      overlayChildBuilder: (context) => Positioned(
+        top: 120,
+        right: 24,
+        child: Material(
+          elevation: 6,
+          borderRadius: BorderRadius.circular(8),
+          child: const Padding(
+            padding: EdgeInsets.all(12),
+            child: Text('Custom floating overlay!'),
+          ),
+        ),
+      ),
+      child: ElevatedButton(
+        onPressed: _controller.toggle,
+        child: const Text('Toggle Overlay'),
+      ),
+    );
+  }
+}
 ```
 
 ---
@@ -1272,11 +1384,11 @@ ScaffoldMessenger.of(context).showSnackBar(
 
 For professional Flutter apps, prefer built-in Material feedback widgets first, then use toast packages only when the design specifically requires toast behavior.
 
-[1]: https://api.flutter.dev/flutter/material/Scaffold-class.html?utm_source=chatgpt.com "Scaffold class - material library - Dart API"
-[2]: https://api.flutter.dev/flutter/material/showDialog.html?utm_source=chatgpt.com "showDialog function - material library - Dart API"
-[3]: https://api.flutter.dev/flutter/material/showModalBottomSheet.html?utm_source=chatgpt.com "showModalBottomSheet function - material library - Dart API"
-[4]: https://api.flutter.dev/flutter/material/ScaffoldState/showBottomSheet.html?utm_source=chatgpt.com "showBottomSheet method - ScaffoldState class"
-[5]: https://api.flutter.dev/flutter/material/SnackBar-class.html?utm_source=chatgpt.com "SnackBar class - material library - Dart API"
-[6]: https://api.flutter.dev/flutter/material/MaterialBanner-class.html?utm_source=chatgpt.com "MaterialBanner class - material library - Dart API"
-[7]: https://api.flutter.dev/flutter/material/Tooltip-class.html?utm_source=chatgpt.com "Tooltip class - material library - Dart API"
-[8]: https://pub.dev/packages/fluttertoast?utm_source=chatgpt.com "fluttertoast | Flutter package"
+[1]: https://api.flutter.dev/flutter/material/Scaffold-class.html "Scaffold class - material library - Dart API"
+[2]: https://api.flutter.dev/flutter/material/showDialog.html "showDialog function - material library - Dart API"
+[3]: https://api.flutter.dev/flutter/material/showModalBottomSheet.html "showModalBottomSheet function - material library - Dart API"
+[4]: https://api.flutter.dev/flutter/material/ScaffoldState/showBottomSheet.html "showBottomSheet method - ScaffoldState class"
+[5]: https://api.flutter.dev/flutter/material/SnackBar-class.html "SnackBar class - material library - Dart API"
+[6]: https://api.flutter.dev/flutter/material/MaterialBanner-class.html "MaterialBanner class - material library - Dart API"
+[7]: https://api.flutter.dev/flutter/material/Tooltip-class.html "Tooltip class - material library - Dart API"
+[8]: https://pub.dev/packages/fluttertoast "fluttertoast | Flutter package"

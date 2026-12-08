@@ -96,6 +96,74 @@ Flutter documentation clearly says installing only the Android Studio Flutter pl
 
 ---
 
+## macOS Installation Steps
+
+1. Download the Flutter SDK macOS archive matching your chip (**Apple Silicon `arm64`** or **Intel `x64`**) or install via VS Code / Homebrew (`brew install --cask flutter`).
+2. Extract to a clean directory such as:
+
+```bash
+unzip ~/Downloads/flutter_macos_arm64_3.x.x-stable.zip -d ~/development/
+```
+
+3. Add Flutter to your shell `PATH` in `~/.zshrc`:
+
+```bash
+export PATH="$HOME/development/flutter/bin:$PATH"
+```
+
+4. Reload your shell and verify:
+
+```bash
+source ~/.zshrc
+flutter --version
+```
+
+5. For iOS & macOS app builds, install **Xcode** from the Mac App Store, configure command-line tools, and install **CocoaPods**:
+
+```bash
+sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -runFirstLaunch
+sudo gem install cocoapods
+```
+
+---
+
+## Linux Installation Steps
+
+1. Install required system tools (Debian/Ubuntu example):
+
+```bash
+sudo apt-get update -y
+sudo apt-get install -y curl git unzip xz-utils zip libglu1-mesa
+```
+
+2. For Linux desktop builds, also install:
+
+```bash
+sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+```
+
+3. Download and extract the Flutter Linux tarball:
+
+```bash
+tar -xf ~/Downloads/flutter_linux_3.x.x-stable.tar.xz -C ~/development/
+```
+
+4. Add Flutter to `~/.bashrc` (or `~/.zshrc`):
+
+```bash
+export PATH="$HOME/development/flutter/bin:$PATH"
+```
+
+---
+
+## Web & Windows Desktop Setup
+
+- **Flutter Web**: Install **Google Chrome**. Flutter automatically detects Chrome and enables `flutter run -d chrome`.
+- **Windows Desktop**: Install **Visual Studio 2022** (Community or higher) and select the **"Desktop development with C++"** workload with its default components.
+
+---
+
 # 3. `flutter doctor`
 
 ## What is `flutter doctor`?
@@ -141,6 +209,30 @@ Meaning:
 ```txt
 Your Flutter setup is ready.
 ```
+
+---
+
+## Verbose Output (`flutter doctor -v`)
+
+When a check fails and you need exact paths, SDK versions, or Java/JDK details, run:
+
+```bash
+flutter doctor -v
+```
+
+Example verbose snippet:
+
+```txt
+[✓] Flutter (Channel stable, 3.x.x, on Microsoft Windows [Version 10.0.22631], locale en-US)
+    • Flutter version 3.x.x on channel stable at C:\src\flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Dart version 3.x.x
+[✓] Android toolchain - develop for Android devices (Android SDK version 35.0.0)
+    • Android SDK at C:\Users\<Name>\AppData\Local\Android\Sdk
+    • Java binary at: C:\Program Files\Android\Android Studio\jbr\bin\java
+```
+
+Use `flutter doctor -v` whenever you need to verify which **Java JDK**, **Android SDK path**, or **Flutter channel** is active.
 
 ---
 
@@ -339,6 +431,58 @@ unlock the phone and allow USB debugging permission.
 
 ---
 
+## C. Wireless Android Debugging (`adb pair` / `adb connect`)
+
+On Android 11+, you can run Flutter apps over Wi-Fi without a USB cable:
+
+1. Connect phone and laptop to the same Wi-Fi network.
+2. On the phone go to **Settings > Developer options > Wireless debugging > Pair device with pairing code**.
+3. Run:
+
+```bash
+adb pair 192.168.1.25:37123
+# Enter the 6-digit pairing code shown on your phone
+adb connect 192.168.1.25:41234
+flutter devices
+```
+
+---
+
+## D. iOS Simulator Setup (macOS Only)
+
+1. Open the Simulator app from Xcode or terminal:
+
+```bash
+open -a Simulator
+```
+
+2. Verify Flutter sees the booted simulator:
+
+```bash
+flutter devices
+# Example: iPhone 16 Pro (mobile) • <UUID> • ios • com.apple.CoreSimulator.SimRuntime.iOS-18-x (simulator)
+```
+
+3. Run the app:
+
+```bash
+flutter run
+```
+
+---
+
+## E. Web & Desktop Targets
+
+```bash
+flutter run -d chrome    # Run in Google Chrome
+flutter run -d edge      # Run in Microsoft Edge
+flutter run -d windows   # Run as native Windows desktop app
+flutter run -d macos     # Run as native macOS desktop app
+flutter run -d linux     # Run as native Linux desktop app
+```
+
+---
+
 # 5. Android Studio / VS Code Setup
 
 ## Android Studio Flutter Plugin
@@ -478,6 +622,16 @@ This creates FVM configuration files inside the project.
 
 ---
 
+### List Available & Installed Versions
+
+```bash
+fvm releases   # Show all official Flutter SDK releases
+fvm list       # Show Flutter versions cached locally by FVM
+fvm remove 3.22.0  # Remove an unused cached version to free disk space
+```
+
+---
+
 ### Run Flutter using FVM
 
 Instead of:
@@ -518,16 +672,24 @@ fvm flutter doctor
 
 ---
 
-## FVM Folder Structure
+## FVM Folder Structure & IDE Setup
 
-After using FVM, project may contain:
+After using `fvm use`, FVM 3.x creates `.fvmrc` (and `.fvm/`):
 
 ```txt
 .fvm/
-fvm_config.json
+.fvmrc
 ```
 
-Example:
+Example `.fvmrc`:
+
+```json
+{
+  "flutter": "stable"
+}
+```
+
+Older FVM setups may use `.fvm/fvm_config.json`:
 
 ```json
 {
@@ -535,11 +697,17 @@ Example:
 }
 ```
 
-Meaning:
+### Pointing VS Code & Android Studio to FVM
 
-```txt
-This project uses the stable Flutter SDK through FVM.
+To make IDE autocomplete and debugging use the FVM SDK instead of the global SDK, add `.vscode/settings.json`:
+
+```json
+{
+  "dart.flutterSdkPath": ".fvm/flutter_sdk"
+}
 ```
+
+In Android Studio, go to **Settings > Languages & Frameworks > Flutter** and set **Flutter SDK path** to `<project>/.fvm/flutter_sdk`. Also add `.fvm/` (except `.fvm/fvm_config.json` or `.fvmrc`) to `.gitignore`.
 
 ---
 
@@ -792,22 +960,84 @@ Run flutter run
 
 ---
 
-# 11. Important Commands
+# 11. Important Commands (Explained with Examples)
 
-| Command                             | Use                              |
-| ----------------------------------- | -------------------------------- |
-| `flutter --version`                 | Check Flutter version            |
-| `flutter doctor`                    | Check setup problems             |
-| `flutter doctor --android-licenses` | Accept Android licenses          |
-| `flutter devices`                   | Show connected devices           |
-| `flutter create app_name`           | Create new app                   |
-| `flutter run`                       | Run app                          |
-| `flutter pub get`                   | Download dependencies            |
-| `flutter clean`                     | Clean build cache                |
-| `flutter upgrade`                   | Upgrade Flutter                  |
-| `fvm install stable`                | Install Flutter stable using FVM |
-| `fvm use stable`                    | Use stable version in project    |
-| `fvm flutter run`                   | Run project using FVM            |
+| Command | Use |
+| --- | --- |
+| `flutter --version` | Check Flutter & Dart SDK versions |
+| `flutter doctor` | Check setup problems |
+| `flutter doctor --android-licenses` | Accept Android SDK licenses |
+| `flutter devices` | Show connected devices & simulators |
+| `flutter create app_name` | Create new Flutter project |
+| `flutter run` | Run app in debug mode |
+| `flutter pub get` | Download dependencies from `pubspec.yaml` |
+| `flutter clean` | Delete `build/` and `.dart_tool/` caches |
+| `flutter upgrade` | Upgrade Flutter SDK on current channel |
+| `flutter channel` | View or switch SDK release channel |
+| `flutter analyze` | Check code for lints and static errors |
+| `flutter test` | Run unit and widget tests |
+| `flutter build` | Compile release APK/AppBundle/IPA/Web |
+
+### Detailed Command Examples
+
+#### 1. `flutter create` (with options)
+
+```bash
+flutter create --org com.mycompany --platforms=android,ios,web shop_app
+```
+
+Creates `shop_app` with package ID `com.mycompany.shop_app` and only Android, iOS, and Web platform folders.
+
+#### 2. `flutter run` (modes & targets)
+
+```bash
+flutter run -d emulator-5554          # Target a specific device
+flutter run --profile                 # Measure real UI performance (no debug overhead)
+flutter run --release                 # Run compiled release build on device
+flutter run --dart-define=ENV=staging # Pass compile-time environment values
+```
+
+#### 3. `flutter pub get` & `flutter pub add`
+
+```bash
+flutter pub add http         # Adds latest compatible http package to pubspec.yaml
+flutter pub add --dev mockito # Adds package under dev_dependencies
+flutter pub get              # Downloads packages listed in pubspec.yaml
+flutter pub outdated         # Checks for newer package versions
+```
+
+#### 4. `flutter clean`
+
+```bash
+flutter clean
+flutter pub get
+```
+
+Deletes stale `build/` artifacts. Run this when native Android/iOS builds fail mysteriously after updating dependencies or assets.
+
+#### 5. `flutter channel` & `flutter upgrade`
+
+```bash
+flutter channel         # Shows current channel (* stable, beta, master)
+flutter channel stable  # Switches to stable channel
+flutter upgrade         # Upgrades Flutter SDK and Dart SDK
+```
+
+#### 6. `flutter analyze` & `flutter test`
+
+```bash
+flutter analyze   # Scans lib/ and test/ for warnings, unused imports, and type errors
+flutter test      # Runs all *_test.dart files inside test/
+```
+
+#### 7. `flutter build` (Release Outputs)
+
+```bash
+flutter build apk --release       # Generates release Android APK
+flutter build appbundle --release # Generates Google Play .aab bundle
+flutter build web --release       # Generates static web bundle in build/web/
+flutter build windows --release   # Generates Windows executable
+```
 
 ---
 
@@ -996,7 +1226,7 @@ flutter run
 
 Once the first app runs successfully, the system is ready for Flutter development.
 
-[1]: https://flutter.dev/?utm_source=chatgpt.com "Flutter - Build apps for any screen"
+[1]: https://flutter.dev/ "Flutter - Build apps for any screen"
 [2]: https://docs.flutter.dev/install "Install Flutter"
 [3]: https://docs.flutter.dev/platform-integration/android/setup "Set up Android development"
 [4]: https://docs.flutter.dev/tools/android-studio "Android Studio and IntelliJ"

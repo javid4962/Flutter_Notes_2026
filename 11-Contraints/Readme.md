@@ -170,41 +170,35 @@ Flutter’s `BoxConstraints.tight` creates constraints where min and max width a
 
 ### 2. Loose Constraints
 
-Loose constraints allow the child to be smaller than the maximum size.
+Loose constraints allow the child to be smaller than the maximum size (`minWidth = 0`, `minHeight = 0`).
 
-Example:
-
-```txt
-Width can be from 0 to 300.
-Height can be from 0 to 200.
+```dart
+BoxConstraints.loose(const Size(300, 200))
+// Same as: BoxConstraints(minWidth: 0, maxWidth: 300, minHeight: 0, maxHeight: 200)
 ```
-
----
 
 ### 3. Bounded Constraints
 
-Bounded means the max size is limited.
+Bounded means the max size is finite (`maxWidth < double.infinity`).
 
-Example:
-
-```txt
-maxWidth: 300
-maxHeight: 500
+```dart
+const BoxConstraints(maxWidth: 300, maxHeight: 500)
 ```
-
----
 
 ### 4. Unbounded Constraints
 
-Unbounded means the maximum size is infinite.
+Unbounded means the maximum size is `double.infinity`. This happens inside `ListView`, `SingleChildScrollView`, or along the main axis of `Row`/`Column`.
 
-Example:
-
-```txt
-maxHeight: infinity
+```dart
+const BoxConstraints(maxHeight: double.infinity)
 ```
 
-This commonly happens inside scrollable widgets like `ListView`.
+### 5. Other Useful `BoxConstraints` Constructors
+
+```dart
+BoxConstraints.tightFor(width: 200)       // Exact width 200, loose height
+BoxConstraints.expand(height: 120)        // Exact height 120, fills all available width
+```
 
 ---
 
@@ -724,6 +718,72 @@ Child takes 50% width and aligns to the left.
 
 ---
 
+# 11.5 `UnconstrainedBox`, `LimitedBox`, `OverflowBox`, and `IntrinsicWidth`
+
+### `UnconstrainedBox`
+
+Removes parent constraints so a child can render at its natural size (note: if the child exceeds parent bounds, Flutter shows a yellow/black overflow warning unless clipped).
+
+```dart
+Container(
+  width: 200,
+  height: 200,
+  color: Colors.grey.shade300,
+  child: UnconstrainedBox(
+    child: Container(width: 80, height: 80, color: Colors.blue), // Renders 80x80 instead of 200x200
+  ),
+)
+```
+
+### `LimitedBox`
+
+Applies `maxWidth` / `maxHeight` **only when the parent gives unbounded constraints** (such as inside `ListView`).
+
+```dart
+ListView(
+  children: [
+    LimitedBox(
+      maxHeight: 140,
+      child: Container(color: Colors.teal), // Safely gets 140px height instead of crashing!
+    ),
+  ],
+)
+```
+
+### `OverflowBox`
+
+Allows its child to overflow the parent's `BoxConstraints` intentionally without throwing an overflow error:
+
+```dart
+SizedBox(
+  width: 100,
+  height: 100,
+  child: OverflowBox(
+    maxWidth: 160,
+    maxHeight: 160,
+    child: Container(width: 150, height: 150, color: Colors.orange.withValues(alpha: 0.5)),
+  ),
+)
+```
+
+### `IntrinsicWidth`
+
+Sizes a `Column`'s width to match its widest child (useful when all buttons in a narrow menu should share the widest button's width):
+
+```dart
+IntrinsicWidth(
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      ElevatedButton(onPressed: () {}, child: const Text('Save')),
+      ElevatedButton(onPressed: () {}, child: const Text('Save and Continue')),
+    ],
+  ),
+)
+```
+
+---
+
 # 12. `FractionallySizedBox` vs `Expanded`
 
 | Feature      | `FractionallySizedBox`       | `Expanded`                    |
@@ -1213,12 +1273,12 @@ Check BoxConstraints.
 
 Once you understand constraints clearly, layout widgets like `Row`, `Column`, `Expanded`, `Flexible`, `Stack`, `Container`, and `SizedBox` become much easier to debug and use professionally.
 
-[1]: https://docs.flutter.dev/ui/layout/constraints?utm_source=chatgpt.com "Understanding constraints"
-[2]: https://api.flutter.dev/flutter/rendering/BoxConstraints-class.html?utm_source=chatgpt.com "BoxConstraints class - rendering library - Dart API"
-[3]: https://api.flutter.dev/flutter/rendering/BoxConstraints/BoxConstraints.tight.html?utm_source=chatgpt.com "BoxConstraints.tight constructor - rendering library"
-[4]: https://api.flutter.dev/flutter/widgets/ConstrainedBox/constraints.html?utm_source=chatgpt.com "constraints property - ConstrainedBox class - widgets library"
-[5]: https://api.flutter.dev/flutter/widgets/AspectRatio-class.html?utm_source=chatgpt.com "AspectRatio class - widgets library - Dart API"
-[6]: https://api.flutter.dev/flutter/widgets/IntrinsicHeight-class.html?utm_source=chatgpt.com "IntrinsicHeight class - widgets library - Dart API"
-[7]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox-class.html?utm_source=chatgpt.com "FractionallySizedBox class - widgets library - Dart API"
-[8]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox/widthFactor.html?utm_source=chatgpt.com "widthFactor property - FractionallySizedBox class"
-[9]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox/alignment.html?utm_source=chatgpt.com "alignment property - FractionallySizedBox class"
+[1]: https://docs.flutter.dev/ui/layout/constraints "Understanding constraints"
+[2]: https://api.flutter.dev/flutter/rendering/BoxConstraints-class.html "BoxConstraints class - rendering library - Dart API"
+[3]: https://api.flutter.dev/flutter/rendering/BoxConstraints/BoxConstraints.tight.html "BoxConstraints.tight constructor - rendering library"
+[4]: https://api.flutter.dev/flutter/widgets/ConstrainedBox/constraints.html "constraints property - ConstrainedBox class - widgets library"
+[5]: https://api.flutter.dev/flutter/widgets/AspectRatio-class.html "AspectRatio class - widgets library - Dart API"
+[6]: https://api.flutter.dev/flutter/widgets/IntrinsicHeight-class.html "IntrinsicHeight class - widgets library - Dart API"
+[7]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox-class.html "FractionallySizedBox class - widgets library - Dart API"
+[8]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox/widthFactor.html "widthFactor property - FractionallySizedBox class"
+[9]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox/alignment.html "alignment property - FractionallySizedBox class"

@@ -319,6 +319,31 @@ Image.memory(
 )
 ```
 
+---
+
+## Memory Optimization (`cacheWidth` / `cacheHeight`) & `precacheImage`
+
+1. **Resize decoded images in memory** using `cacheWidth` / `cacheHeight` when showing large photos inside small thumbnails:
+
+```dart
+Image.network(
+  'https://example.com/4k_photo.jpg',
+  width: 80,
+  height: 80,
+  cacheWidth: 160, // Decodes at 160px wide instead of full 4K bitmap in RAM
+)
+```
+
+2. **Preload images** before navigating or showing onboarding slides using `precacheImage` inside `didChangeDependencies()`:
+
+```dart
+@override
+void didChangeDependencies() {
+  super.didChangeDependencies();
+  precacheImage(const AssetImage('assets/images/hero_banner.png'), context);
+}
+```
+
 Use it for:
 
 ```txt
@@ -1476,8 +1501,8 @@ cached_network_image → server/Firebase/API images
 Resolution variants → sharp assets on different screen densities
 ```
 
-[1]: https://docs.flutter.dev/ui/assets/assets-and-images?utm_source=chatgpt.com "Adding assets and images"
-[2]: https://api.flutter.dev/flutter/widgets/Image-class.html?utm_source=chatgpt.com "Image class - widgets library - Dart API"
-[3]: https://pub.dev/packages/flutter_svg?utm_source=chatgpt.com "flutter_svg | Flutter package"
-[4]: https://docs.flutter.dev/cookbook/design/fonts?utm_source=chatgpt.com "Use a custom font"
-[5]: https://pub.dev/packages/cached_network_image?utm_source=chatgpt.com "cached_network_image | Flutter package"
+[1]: https://docs.flutter.dev/ui/assets/assets-and-images "Adding assets and images"
+[2]: https://api.flutter.dev/flutter/widgets/Image-class.html "Image class - widgets library - Dart API"
+[3]: https://pub.dev/packages/flutter_svg "flutter_svg | Flutter package"
+[4]: https://docs.flutter.dev/cookbook/design/fonts "Use a custom font"
+[5]: https://pub.dev/packages/cached_network_image "cached_network_image | Flutter package"
