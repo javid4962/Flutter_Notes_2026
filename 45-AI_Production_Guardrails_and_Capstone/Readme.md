@@ -107,6 +107,15 @@ Keep a JSON dataset of 20–50 real test inputs + expected JSON schemas/categori
 
 Combine everything from Modules `01`–`45` into one portfolio-ready app:
 
+```mermaid
+flowchart LR
+    Chat["Streaming AI Chat + Tool Cards"] --> Guard["PII Redactor + Rate Limit + Auth Check"]
+    Scanner["Camera + ML Kit OCR + Vision JSON"] --> Guard
+    Voice["Speech-to-Text + TTS"] --> Guard
+    Guard --> Cache["Drift SQLite Offline Cache"]
+    Guard --> Cloud["Cloud Proxy + Vector RAG + LLM"]
+```
+
 ```txt
 ai_smart_assistant/
 ├── lib/
@@ -122,6 +131,14 @@ ai_smart_assistant/
 │       └── voice/                         # speech_to_text + flutter_tts (Module 43)
 └── functions/                             # Cloud Function / FastAPI proxy + Rate limiter (Module 32, 41)
 ```
+
+### Code Explanation (Production Guardrail Pattern)
+
+| Pattern | Why Production AI Apps Require It |
+| --- | --- |
+| `redactSensitiveInfo(input)` | Masks emails, phone numbers, and card numbers before prompts leave the device |
+| Backend auth check on tools | Stops prompt-injected tool calls from reading another user's `user_id` rows |
+| Mocked `AiAssistantService` tests | Runs widget/unit tests in <1 second offline with zero LLM API spend |
 
 ### Key User Flows in the Capstone
 1. **Ask a Question (Streaming + RAG)**: User asks a question about uploaded study notes → Backend searches vector DB → streams grounded Markdown answer + clickable source chips.
@@ -144,6 +161,47 @@ ai_smart_assistant/
 2. Write a widget test for `AiChatScreen` using a mocked `AiAssistantService` stream (`Stream.fromIterable(['Hello ', 'Flutter!'])`).
 3. Build the **Capstone Project** combining at least 3 AI capabilities (Streaming Chat, Structured Scanner, and Voice or RAG).
 
+<details>
+<summary>View Sample Solution (Task 1 & 2 — PII Redactor + Mock AI Widget Test)</summary>
+
+```dart
+String redactSensitiveInfo(String input) {
+  return input
+      .replaceAll(RegExp(r'\b[\w.+-]+@[\w-]+\.[\w.-]+\b'), '[REDACTED_EMAIL]')
+      .replaceAll(RegExp(r'\b\d{10,16}\b'), '[REDACTED_NUMBER]');
+}
+
+// Unit test check:
+// expect(redactSensitiveInfo('Call 9876543210 or mail a@b.com'), 'Call [REDACTED_NUMBER] or mail [REDACTED_EMAIL]');
+```
+
+</details>
+
+---
+
+# 8A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why is telling the LLM "Never show another user's orders" NOT real security?</summary>
+
+Prompt instructions are probabilistic text guidance that prompt injection can bypass. Only server-side authorization checks (`order.userId == verifiedJwt.uid` or Supabase RLS) guarantee cross-tenant isolation.
+
+</details>
+
+<details>
+<summary>2. How do you control LLM API costs in a freemium Flutter app?</summary>
+
+Combine per-user rate limits on the backend proxy, semantic/response caching for common questions, sliding chat history windows, and routing simple classification tasks to smaller/cheaper flash models or on-device ML Kit.
+
+</details>
+
+<details>
+<summary>3. Why run prompt eval suites separately from flutter test in CI?</summary>
+
+`flutter test` should remain fast, deterministic, and runnable offline on every PR commit using mocked streams. Prompt regression evals hit real LLM endpoints, cost tokens, and run on prompt/model changes.
+
+</details>
+
 ---
 
 # 9. Quick Revision & Final Summary
@@ -155,3 +213,7 @@ AI UX          → disclosures, Stop Generating, graceful safety refusals, 👍/
 Testing        → mock AI streams in flutter test; run prompt eval datasets separately
 Capstone       → Auth + Streaming Chat + Tool Cards + Vision/OCR + Drift Offline Cache
 ```
+
+---
+
+⬅️ [Previous: Module 44](../44-OnDevice_AI_and_ML_in_Flutter/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 46](../46-2D_Games_with_Flame/Readme.md) ➡️

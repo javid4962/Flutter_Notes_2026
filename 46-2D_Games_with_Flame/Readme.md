@@ -119,6 +119,27 @@ class GameScreen extends StatelessWidget {
 
 ---
 
+# 5A. Flame Engine Lifecycle & Complete HUD Score Example
+
+```mermaid
+flowchart LR
+    Load["onLoad() (Load Sprites & Hitboxes Once)"] --> Loop["Game Loop"]
+    Loop --> Update["update(dt) (Move Physics by velocity * dt)"]
+    Update --> Render["render(canvas) (Draw Components)"]
+    Render --> Loop
+    Loop -.->|"Pause / Game Over"| Overlay["Flutter overlayBuilderMap HUD"]
+```
+
+### Code Explanation (`BouncingBallGame` + `GameScreen`)
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `onLoad()` | Runs asynchronously once before the game starts—ideal for `loadSprite()` and `add(...)` |
+| `velocityY * dt` | Scales motion by elapsed frame seconds (`dt`) so 60Hz and 120Hz phones move identically |
+| `overlayBuilderMap` | Mounts standard Material/Cupertino Flutter widgets (`PauseMenu`, `ScoreHUD`) cleanly over the Flame canvas |
+
+---
+
 # 6. Common Beginner Mistakes
 
 1. **Ignoring `dt` in `update(double dt)`**: Writing `ball.y += 5` makes the game run twice as fast on 120Hz phones as on 60Hz phones.
@@ -132,6 +153,75 @@ class GameScreen extends StatelessWidget {
 1. Embed `BouncingBallGame` inside a `Scaffold` and add a top-right Pause button using `game.pauseEngine()` + `game.overlays.add('PauseMenu')`.
 2. Add a score counter using `ValueNotifier<int>` updated whenever the user taps to bounce the ball.
 
+<details>
+<summary>View Sample Solution (Tasks 1 & 2 — Score Notifier + Pause Overlay HUD)</summary>
+
+```dart
+// Inside BouncingBallGame:
+final ValueNotifier<int> score = ValueNotifier<int>(0);
+
+@override
+void onTapDown(TapDownEvent event) {
+  velocityY = -280;
+  score.value++;
+}
+
+// Inside GameScreen Stack:
+Stack(
+  children: [
+    GameWidget(game: game, overlayBuilderMap: { /* PauseMenu */ }),
+    Positioned(
+      top: 40,
+      left: 16,
+      right: 16,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          ValueListenableBuilder<int>(
+            valueListenable: game.score,
+            builder: (_, val, __) => Chip(label: Text('Score: $val')),
+          ),
+          IconButton.filled(
+            onPressed: () {
+              game.pauseEngine();
+              game.overlays.add('PauseMenu');
+            },
+            icon: const Icon(Icons.pause),
+          ),
+        ],
+      ),
+    ),
+  ],
+)
+```
+
+</details>
+
+---
+
+# 7A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why must velocity always be multiplied by dt inside update(double dt)?</summary>
+
+Different devices refresh at 60Hz (`dt ≈ 0.0167s`), 90Hz, or 120Hz (`dt ≈ 0.0083s`). Multiplying speed in pixels-per-second by `dt` guarantees identical real-world movement speed regardless of screen refresh rate.
+
+</details>
+
+<details>
+<summary>2. Why use Flutter overlays instead of drawing Pause/Shop menus manually on Flame Canvas?</summary>
+
+Flutter already provides responsive layout, accessibility, Material 3 buttons, text inputs, and themes. Rendering menus via `overlayBuilderMap` lets you keep pure 2D game rendering in Flame and rich UI menus in Flutter.
+
+</details>
+
+<details>
+<summary>3. Why call removeFromParent() on bullets or coins after they leave the screen?</summary>
+
+Every live `Component` stays in Flame's component tree and executes `update(dt)` and collision checks each frame, leaking memory and dropping FPS over long play sessions unless removed.
+
+</details>
+
 ---
 
 # 8. Quick Revision & Final Summary
@@ -142,3 +232,7 @@ dt (delta time)   → keeps movement frame-rate independent (60Hz vs 120Hz)
 TapCallbacks      → handle taps directly inside Flame components
 overlayBuilderMap → render normal Flutter UI menus/HUD over the game
 ```
+
+---
+
+⬅️ [Previous: Module 45](../45-AI_Production_Guardrails_and_Capstone/Readme.md) | 🏠 [Curriculum Index](../README.md)

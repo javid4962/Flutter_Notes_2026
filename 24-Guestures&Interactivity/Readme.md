@@ -1700,3 +1700,7 @@ Gesture arena decides which gesture wins.
 [8]: https://api.flutter.dev/flutter/widgets/InteractiveViewer-class.html "InteractiveViewer class - widgets library - Dart API"
 [9]: https://api.flutter.dev/flutter/rendering/HitTestBehavior.html "HitTestBehavior enum - rendering library - Dart API"
 [10]: https://api.flutter.dev/flutter/widgets/GestureDetector/behavior.html "behavior property - GestureDetector class - widgets library"
+
+---
+
+⬅️ [Previous: Module 23](../23-CustomPainting/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 25](../25-Accessibility/Readme.md) ➡️

@@ -270,6 +270,119 @@ class AgentDone extends AgentStep {
 
 ---
 
+# 6A. Agent Tool-Calling Loop & Runnable Expense Parser Demo
+
+```mermaid
+flowchart TD
+    User["User Prompt ('Where is my order #102?')"] --> Model["LLM + Declared Tools"]
+    Model -->|"Returns text"| Final["Display Reply in Chat"]
+    Model -->|"Requests FunctionCall + Args"| Guard{"Destructive or Financial Action?"}
+    Guard -->|"Yes (e.g., placeOrder)"| HITL["Show Confirmation BottomSheet"]
+    HITL -->|"Rejected"| Abort["Send Cancelled Status to LLM"]
+    HITL -->|"Approved"| Exec["Execute Dart / Backend Tool"]
+    Guard -->|"No (Read-only)"| Exec
+    Exec --> Loop{"steps < 5?"}
+    Loop -->|"Yes"| Model
+    Loop -->|"No"| Cap["Stop & Show Fallback"]
+```
+
+Complete dependency-free Flutter UI demonstrating **Smart Form Auto-Fill** from structured JSON parsing:
+
+```dart
+import 'dart:convert';
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: SmartExpenseDemo()));
+
+class ParsedExpense {
+  const ParsedExpense({required this.title, required this.amount, required this.category});
+  final String title;
+  final double amount;
+  final String category;
+
+  factory ParsedExpense.fromAiJson(String raw) {
+    final cleaned = raw.replaceAll('```json', '').replaceAll('```', '').trim();
+    final map = jsonDecode(cleaned) as Map<String, dynamic>;
+    final amount = (map['amount'] as num?)?.toDouble() ?? 0;
+    if (amount <= 0) throw const FormatException('Amount must be positive');
+    return ParsedExpense(
+      title: (map['title'] as String?) ?? 'Expense',
+      amount: amount,
+      category: (map['category'] as String?) ?? 'Other',
+    );
+  }
+}
+
+class SmartExpenseDemo extends StatefulWidget {
+  const SmartExpenseDemo({super.key});
+  @override
+  State<SmartExpenseDemo> createState() => _SmartExpenseDemoState();
+}
+
+class _SmartExpenseDemoState extends State<SmartExpenseDemo> {
+  final _inputCtrl = TextEditingController(text: 'Uber ride to airport 420');
+  ParsedExpense? _parsed;
+  String? _error;
+
+  void _simulateAiExtract() {
+    // Simulates validated JSON returned by Gemini responseSchema / OpenAI Structured Outputs
+    const simulatedJson = '{"title": "Uber to Airport", "amount": 420, "category": "Transport"}';
+    try {
+      setState(() {
+        _parsed = ParsedExpense.fromAiJson(simulatedJson);
+        _error = null;
+      });
+    } catch (e) {
+      setState(() => _error = 'Invalid AI output: $e');
+    }
+  }
+
+  @override
+  void dispose() {
+    _inputCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Structured JSON Expense Card')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(controller: _inputCtrl, decoration: const InputDecoration(labelText: 'Natural Input')),
+            const SizedBox(height: 12),
+            FilledButton(onPressed: _simulateAiExtract, child: const Text('Parse with AI Schema')),
+            const SizedBox(height: 16),
+            if (_error != null) Text(_error!, style: const TextStyle(color: Colors.red)),
+            if (_parsed != null)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.receipt_long),
+                  title: Text(_parsed!.title),
+                  subtitle: Text('Category: ${_parsed!.category}'),
+                  trailing: Text('\$${_parsed!.amount.toStringAsFixed(0)}'),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `cleaned = raw.replaceAll(...)` | Defensively strips markdown backticks in case an LLM ignores strict JSON mode |
+| `(map['amount'] as num?)?.toDouble()` | Safely handles both JSON integers (`420`) and decimals (`420.5`) |
+| `if (amount <= 0) throw ...` | Enforces Dart domain invariants *after* JSON parsing before saving or rendering |
+
+---
+
 # 7. Handling Schema Errors & Hallucinations
 
 1. **Always validate parsed fields in Dart** (e.g. `amount > 0`, `category` in allowed list) even when using `responseSchema`.
@@ -292,6 +405,49 @@ class AgentDone extends AgentStep {
 2. Declare two tools (`searchMenu` and `getOrderStatus`) and render custom Flutter `Card` widgets when those tools fire.
 3. Add a `showModalBottomSheet` confirmation gate before `addToCart` executes.
 
+<details>
+<summary>View Sample Solution (Task 2 — Bounded Agent Loop with Max Step Cap)</summary>
+
+```dart
+Future<String> runAgentLoop(AiClient client, String prompt) async {
+  var steps = 0;
+  var response = await client.sendPrompt(prompt);
+  while (response.toolCall != null && steps < 5) {
+    steps++;
+    final toolResult = await executeToolSafely(response.toolCall!);
+    response = await client.sendToolResult(response.toolCall!.id, toolResult);
+  }
+  return response.text ?? 'Completed after $steps tool steps.';
+}
+```
+
+</details>
+
+---
+
+# 9A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why should temperature be near 0.0 when extracting structured JSON?</summary>
+
+Lower temperature makes token sampling deterministic and strictly follows your JSON schema keys/enums, whereas higher temperature increases creative paraphrasing and invalid key names.
+
+</details>
+
+<details>
+<summary>2. What is Human-in-the-Loop (HITL) and when is it mandatory?</summary>
+
+HITL pauses an agent before executing irreversible or financial side effects (payments, deleting records, sending emails) so the user can inspect exact parameters inside a bottom sheet or dialog and tap **Approve** or **Cancel**.
+
+</details>
+
+<details>
+<summary>3. Why cap tool-calling loops with a step counter like steps &lt; 5?</summary>
+
+If a tool returns an error or empty search result repeatedly, an uncapped agent can enter an infinite retry loop, burning API quota and freezing the chat indicator.
+
+</details>
+
 ---
 
 # 10. Quick Revision & Final Summary
@@ -303,3 +459,7 @@ Actionable Cards   → render rich Flutter widgets from tool results
 Human-in-the-Loop  → always confirm financial/destructive actions in UI
 Max step guard     → cap agent loops (e.g., <= 5) to prevent runaway costs
 ```
+
+---
+
+⬅️ [Previous: Module 41](../41-AI_Foundations_and_LLM_Integration/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 43](../43-Multimodal_Vision_Voice_and_RAG/Readme.md) ➡️

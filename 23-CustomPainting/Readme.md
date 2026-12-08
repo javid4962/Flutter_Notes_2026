@@ -1950,3 +1950,7 @@ Shader is the advanced coloring/effect system.
 [6]: https://docs.flutter.dev/ui/design/graphics/fragment-shaders "Writing and using fragment shaders"
 [7]: https://api.flutter.dev/flutter/dart-ui/FragmentShader-class.html "FragmentShader class - dart:ui library"
 [8]: https://api.flutter.dev/flutter/dart-ui/FragmentProgram-class.html "FragmentProgram class - dart:ui library"
+
+---
+
+⬅️ [Previous: Module 22](../22-Animations/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 24](../24-Guestures&Interactivity/Readme.md) ➡️

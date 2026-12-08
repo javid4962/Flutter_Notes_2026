@@ -215,12 +215,20 @@ Future<File> saveReceiptFile(String content) async {
 
 A reliable offline-first repository follows **Stale-While-Revalidate** + **Pending Mutation Queue**:
 
-```txt
-1. UI asks Repository for data
-2. Repository immediately emits cached rows from Drift/SQLite (0ms load)
-3. Repository fetches latest data from API in background
-4. Repository updates local DB -> Drift stream auto-refreshes UI
-5. Offline edits go into a `pending_sync` table and flush when connectivity returns
+```mermaid
+sequenceDiagram
+    participant UI as Notes Screen (StreamBuilder)
+    participant Repo as Repository
+    participant DB as Drift / SQLite (Local)
+    participant API as Remote REST API
+    UI->>Repo: watchNotes()
+    Repo->>DB: SELECT * FROM notes (stream)
+    DB-->>UI: Immediate cached notes (0ms)
+    Note over Repo,API: Background Sync
+    Repo->>API: GET /notes + Flush pending_sync queue
+    API-->>Repo: 200 OK [updated notes]
+    Repo->>DB: upsert notes in batch()
+    DB-->>UI: Stream auto-emits fresh rows
 ```
 
 ```dart
@@ -244,6 +252,14 @@ class ProductRepository {
 }
 ```
 
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `db.watchAllTodos()` | Returns a reactive `Stream` that emits automatically whenever SQLite rows insert, update, or delete |
+| `insertAllOnConflictUpdate` | Upserts server items atomically inside one SQLite transaction (`batch`) for high speed |
+| Empty `catch (_)` | Keeps local cached UI intact when offline instead of crashing or clearing visible notes |
+
 ---
 
 # 10. Common Mistakes & Best Practices
@@ -260,6 +276,59 @@ class ProductRepository {
 2. Create a `drift` database with a `Notes` table and bind `watchAllNotes()` to a `StreamBuilder`.
 3. Implement a repository that returns local cached data immediately and syncs from an API in the background.
 
+<details>
+<summary>View Sample Solution (Task 1 & 2 — SecureStorage + Drift Migration)</summary>
+
+```dart
+// Task 1: Token Storage Wrapper
+class TokenVault {
+  final _storage = const FlutterSecureStorage();
+  Future<void> saveJwt(String token) => _storage.write(key: 'jwt', value: token);
+  Future<String?> readJwt() => _storage.read(key: 'jwt');
+  Future<void> clear() => _storage.delete(key: 'jwt');
+}
+
+// Task 2: Drift Migration Strategy
+@override
+int get schemaVersion => 2;
+
+@override
+MigrationStrategy get migration => MigrationStrategy(
+  onUpgrade: (m, from, to) async {
+    if (from < 2) {
+      await m.addColumn(notes, notes.isPinned);
+    }
+  },
+);
+```
+
+</details>
+
+---
+
+# 11A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why must JWT tokens NEVER be stored in SharedPreferences?</summary>
+
+`SharedPreferences` stores data in plain XML (Android) or `.plist` (iOS) files that can be read on rooted/jailbroken devices or via unencrypted backups. `flutter_secure_storage` encrypts values using Android Keystore and iOS Keychain.
+
+</details>
+
+<details>
+<summary>2. What is the difference between getTemporaryDirectory() and getApplicationDocumentsDirectory()?</summary>
+
+The OS can delete files inside `getTemporaryDirectory()` at any time when device storage runs low (ideal for disposable image caches). `getApplicationDocumentsDirectory()` persists user-created files and databases until the app is uninstalled.
+
+</details>
+
+<details>
+<summary>3. How do you handle offline edits that conflict with server updates?</summary>
+
+Store mutations in an outbox (`pending_sync` table) with client timestamps or version numbers (`etag`/`updatedAt`), send them in FIFO order when connectivity returns, and apply a clear conflict rule (server-wins, last-write-wins, or prompt user merge).
+
+</details>
+
 ---
 
 # 12. Quick Revision & Final Summary
@@ -271,3 +340,7 @@ drift                  → type-safe reactive SQLite database
 path_provider          → safe Documents / Temp file paths
 Offline-first          → read local DB stream first, sync API in background
 ```
+
+---
+
+⬅️ [Previous: Module 30](../30-Networking_and_APIs/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 32](../32-Backend_Integration_Firebase_Supabase_Custom/Readme.md) ➡️

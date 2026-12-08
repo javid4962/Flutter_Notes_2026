@@ -1578,3 +1578,7 @@ This approach gives a clean, maintainable, and production-ready responsive UI st
 [4]: https://api.flutter.dev/flutter/widgets/LayoutBuilder-class.html "LayoutBuilder class - widgets library - Dart API"
 [5]: https://api.flutter.dev/flutter/widgets/SafeArea-class.html "SafeArea class - widgets library - Dart API"
 [6]: https://pub.dev/packages/flutter_screenutil/example "flutter_screenutil example | Flutter package"
+
+---
+
+⬅️ [Previous: Module 20](../20-Assets&Media/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 22](../22-Animations/Readme.md) ➡️

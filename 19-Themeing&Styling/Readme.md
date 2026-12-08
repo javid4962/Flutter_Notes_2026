@@ -1952,3 +1952,7 @@ Keep the app consistent and maintainable.
 [5]: https://docs.flutter.dev/release/breaking-changes/new-color-scheme-roles "Introduce new ColorScheme roles for Material 3"
 [6]: https://api.flutter.dev/flutter/material/TextTheme-class.html "TextTheme class - material library - Dart API"
 [7]: https://api.flutter.dev/flutter/material/ThemeExtension-class.html "ThemeExtension class - material library - Dart API"
+
+---
+
+⬅️ [Previous: Module 18](../18-Material3&Cupertino/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 20](../20-Assets&Media/Readme.md) ➡️

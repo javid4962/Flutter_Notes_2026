@@ -1868,6 +1868,24 @@ Rive                → interactive illustrations and animated characters
 
 Animations should improve user experience, not distract the user. Keep them smooth, meaningful, and consistent.
 
+---
+
+# Quick Check & Interview Questions
+
+<details>
+<summary>1. When should you pick AnimatedContainer vs AnimationController?</summary>
+
+Pick **implicit animations** (`AnimatedContainer`, `AnimatedOpacity`, `TweenAnimationBuilder`) when you simply animate from old value A to new value B. Use explicit `AnimationController` only for looping, reversing, scrubbing gestures, or choreographed multi-widget timelines.
+
+</details>
+
+<details>
+<summary>2. Why do screens with AnimationController pass SingleTickerProviderStateMixin?</summary>
+
+`TickerProvider` syncs animation ticks directly to the display's VSync signal (60Hz/120Hz) and automatically mutes ticks when the subtree is inactive/off-screen.
+
+</details>
+
 [1]: https://docs.flutter.dev/learn/pathway/tutorial/implicit-animations "Simple animations"
 [2]: https://api.flutter.dev/flutter/widgets/Positioned-class.html "Positioned class - widgets library - Dart API"
 [3]: https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html "TweenAnimationBuilder class - widgets library - Dart API"
@@ -1879,3 +1897,7 @@ Animations should improve user experience, not distract the user. Keep them smoo
 [9]: https://api.flutter.dev/flutter/animation/CurvedAnimation-class.html "CurvedAnimation class - animation library - Dart API"
 [10]: https://pub.dev/packages/lottie "lottie | Flutter package"
 [11]: https://pub.dev/packages/rive "rive | Flutter package"
+
+---
+
+⬅️ [Previous: Module 21](../21-Responsive&AdaptiveUI/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 23](../23-CustomPainting/Readme.md) ➡️

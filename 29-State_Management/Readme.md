@@ -330,12 +330,104 @@ BlocConsumer<AuthBloc, AuthState>(
 
 # 6. Choosing the Right State Management Solution
 
+```mermaid
+flowchart LR
+    A["Where is the state used?"] -->|"Single widget only"| B["StatefulWidget / ValueNotifier"]
+    A -->|"Shared across screens"| C{"Team & Complexity?"}
+    C -->|"Small-medium, familiar BuildContext"| D["Provider (ChangeNotifier)"]
+    C -->|"Async caching, DI, compile safety"| E["Riverpod (@riverpod / AsyncNotifier)"]
+    C -->|"Strict event log & enterprise team"| F["Bloc / Cubit (flutter_bloc)"]
+```
+
 | Approach | Learning Curve | Boilerplate | Best For |
 | --- | --- | --- | --- |
 | `setState` / `ValueNotifier` | Very low | Minimal | Local widget UI state |
 | `Provider` | Low | Low | Small to medium apps |
 | `Riverpod` | Medium | Low–Medium | Scalable apps, async caching, compile-safe DI |
 | `Bloc / Cubit` | Medium–High | Explicit | Large enterprise teams, strict event tracing |
+
+---
+
+# 6A. Complete Runnable Example: Multi-Filter Task Cart (`ChangeNotifier` + `ListenableBuilder`)
+
+No extra packages required—this pattern scales directly to `Provider` and `Riverpod`:
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: CartScreen()));
+
+class CartController extends ChangeNotifier {
+  final List<String> _items = [];
+  List<String> get items => List.unmodifiable(_items);
+  int get count => _items.length;
+
+  void addItem(String name) {
+    _items.add(name);
+    notifyListeners();
+  }
+
+  void clear() {
+    _items.clear();
+    notifyListeners();
+  }
+}
+
+class CartScreen extends StatefulWidget {
+  const CartScreen({super.key});
+  @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
+class _CartScreenState extends State<CartScreen> {
+  final _cart = CartController();
+
+  @override
+  void dispose() {
+    _cart.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: ListenableBuilder(
+          listenable: _cart,
+          builder: (_, __) => Text('Cart (${_cart.count})'),
+        ),
+        actions: [
+          IconButton(onPressed: _cart.clear, icon: const Icon(Icons.delete)),
+        ],
+      ),
+      body: ListenableBuilder(
+        listenable: _cart,
+        builder: (_, __) {
+          if (_cart.items.isEmpty) {
+            return const Center(child: Text('Cart is empty'));
+          }
+          return ListView.builder(
+            itemCount: _cart.items.length,
+            itemBuilder: (_, i) => ListTile(title: Text(_cart.items[i])),
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _cart.addItem('Flutter Book #${_cart.count + 1}'),
+        child: const Icon(Icons.add_shopping_cart),
+      ),
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `List.unmodifiable(_items)` | Prevents external widgets from mutating `_items` without calling `notifyListeners()` |
+| `ListenableBuilder` | Rebuilds only the `AppBar` title and body `ListView`, leaving the `Scaffold` and `FloatingActionButton` untouched |
+| `_cart.dispose()` | Releases listener registrations when the screen leaves the tree |
 
 ---
 
@@ -354,6 +446,65 @@ BlocConsumer<AuthBloc, AuthState>(
 3. Implement an async product list with `Riverpod` `FutureProvider` + pull-to-refresh (`ref.invalidate`).
 4. Build a login flow using `AuthBloc` + `BlocConsumer`.
 
+<details>
+<summary>View Sample Solution (Task 1 & 3 — ThemeMode ValueNotifier & Riverpod Async Refresh)</summary>
+
+```dart
+// Task 1: Zero-package theme switcher
+final themeNotifier = ValueNotifier<ThemeMode>(ThemeMode.system);
+
+ValueListenableBuilder<ThemeMode>(
+  valueListenable: themeNotifier,
+  builder: (_, mode, __) => MaterialApp(
+    themeMode: mode,
+    theme: ThemeData.light(),
+    darkTheme: ThemeData.dark(),
+    home: SwitchListTile(
+      title: const Text('Dark Mode'),
+      value: mode == ThemeMode.dark,
+      onChanged: (v) => themeNotifier.value = v ? ThemeMode.dark : ThemeMode.light,
+    ),
+  ),
+);
+
+// Task 3: Riverpod RefreshIndicator
+RefreshIndicator(
+  onRefresh: () => ref.refresh(productsProvider.future),
+  child: productsAsync.when(
+    data: (items) => ListView.builder(...),
+    loading: () => const Center(child: CircularProgressIndicator()),
+    error: (err, _) => Text('Error: $err'),
+  ),
+);
+```
+
+</details>
+
+---
+
+# 8A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why does context.watch() fail inside a button's onPressed callback?</summary>
+
+`context.watch()` registers the widget's `BuildContext` as a dependent that must rebuild whenever the provider changes. Event callbacks like `onPressed` run outside `build()`, so subscribing inside them makes no sense and triggers a Provider assertion. Use `context.read()` to dispatch actions.
+
+</details>
+
+<details>
+<summary>2. How does Riverpod improve on Provider?</summary>
+
+Riverpod is independent of `BuildContext` (no `ProviderNotFoundException` at runtime), supports multiple providers of the same type cleanly, handles async loading/error/data states out of the box via `AsyncValue`, and offers auto-disposal when listeners unmount.
+
+</details>
+
+<details>
+<summary>3. When should you use BlocListener instead of BlocBuilder?</summary>
+
+Use `BlocListener` for one-time imperative side effects when state transitions (showing a `SnackBar`, navigating to `/home`, opening a dialog) because `BlocBuilder` can be called multiple times by Flutter during layout/animations.
+
+</details>
+
 ---
 
 # 9. Quick Revision & Final Summary
@@ -364,3 +515,7 @@ Provider      → BuildContext-based ChangeNotifier sharing
 Riverpod      → compile-safe reactive state & async caching
 Bloc / Cubit  → strict event/state separation for large apps
 ```
+
+---
+
+⬅️ [Previous: Module 28](../28-Navigation_and_Deep_Linking/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 30](../30-Networking_and_APIs/Readme.md) ➡️

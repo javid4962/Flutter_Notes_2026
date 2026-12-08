@@ -1744,3 +1744,7 @@ Once you understand these properly, learning widgets, navigation, state manageme
 [5]: https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html "StatelessWidget class - widgets library - Dart API"
 [6]: https://api.flutter.dev/flutter/widgets/Image-class.html "Image class - widgets library - Dart API"
 [7]: https://docs.flutter.dev/cookbook/design/fonts "Use a custom font"
+
+---
+
+⬅️ [Previous: Module 01](../01-Flutter_SDK_Setup/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 03](../03-App_entry&MaterialApp/Readme.md) ➡️

@@ -1506,3 +1506,7 @@ Resolution variants → sharp assets on different screen densities
 [3]: https://pub.dev/packages/flutter_svg "flutter_svg | Flutter package"
 [4]: https://docs.flutter.dev/cookbook/design/fonts "Use a custom font"
 [5]: https://pub.dev/packages/cached_network_image "cached_network_image | Flutter package"
+
+---
+
+⬅️ [Previous: Module 19](../19-Themeing&Styling/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 21](../21-Responsive&AdaptiveUI/Readme.md) ➡️

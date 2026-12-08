@@ -418,6 +418,35 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
 ---
 
+# 8A. SSE Streaming Architecture & Line-by-Line Code Breakdown
+
+```mermaid
+sequenceDiagram
+    participant UI as AiChatScreen (Flutter)
+    participant Proxy as Backend Proxy / Cloud Function
+    participant LLM as Gemini / OpenAI API
+    UI->>Proxy: POST /ai/chat/stream (Firebase JWT + Prompt)
+    Note over Proxy: Verify JWT + Check Rate Limit + Inject API Key
+    Proxy->>LLM: Stream GenerateContent (with System Prompt)
+    loop Every Generated Token Chunk
+        LLM-->>Proxy: token delta
+        Proxy-->>UI: SSE event ("data: Hello ")
+        UI->>UI: Append chunk & scroll to bottom
+    end
+    Note over UI: User taps Stop -> CancelToken.cancel() closes SSE stream
+```
+
+### Code Explanation (`AiChatScreen`)
+
+| Symbol / Pattern | What It Does |
+| --- | --- |
+| `ResponseType.stream` | Reads HTTP chunks incrementally as they arrive instead of buffering the full reply |
+| `LineSplitter()` | Reassembles split TCP byte frames into clean newline-delimited `data:` lines |
+| `CancelToken` | Aborts the HTTP connection immediately when the user taps **Stop Generating** |
+| `if (!mounted) return;` | Prevents `setState()` crashes if the user pops the chat screen mid-stream |
+
+---
+
 # 9. AI-Assisted Flutter Development Workflow
 
 When teaching learners how to build apps *with* AI coding assistants:
@@ -442,6 +471,46 @@ When teaching learners how to build apps *with* AI coding assistants:
 2. Connect `AiProxyClient` to a local FastAPI or Cloud Function `/ai/chat/stream` endpoint.
 3. Add a "Regenerate Response" button that removes the last AI bubble and re-sends the last user message.
 
+<details>
+<summary>View Sample Solution (Task 1 — Offline Mock Token Stream)</summary>
+
+```dart
+Stream<String> mockTokenStream(String prompt) async* {
+  final words = 'Here is a streaming response for "$prompt" broken into smooth chunks.'.split(' ');
+  for (final word in words) {
+    await Future.delayed(const Duration(milliseconds: 80));
+    yield '$word ';
+  }
+}
+```
+
+</details>
+
+---
+
+# 11A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why must you NEVER call OpenAI/Gemini REST endpoints with a raw API key directly from Flutter?</summary>
+
+Anyone can decompile an `.apk`/`.ipa` or intercept traffic on a rooted phone to extract the API key and run up thousands of dollars in API usage. Always place keys on your backend proxy or use Firebase App Check + Firebase AI Logic.
+
+</details>
+
+<details>
+<summary>2. What is a sliding context window in mobile chat apps?</summary>
+
+LLM pricing and latency scale with total input tokens. Sending only the system instruction plus the last N messages (e.g., last 10 turns or a summary) prevents hitting token limits and controls cost.
+
+</details>
+
+<details>
+<summary>3. Why use StreamSubscription / CancelToken in streaming AI UIs?</summary>
+
+It lets users stop rambling generations immediately (saving battery and tokens) and ensures streams cancel cleanly inside `dispose()` when closing the chat screen.
+
+</details>
+
 ---
 
 # 12. Quick Revision & Final Summary
@@ -452,3 +521,7 @@ Security       → NEVER embed LLM keys in Flutter; use Backend Proxy or Firebas
 Streaming      → Dio ResponseType.stream + LineSplitter + CancelToken
 Chat UX        → Markdown rendering, auto-scroll, Stop button, sliding history window
 ```
+
+---
+
+⬅️ [Previous: Module 40](../40-Flavors_CICD_and_Deployment/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 42](../42-Structured_Output_Tools_and_Agents/Readme.md) ➡️

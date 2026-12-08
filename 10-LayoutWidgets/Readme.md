@@ -1524,3 +1524,7 @@ Use Padding/Center/Align for positioning and spacing.
 [12]: https://api.flutter.dev/flutter/widgets/Padding-class.html "Padding class - widgets library - Dart API"
 [13]: https://api.flutter.dev/flutter/widgets/Center-class.html "Center class - widgets library - Dart API"
 [14]: https://api.flutter.dev/flutter/widgets/Align-class.html "Align class - widgets library - Dart API"
+
+---
+
+⬅️ [Previous: Module 09](../09-BasicWidgets/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 11](../11-Contraints/Readme.md) ➡️

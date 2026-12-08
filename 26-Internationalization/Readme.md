@@ -1926,3 +1926,7 @@ Use localization and formatting tools so the app feels native in every language 
 [2]: https://pub.dev/packages/intl "intl | Dart package"
 [3]: https://pub.dev/documentation/intl/latest/ "intl - Dart API docs"
 [4]: https://pub.dev/documentation/intl/latest/intl/DateFormat-class.html "DateFormat class - intl library - Dart API"
+
+---
+
+⬅️ [Previous: Module 25](../25-Accessibility/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 27](../27-Dart_Essentials_for_Flutter/Readme.md) ➡️

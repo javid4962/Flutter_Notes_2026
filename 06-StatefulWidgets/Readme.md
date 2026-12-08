@@ -204,28 +204,16 @@ isLoading, userName = mutable state
 
 A `StatefulWidget` goes through a lifecycle from creation to removal.
 
-Basic lifecycle flow:
-
-```txt
-createState()
-    ↓
-mounted = true
-    ↓
-initState()
-    ↓
-didChangeDependencies()
-    ↓
-build()
-    ↓
-setState() → build()
-    ↓
-didUpdateWidget()
-    ↓
-deactivate()
-    ↓
-dispose()
-    ↓
-mounted = false
+```mermaid
+stateDiagram-v2
+    [*] --> createState: Widget inserted
+    createState --> initState: mounted = true
+    initState --> didChangeDependencies
+    didChangeDependencies --> build
+    build --> build: setState() / parent didUpdateWidget()
+    build --> deactivate: Removed temporarily / reparented
+    deactivate --> dispose: Permanently removed (mounted = false)
+    dispose --> [*]
 ```
 
 The most important methods for beginners are:
@@ -1758,6 +1746,24 @@ Controller leaks
 Unexpected UI bugs
 ```
 
+---
+
+# Quick Check & Interview Questions
+
+<details>
+<summary>1. Why can you NOT call MediaQuery.of(context) or Theme.of(context) safely inside initState()?</summary>
+
+`initState()` runs before the `State` is subscribed to inherited dependencies. Inherited lookups belong in `didChangeDependencies()` or `build()`, whereas one-time controller/stream setup belongs in `initState()`.
+
+</details>
+
+<details>
+<summary>2. Why does State live separately from the StatefulWidget class?</summary>
+
+Because Flutter throws away and recreates immutable `StatefulWidget` instances on every parent rebuild, while keeping the mutable `State` object attached to the `Element` so counters, scroll offsets, and `TextEditingController` values survive.
+
+</details>
+
 [1]: https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html "StatefulWidget class - widgets library - Dart API"
 [2]: https://api.flutter.dev/flutter/widgets/State-class.html "State class - widgets library - Dart API"
 [3]: https://api.flutter.dev/flutter/widgets/State/initState.html "initState method - State class - widgets library - Dart API"
@@ -1765,3 +1771,7 @@ Unexpected UI bugs
 [5]: https://api.flutter.dev/flutter/widgets/State/didUpdateWidget.html "didUpdateWidget method - State class - widgets library"
 [6]: https://api.flutter.dev/flutter/widgets/State/mounted.html "mounted property - State class - widgets library - Dart API"
 [7]: https://api.flutter.dev/flutter/widgets/State/dispose.html "dispose method - State class - widgets library - Dart API"
+
+---
+
+⬅️ [Previous: Module 05](../05-StatelessWidget/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 07](../07-HotReload&HotRestart/Readme.md) ➡️

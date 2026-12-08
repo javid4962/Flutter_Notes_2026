@@ -154,12 +154,19 @@ Remember to declare `RECORD_AUDIO` in `AndroidManifest.xml` and `NSMicrophoneUsa
 
 ## 5.2 End-to-End RAG Pipeline
 
-```txt
-INGESTION (Backend):
-  PDF / Notes ──▶ Split into 500-token chunks ──▶ Generate Embeddings ──▶ Store in Vector DB (pgvector)
-
-QUERY (User asks question):
-  Question ──▶ Embed Question ──▶ Vector Similarity Search (Top 5 chunks) ──▶ Prompt + Chunks ──▶ LLM Answer + Sources
+```mermaid
+sequenceDiagram
+    participant App as Flutter Client
+    participant Backend as Edge / FastAPI Service
+    participant Vec as pgvector / Vector DB
+    participant LLM as Chat LLM
+    Note over Backend,Vec: Offline Ingestion: PDF -> 500-token chunks -> Embeddings -> Store
+    App->>Backend: POST /ask { question, userId }
+    Backend->>LLM: Embed(question)
+    Backend->>Vec: Cosine Similarity Top-5 WHERE user_id = auth.uid()
+    Vec-->>Backend: Top 5 matching chunks + page numbers
+    Backend->>LLM: System Prompt + Chunks + User Question
+    LLM-->>App: Streamed Grounded Answer + Source Citations JSON
 ```
 
 ## 5.3 Example Supabase `pgvector` SQL Search Function
@@ -180,22 +187,71 @@ LANGUAGE sql STABLE AS $$
 $$;
 ```
 
-## 5.4 Rendering Verifiable Citations in Flutter UI
-
-Return `{ "answer": "...", "sources": [{"title": "Lecture_04.pdf", "page": 3}] }` from your RAG endpoint and show clickable source chips below the AI message:
+## 5.4 Complete Runnable Example: Grounded RAG Answer Card with Source Chips
 
 ```dart
-Wrap(
-  spacing: 8,
-  children: sources.map((source) {
-    return ActionChip(
-      avatar: const Icon(Icons.description, size: 16),
-      label: Text('${source.title} (p.${source.page})'),
-      onPressed: () => openDocumentPage(source.title, source.page),
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: RagAnswerDemo()));
+
+class DocCitation {
+  const DocCitation(this.title, this.page);
+  final String title;
+  final int page;
+}
+
+class RagAnswerDemo extends StatelessWidget {
+  const RagAnswerDemo({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const sources = [DocCitation('Flutter_Syllabus.pdf', 3), DocCitation('State_Notes.pdf', 12)];
+    return Scaffold(
+      appBar: AppBar(title: const Text('RAG Citation Card')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Use StatefulShellRoute.indexedStack to preserve tab scroll state across navigation branches.',
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  children: sources.map((source) {
+                    return ActionChip(
+                      avatar: const Icon(Icons.description, size: 16),
+                      label: Text('${source.title} (p.${source.page})'),
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Opening ${source.title} page ${source.page}')),
+                        );
+                      },
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
-  }).toList(),
-)
+  }
+}
 ```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `WHERE auth.uid() = user_id` | Prevents semantic search from ever returning another tenant's private document chunks |
+| `ActionChip` inside `Wrap` | Displays clickable citation badges that wrap cleanly across narrow phones and wide tablets |
+| Source metadata (`title`, `page`) | Stored alongside each vector row at ingestion time so Flutter can jump directly to the referenced page |
 
 ---
 
@@ -213,6 +269,49 @@ Wrap(
 2. Build a **Voice Assistant Button** that transcribes speech with `speech_to_text` and reads the AI reply aloud with `flutter_tts`.
 3. Design a RAG response card that displays both Markdown answer text and clickable source citation chips.
 
+<details>
+<summary>View Sample Solution (Task 1 — Image Pick & Compress Before Vision Upload)</summary>
+
+```dart
+Future<Uint8List?> pickAndCompressPhoto() async {
+  final file = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 85);
+  if (file == null) return null;
+  return FlutterImageCompress.compressWithFile(
+    file.path,
+    minWidth: 1024,
+    minHeight: 1024,
+    quality: 80,
+  );
+}
+```
+
+</details>
+
+---
+
+# 7A. Quick Check & Interview Questions
+
+<details>
+<summary>1. When should you choose RAG instead of fine-tuning an LLM?</summary>
+
+Choose **RAG** whenever knowledge changes frequently (prices, policies, user notes), requires source citations, or belongs to individual users who must be isolated via database permissions (`user_id`). Fine-tuning is for teaching tone/format, not storing live facts.
+
+</details>
+
+<details>
+<summary>2. Why stop Text-to-Speech before starting Speech-to-Text?</summary>
+
+Mobile speaker audio feeds directly into the phone microphone, causing `speech_to_text` to transcribe the assistant's own spoken output unless TTS stops first (or headphones/echo cancellation handles it).
+
+</details>
+
+<details>
+<summary>3. Why resize photos to ~1024px before sending to a Vision LLM?</summary>
+
+Multimodal LLMs internally downsample huge images while charging extra image tokens and adding megabytes of slow cellular upload latency. Compressing to ~1024px preserves text legibility at a fraction of bandwidth and latency.
+
+</details>
+
 ---
 
 # 8. Quick Revision & Final Summary
@@ -223,3 +322,7 @@ Voice AI    → speech_to_text -> LLM -> flutter_tts (stop TTS before listening)
 RAG         → Chunk -> Embed -> Vector Search (pgvector/Firestore) -> Grounded Answer
 Citations   → Return source metadata so users can verify AI answers
 ```
+
+---
+
+⬅️ [Previous: Module 42](../42-Structured_Output_Tools_and_Agents/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 44](../44-OnDevice_AI_and_ML_in_Flutter/Readme.md) ➡️

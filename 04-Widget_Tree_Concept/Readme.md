@@ -626,10 +626,10 @@ This is better than writing everything inside one big widget.
 
 Flutter has three important trees:
 
-```txt
-Widget Tree
-Element Tree
-Render Tree
+```mermaid
+flowchart LR
+    W["Widget Tree (Immutable Blueprint)"] -->|"createElement() / update()"| E["Element Tree (Mutable Lifecycle & State)"]
+    E -->|"createRenderObject() / updateRenderObject()"| R["Render Tree (Layout Constraints & GPU Paint)"]
 ```
 
 Flutter’s learning documentation describes these as Flutter’s three primary trees: `Widget`, `Element`, and `RenderObject`. Widgets provide the declarative API, elements connect widgets to rendering, and render objects translate widget values into painting calls. ([Flutter][5])
@@ -1328,6 +1328,24 @@ RenderObject draws it.
 
 Once this concept is clear, topics like `BuildContext`, `StatefulWidget`, `setState()`, keys, rebuilds, and performance become much easier to understand.
 
+---
+
+# Quick Check & Interview Questions
+
+<details>
+<summary>1. Why can Flutter recreate thousands of Widgets per second without lagging?</summary>
+
+Widgets are tiny, immutable configuration objects (`Widget` tree). When UI changes, Flutter diffs the new Widgets against the existing long-lived `Element` tree and updates only changed `RenderObject` properties instead of tearing down native OS views.
+
+</details>
+
+<details>
+<summary>2. What is BuildContext under the hood?</summary>
+
+`BuildContext` IS the `Element` for that widget at its exact position in the Element Tree—which is why `Theme.of(context)` and `Navigator.of(context)` walk upward through ancestor elements.
+
+</details>
+
 [1]: https://docs.flutter.dev/ui/layout "Layouts in Flutter"
 [2]: https://api.flutter.dev/flutter/widgets/Widget-class.html "Widget class - widgets library - Dart API"
 [3]: https://docs.flutter.dev/ui "Building user interfaces with Flutter"
@@ -1336,3 +1354,7 @@ Once this concept is clear, topics like `BuildContext`, `StatefulWidget`, `setSt
 [6]: https://api.flutter.dev/flutter/widgets/Element-class.html "Element class - widgets library - Dart API"
 [7]: https://api.flutter.dev/flutter/widgets/RenderObjectElement-class.html "RenderObjectElement class - widgets library - Dart API"
 [8]: https://docs.flutter.dev/resources/architectural-overview "Flutter architectural overview"
+
+---
+
+⬅️ [Previous: Module 03](../03-App_entry&MaterialApp/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 05](../05-StatelessWidget/Readme.md) ➡️

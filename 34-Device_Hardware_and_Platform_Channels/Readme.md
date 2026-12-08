@@ -239,6 +239,82 @@ abstract class DeviceHostApi {
 
 ---
 
+# 9A. Complete Runnable Example: Lifecycle-Aware Timer (`AppLifecycleListener`)
+
+Run this directly with zero extra packages to observe how Flutter pauses work when the user backgrounds the app:
+
+```dart
+import 'dart:async';
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: LifecycleStopwatchScreen()));
+
+class LifecycleStopwatchScreen extends StatefulWidget {
+  const LifecycleStopwatchScreen({super.key});
+  @override
+  State<LifecycleStopwatchScreen> createState() => _LifecycleStopwatchScreenState();
+}
+
+class _LifecycleStopwatchScreenState extends State<LifecycleStopwatchScreen> {
+  late final AppLifecycleListener _lifecycle;
+  final Stopwatch _watch = Stopwatch()..start();
+  Timer? _ticker;
+  String _lastEvent = 'resumed (running)';
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = Timer.periodic(const Duration(milliseconds: 200), (_) {
+      if (mounted) setState(() {});
+    });
+    _lifecycle = AppLifecycleListener(
+      onPause: () {
+        _watch.stop();
+        setState(() => _lastEvent = 'paused (battery saved)');
+      },
+      onResume: () {
+        _watch.start();
+        setState(() => _lastEvent = 'resumed (running)');
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lifecycle-Aware Hardware Timer')),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('${_watch.elapsed.inSeconds}s', style: Theme.of(context).textTheme.displayMedium),
+            const SizedBox(height: 8),
+            Text('State: $_lastEvent'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `AppLifecycleListener` | Hooks into `onPause` / `onResume` without mixing `WidgetsBindingObserver` boilerplate |
+| `_watch.stop()` on `onPause` | Halts active GPS, camera preview, or timer ticks when backgrounded to avoid battery drain |
+| `_lifecycle.dispose()` | Unregisters the binding listener cleanly when the screen unmounts |
+
+---
+
 # 10. Common Mistakes & Best Practices
 
 1. **Requesting permissions on app launch before explaining why**: Ask contextually when the user taps the camera/location button.
@@ -252,6 +328,55 @@ abstract class DeviceHostApi {
 1. Implement a runtime camera permission check that opens OS settings if permanently denied.
 2. Build an `AppLifecycleListener` that pauses a stopwatch timer when the app enters `onPause`.
 3. Create a `MethodChannel` returning device battery level or OS version from `MainActivity.kt` / `AppDelegate.swift`.
+
+<details>
+<summary>View Sample Solution (Task 1 — Camera Permission with Permanently Denied Handling)</summary>
+
+```dart
+Future<bool> ensureCameraPermission(BuildContext context) async {
+  var status = await Permission.camera.status;
+  if (status.isDenied) {
+    status = await Permission.camera.request();
+  }
+  if (status.isPermanentlyDenied && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Enable Camera access in Settings to scan QR codes.'),
+        action: SnackBarAction(label: 'Settings', onPressed: openAppSettings),
+      ),
+    );
+    return false;
+  }
+  return status.isGranted;
+}
+```
+
+</details>
+
+---
+
+# 11A. Quick Check & Interview Questions
+
+<details>
+<summary>1. When should you use MethodChannel vs EventChannel?</summary>
+
+Use `MethodChannel` for one-off request/response calls (e.g., `getBatteryLevel()` or opening native share sheet). Use `EventChannel` when the native OS pushes a continuous stream of events to Dart (e.g., charging status, pedometer steps, Bluetooth RSSI).
+
+</details>
+
+<details>
+<summary>2. Why prefer Pigeon over raw MethodChannel strings?</summary>
+
+`MethodChannel` relies on untyped string keys and dynamic maps, so typos fail silently at runtime. `Pigeon` generates compile-time type-safe Dart, Kotlin, and Swift classes from a single interface definition.
+
+</details>
+
+<details>
+<summary>3. Why check status.isPermanentlyDenied with permission_handler?</summary>
+
+On Android (after two denials) and iOS (after one denial), the OS suppresses the system permission popup forever. Only calling `openAppSettings()` lets the user grant the permission afterward.
+
+</details>
 
 ---
 
@@ -267,3 +392,7 @@ EventChannel         → continuous native event stream
 Pigeon               → auto-generated type-safe platform channels
 dart:ffi             → high-speed direct C/C++/Rust interop
 ```
+
+---
+
+⬅️ [Previous: Module 33](../33-Architecture_and_Monorepos/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 35](../35-Payments_Analytics_and_Auth_Flows/Readme.md) ➡️

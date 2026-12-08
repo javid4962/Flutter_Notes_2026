@@ -1392,3 +1392,7 @@ For professional Flutter apps, prefer built-in Material feedback widgets first, 
 [6]: https://api.flutter.dev/flutter/material/MaterialBanner-class.html "MaterialBanner class - material library - Dart API"
 [7]: https://api.flutter.dev/flutter/material/Tooltip-class.html "Tooltip class - material library - Dart API"
 [8]: https://pub.dev/packages/fluttertoast "fluttertoast | Flutter package"
+
+---
+
+⬅️ [Previous: Module 14](../14-AppBars&Navigation/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 16](../16-Forms&Inputs/Readme.md) ➡️

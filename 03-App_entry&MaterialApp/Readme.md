@@ -1483,3 +1483,7 @@ This structure is the foundation for building almost every beginner Flutter scre
 [6]: https://api.flutter.dev/flutter/material/MaterialApp/routes.html "routes property - MaterialApp class - material library"
 [7]: https://api.flutter.dev/flutter/material/MaterialApp/home.html "home property - MaterialApp class - material library - Dart API"
 [8]: https://api.flutter.dev/flutter/material/MaterialApp/MaterialApp.html "MaterialApp constructor - Dart API"
+
+---
+
+⬅️ [Previous: Module 02](../02-Project_Anatomy/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 04](../04-Widget_Tree_Concept/Readme.md) ➡️

@@ -1323,3 +1323,7 @@ This structure is common in e-commerce apps, doctor apps, admin dashboards, food
 [6]: https://api.flutter.dev/flutter/material/Drawer-class.html "Drawer class - material library - Dart API"
 [7]: https://api.flutter.dev/flutter/material/TabBar-class.html "TabBar class - material library - Dart API"
 [8]: https://api.flutter.dev/flutter/material/FloatingActionButton-class.html "FloatingActionButton class - material library - Dart API"
+
+---
+
+⬅️ [Previous: Module 13](../13-Scrolling&Slivers/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 15](../15-Overlays&Feedbacks/Readme.md) ➡️

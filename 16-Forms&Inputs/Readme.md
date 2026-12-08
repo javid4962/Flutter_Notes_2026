@@ -1645,6 +1645,24 @@ Form(
 
 This is the foundation for login forms, registration forms, profile update forms, filter screens, checkout pages, and settings screens.
 
+---
+
+# Quick Check & Interview Questions
+
+<details>
+<summary>1. Why does TextFormField work inside Form.currentState.validate() while plain TextField does not?</summary>
+
+`TextFormField` wraps `TextField` inside a `FormField`, registering itself with the nearest ancestor `Form` so calling `_formKey.currentState!.validate()` runs every field's `validator` in one call.
+
+</details>
+
+<details>
+<summary>2. Why must every TextEditingController be disposed in State.dispose()?</summary>
+
+`TextEditingController` holds listeners attached to input channels and focus objects; failing to call `.dispose()` retains memory after the screen pops.
+
+</details>
+
 [1]: https://docs.flutter.dev/cookbook/forms/text-input "Create and style a text field"
 [2]: https://api.flutter.dev/flutter/material/TextField-class.html "TextField class - material library - Dart API"
 [3]: https://api.flutter.dev/flutter/material/TextFormField-class.html "TextFormField class - material library - Dart API"
@@ -1659,3 +1677,7 @@ This is the foundation for login forms, registration forms, profile update forms
 [12]: https://api.flutter.dev/flutter/material/Switch-class.html "Switch class - material library - Dart API"
 [13]: https://api.flutter.dev/flutter/material/Slider-class.html "Slider class - material library - Dart API"
 [14]: https://api.flutter.dev/flutter/material/Slider/label.html "label property - Slider class - material library - Dart API"
+
+---
+
+⬅️ [Previous: Module 15](../15-Overlays&Feedbacks/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 17](../17-Pickers&Device_inputs/Readme.md) ➡️

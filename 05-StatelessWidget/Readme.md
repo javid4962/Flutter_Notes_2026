@@ -1728,6 +1728,24 @@ Text(course)
 
 That is the foundation of reusable Flutter widget development.
 
+---
+
+# Quick Check & Interview Questions
+
+<details>
+<summary>1. Why should custom StatelessWidget constructors include const and super.key?</summary>
+
+Adding `const` allows Flutter to canonicalize and skip rebuilding unchanging subtrees, and `{super.key}` lets callers attach `ValueKey`/`GlobalKey` when reordering or inspecting the widget in lists or tests.
+
+</details>
+
+<details>
+<summary>2. When does a StatelessWidget actually rebuild?</summary>
+
+Whenever its parent rebuilds with updated constructor parameters, when an `InheritedWidget` (`Theme.of(context)`, `MediaQuery`) it reads changes, or when the route animates/updates its dependencies.
+
+</details>
+
 [1]: https://api.flutter.dev/flutter/widgets/Widget-class.html "Widget class - widgets library - Dart API"
 [2]: https://docs.flutter.dev/ui "Building user interfaces with Flutter"
 [3]: https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html "StatelessWidget class - widgets library - Dart API"
@@ -1738,3 +1756,7 @@ That is the foundation of reusable Flutter widget development.
 [8]: https://api.flutter.dev/flutter/widgets/State-class.html "State class - widgets library - Dart API"
 [9]: https://api.flutter.dev/flutter/widgets/BuildContext-class.html "BuildContext class - widgets library - Dart API"
 [10]: https://docs.flutter.dev/cookbook/navigation/passing-data "Send data to a new screen"
+
+---
+
+⬅️ [Previous: Module 04](../04-Widget_Tree_Concept/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 06](../06-StatefulWidgets/Readme.md) ➡️

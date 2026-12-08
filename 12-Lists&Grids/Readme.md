@@ -1438,3 +1438,7 @@ This pattern is used in product lists, user lists, medicine lists, order history
 [8]: https://api.flutter.dev/flutter/widgets/BouncingScrollPhysics/BouncingScrollPhysics.html "BouncingScrollPhysics constructor - widgets.dart"
 [9]: https://api.flutter.dev/flutter/widgets/ClampingScrollPhysics/ClampingScrollPhysics.html "ClampingScrollPhysics.new constructor - widgets.dart"
 [10]: https://api.flutter.dev/flutter/widgets/NeverScrollableScrollPhysics-class.html "NeverScrollableScrollPhysics class - widgets library"
+
+---
+
+⬅️ [Previous: Module 11](../11-Contraints/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 13](../13-Scrolling&Slivers/Readme.md) ➡️

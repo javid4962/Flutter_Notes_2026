@@ -551,6 +551,64 @@ Hello, Dart!
 
 ---
 
+# 11A. Quick Check & Interview Questions
+
+<details>
+<summary>1. What makes Flutter's rendering approach fundamentally different from React Native and Ionic?</summary>
+
+Ionic/Cordova renders HTML inside an embedded browser WebView, and React Native bridges JavaScript calls to OEM platform widgets (`UIView` / Android `View`). Flutter compiles Dart straight to native ARM code and draws every pixel itself using its C++ Engine (Impeller/Skia), delivering consistent 60/120 FPS UI across Android, iOS, Web, and Desktop.
+
+</details>
+
+<details>
+<summary>2. Why does Flutter use JIT during development and AOT in release builds?</summary>
+
+**JIT (Just-In-Time)** enables sub-second Stateful Hot Reload while coding, whereas **AOT (Ahead-Of-Time)** compiles Dart to native ARM machine code ahead of launch for fast cold startup and smooth release performance.
+
+</details>
+
+<details>
+<summary>3. Name the 3 architectural layers of Flutter from top to bottom.</summary>
+
+1. **Flutter Framework (Dart)**: Material/Cupertino, Widgets, Rendering, Animation/Gestures.
+2. **Flutter Engine (C/C++)**: Impeller/Skia graphics, Dart VM runtime & GC, Text layout.
+3. **Platform Embedder (OS Host)**: Android, iOS, Web, Windows, macOS, Linux integration.
+
+</details>
+
+---
+
+# 11A. Quick Check & Interview Questions
+
+<details>
+<summary>1. What makes Flutter's rendering approach fundamentally different from React Native and Ionic?</summary>
+
+Ionic/Cordova renders HTML inside an embedded browser WebView, and React Native bridges JavaScript calls to OEM platform widgets (`UIView` / Android `View`). Flutter compiles Dart straight to native ARM code and draws every pixel itself using its C++ Engine (Impeller/Skia), delivering consistent 60/120 FPS UI across Android, iOS, Web, and Desktop.
+
+</details>
+
+<details>
+<summary>2. Why does Flutter use JIT during development and AOT in release builds?</summary>
+
+**JIT (Just-In-Time)** enables sub-second Stateful Hot Reload while coding, whereas **AOT (Ahead-Of-Time)** compiles Dart to native ARM machine code ahead of launch for fast cold startup and smooth release performance.
+
+</details>
+
+<details>
+<summary>3. Name the 3 architectural layers of Flutter from top to bottom.</summary>
+
+1. **Flutter Framework (Dart)**: Material/Cupertino, Widgets, Rendering, Animation/Gestures.
+2. **Flutter Engine (C/C++)**: Impeller/Skia graphics, Dart VM runtime & GC, Text layout.
+3. **Platform Embedder (OS Host)**: Android, iOS, Web, Windows, macOS, Linux integration.
+
+</details>
+
+---
+
 # 12. Next Steps
 
 Continue to **[Module 01: Flutter SDK Setup](../01-Flutter_SDK_Setup/Readme.md)** to set up your environment, and see **[Module 27: Dart Essentials for Flutter](../27-Dart_Essentials_for_Flutter/Readme.md)** and **[Modules 41–45: AI Integration Track](../41-AI_Foundations_and_LLM_Integration/Readme.md)** as you progress through the 10 stages!
+
+---
+
+🏠 [Curriculum Index](../README.md) | [Next: Module 01](../01-Flutter_SDK_Setup/Readme.md) ➡️

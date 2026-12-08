@@ -305,6 +305,117 @@ void main() {
 
 ---
 
+# 9A. Routing & Auth Guard Architecture (Visual Flow)
+
+```mermaid
+flowchart TD
+    A["App Launch / Deep Link (/products/42)"] --> B{"go_router redirect()"}
+    B -->|"Not logged in & protected route"| C["Redirect to /login?from=/products/42"]
+    B -->|"Logged in & on /login"| D["Redirect to / (Home)"]
+    B -->|"Allowed"| E["Match Route"]
+    E --> F{"ShellRoute / StatefulShellRoute?"}
+    F -->|"Tab 0: Shop"| G["IndexedStack Branch 0 (Preserves Scroll)"]
+    F -->|"Tab 1: Cart"| H["IndexedStack Branch 1 (Preserves Scroll)"]
+    C -->|"User logs in -> AuthNotifier.notifyListeners()"| B
+```
+
+---
+
+# 9B. Complete Runnable Example: Protected Checkout Flow
+
+Save and run this standalone `Navigator` + `AuthState` demo to see imperative guards, `pushReplacement`, and `WillPopScope`/`PopScope` result passing without extra setup:
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: ShopHomePage()));
+
+class ShopAuthState extends ChangeNotifier {
+  bool loggedIn = false;
+  void login() {
+    loggedIn = true;
+    notifyListeners();
+  }
+}
+
+final shopAuth = ShopAuthState();
+
+class ShopHomePage extends StatelessWidget {
+  const ShopHomePage({super.key});
+
+  Future<void> _openProduct(BuildContext context, int id) async {
+    if (!shopAuth.loggedIn) {
+      final didLogin = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginGatePage()),
+      );
+      if (didLogin != true || !context.mounted) return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ProductDetailPage(productId: id)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Shop Navigation Demo')),
+      body: Center(
+        child: FilledButton(
+          onPressed: () => _openProduct(context, 42),
+          child: const Text('View Protected Product #42'),
+        ),
+      ),
+    );
+  }
+}
+
+class LoginGatePage extends StatelessWidget {
+  const LoginGatePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Sign In Required')),
+      body: Center(
+        child: FilledButton(
+          onPressed: () {
+            shopAuth.login();
+            Navigator.pop(context, true);
+          },
+          child: const Text('Sign In & Continue'),
+        ),
+      ),
+    );
+  }
+}
+
+class ProductDetailPage extends StatelessWidget {
+  const ProductDetailPage({super.key, required this.productId});
+  final int productId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Product #$productId')),
+      body: Center(child: Text('Unlocked Product #$productId')),
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `Navigator.push<bool>(...)` | Opens `LoginGatePage` and awaits a typed `bool?` result when it pops |
+| `if (didLogin != true \|\| !context.mounted) return;` | Prevents opening the protected screen if login was cancelled or the widget unmounted while awaiting |
+| `Navigator.pop(context, true)` | Closes the login gate and sends `true` back to the caller's `await` |
+| `go_router` equivalent | In production apps, `redirect` + `refreshListenable: shopAuth` automates this check across deep links and web URLs |
+
+---
+
 # 10. Common Mistakes & Best Practices
 
 1. **Calling `Navigator.pop()` when `canPop()` is false**: Results in a black screen; check `if (Navigator.canPop(context))` or use `go_router`.
@@ -319,6 +430,63 @@ void main() {
 2. Implement a 3-tab `StatefulShellRoute.indexedStack` layout where each tab preserves its scroll position.
 3. Test opening `/products/99` on Android emulator via `adb shell am start -a android.intent.action.VIEW -d "https://shop.example.com/products/99"`.
 
+<details>
+<summary>View Sample Solution (Task 1 — 3-screen go_router with redirect guard)</summary>
+
+```dart
+final authNotifier = ValueNotifier<bool>(false);
+
+final router = GoRouter(
+  refreshListenable: authNotifier,
+  redirect: (context, state) {
+    final loggedIn = authNotifier.value;
+    final goingToLogin = state.matchedLocation == '/login';
+    if (!loggedIn && !goingToLogin) {
+      return '/login?from=${Uri.encodeComponent(state.uri.toString())}';
+    }
+    if (loggedIn && goingToLogin) {
+      return state.uri.queryParameters['from'] ?? '/';
+    }
+    return null;
+  },
+  routes: [
+    GoRoute(path: '/', builder: (_, __) => const HomeScreen()),
+    GoRoute(
+      path: '/products/:id',
+      builder: (_, state) => ProductScreen(id: state.pathParameters['id']!),
+    ),
+    GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+  ],
+);
+```
+
+</details>
+
+---
+
+# 11A. Quick Check & Interview Questions
+
+<details>
+<summary>1. What is the difference between ShellRoute and StatefulShellRoute.indexedStack?</summary>
+
+`ShellRoute` wraps child routes in a shared scaffold (like a `NavigationBar`), but switching tabs recreates the child route state unless carefully cached. `StatefulShellRoute.indexedStack` keeps a separate navigation stack and `IndexedStack` widget branch per tab, preserving scroll positions and form state automatically.
+
+</details>
+
+<details>
+<summary>2. Why does go_router use refreshListenable for authentication?</summary>
+
+`refreshListenable` (typically a `ChangeNotifier` or `ValueNotifier`) re-evaluates `redirect()` automatically whenever login state changes—even if the user is deep inside a sub-route—without manually calling `context.go('/login')` from scattered widgets.
+
+</details>
+
+<details>
+<summary>3. Why should you check context.mounted after await Navigator.push(...)?</summary>
+
+While the pushed route is open, the parent widget could be removed from the widget tree (for example, by a parent rebuild or logout redirect). Accessing `Navigator` or `ScaffoldMessenger` with an unmounted `BuildContext` triggers a Flutter lifecycle error.
+
+</details>
+
 ---
 
 # 12. Quick Revision & Final Summary
@@ -330,3 +498,7 @@ go_router                 → declarative URL routing + deep linking
 StatefulShellRoute        → persistent bottom-tab navigation stacks
 redirect + refreshListenable → automatic auth route guards
 ```
+
+---
+
+⬅️ [Previous: Module 27](../27-Dart_Essentials_for_Flutter/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 29](../29-State_Management/Readme.md) ➡️

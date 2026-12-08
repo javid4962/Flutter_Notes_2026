@@ -354,6 +354,110 @@ For high-throughput binary microservices, the `grpc` Dart package generates stro
 
 ---
 
+# 8A. Dio Auth Interceptor & Token Refresh Flow
+
+```mermaid
+sequenceDiagram
+    participant UI as Flutter UI
+    participant Repo as Repository
+    participant Dio as Dio + QueuedInterceptor
+    participant Auth as Auth Endpoint
+    participant API as Protected API
+    UI->>Repo: fetchProfile()
+    Repo->>Dio: GET /me (with expired Bearer token)
+    Dio->>API: GET /me
+    API-->>Dio: 401 Unauthorized
+    Dio->>Auth: POST /refresh (refresh_token)
+    Auth-->>Dio: 200 OK { new_access_token }
+    Dio->>API: Retry GET /me (new_access_token)
+    API-->>Dio: 200 OK { profile }
+    Dio-->>UI: Parsed Profile Model
+```
+
+---
+
+# 8B. Complete Runnable Example: Debounced Search with Safe Async Guard
+
+```dart
+import 'dart:async';
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: SearchUsersScreen()));
+
+class SearchUsersScreen extends StatefulWidget {
+  const SearchUsersScreen({super.key});
+  @override
+  State<SearchUsersScreen> createState() => _SearchUsersScreenState();
+}
+
+class _SearchUsersScreenState extends State<SearchUsersScreen> {
+  final _allUsers = const ['Aarav', 'Diya', 'Javid', 'Meera', 'Rohan', 'Zara'];
+  Timer? _debounce;
+  bool _loading = false;
+  List<String> _results = const ['Aarav', 'Diya', 'Javid', 'Meera', 'Rohan', 'Zara'];
+
+  void _onQueryChanged(String query) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 350), () async {
+      setState(() => _loading = true);
+      await Future.delayed(const Duration(milliseconds: 300)); // simulates Dio GET
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _results = _allUsers
+            .where((u) => u.toLowerCase().contains(query.trim().toLowerCase()))
+            .toList();
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Debounced API Search')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search),
+                hintText: 'Search users...',
+                border: OutlineInputBorder(),
+              ),
+              onChanged: _onQueryChanged,
+            ),
+          ),
+          if (_loading) const LinearProgressIndicator(),
+          Expanded(
+            child: ListView.builder(
+              itemCount: _results.length,
+              itemBuilder: (_, i) => ListTile(title: Text(_results[i])),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `_debounce?.cancel()` | Cancels pending keystroke timers so typing "Javid" sends 1 API call instead of 5 |
+| `if (!mounted) return;` | Prevents calling `setState()` if the user closed the screen mid-request |
+| `LinearProgressIndicator` | Displays non-blocking loading feedback while keeping current results visible |
+
+---
+
 # 9. Common Mistakes & Best Practices
 
 1. **Calling `fetchData()` inside `build()`**: Always store the `Future` in `initState()` or use Riverpod/Bloc.
@@ -370,6 +474,55 @@ For high-throughput binary microservices, the `grpc` Dart package generates stro
 3. Build a `freezed` + `json_serializable` model and generate `.g.dart` / `.freezed.dart`.
 4. Connect a `StreamBuilder` to a `WebSocketChannel` echo server to send and receive live messages.
 
+<details>
+<summary>View Sample Solution (Task 2 — Dio CancelToken + Debounce)</summary>
+
+```dart
+class UserSearchRepo {
+  final Dio dio;
+  CancelToken? _token;
+  UserSearchRepo(this.dio);
+
+  Future<List<dynamic>> search(String q) async {
+    _token?.cancel('Superseded by newer search query');
+    _token = CancelToken();
+    final res = await dio.get(
+      '/users',
+      queryParameters: {'q': q},
+      cancelToken: _token,
+    );
+    return res.data as List<dynamic>;
+  }
+}
+```
+
+</details>
+
+---
+
+# 10A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why must you use QueuedInterceptor instead of a plain Interceptor for JWT refresh in Dio?</summary>
+
+If 4 parallel API requests fail with `401` simultaneously, a plain `Interceptor` fires 4 separate `/refresh` requests (often invalidating earlier refresh tokens). `QueuedInterceptor` serializes error handling so the first request refreshes the token once and the remaining 3 reuse the new token.
+
+</details>
+
+<details>
+<summary>2. What is the difference between WebSockets and Server-Sent Events (SSE)?</summary>
+
+WebSockets provide full-duplex (two-way) communication over a persistent TCP upgrade—ideal for chat or multiplayer games. SSE works over standard HTTP/1.1 or HTTP/2 for one-way server-to-client streaming—ideal for LLM token streaming and live stock tickers.
+
+</details>
+
+<details>
+<summary>3. Why does (json['price'] as num).toDouble() prevent runtime crashes?</summary>
+
+In JSON, `100` parses as a Dart `int`, not a `double`. Casting `100 as double` throws a `TypeError` in Dart, whereas `num` is the superclass of both `int` and `double`, so `(json['price'] as num).toDouble()` safely converts both `100` and `100.5`.
+
+</details>
+
 ---
 
 # 11. Quick Revision & Final Summary
@@ -381,3 +534,7 @@ Dio            → interceptors, auth refresh, timeouts, CancelToken, multipart
 freezed + json → immutable models + fromJson/toJson codegen
 WebSockets     → persistent two-way real-time connection
 ```
+
+---
+
+⬅️ [Previous: Module 29](../29-State_Management/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 31](../31-Local_Storage_and_Offline_Sync/Readme.md) ➡️

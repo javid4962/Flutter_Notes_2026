@@ -1487,6 +1487,24 @@ ValueKey(item.id)
 
 It is simple, stable, readable, and perfect for lists and reorderable UI.
 
+---
+
+# Quick Check & Interview Questions
+
+<details>
+<summary>1. What bug happens if you delete or reorder StatefulWidget cards in a ListView without Keys?</summary>
+
+Flutter matches Elements by **runtimeType + position** when no Key exists, so deleting item 0 leaves item 0's old `State` (checkboxes, colors, text controllers) attached to the new item shifted into slot 0! Passing `ValueKey(item.id)` binds `State` to the item's identity.
+
+</details>
+
+<details>
+<summary>2. When should you avoid UniqueKey() in build()?</summary>
+
+Calling `UniqueKey()` inside `build()` forces Flutter to destroy and recreate that widget's `State` and `RenderObject` on every single rebuild, hurting performance and losing scroll/input state unless full recreation is intentionally desired.
+
+</details>
+
 [1]: https://api.flutter.dev/flutter/foundation/Key-class.html "Key class - foundation library - Dart API"
 [2]: https://api.flutter.dev/flutter/foundation/LocalKey-class.html "LocalKey class - foundation library - Dart API"
 [3]: https://api.flutter.dev/flutter/foundation/ValueKey-class.html "ValueKey class - foundation library - Dart API"
@@ -1494,3 +1512,7 @@ It is simple, stable, readable, and perfect for lists and reorderable UI.
 [5]: https://api.flutter.dev/flutter/foundation/UniqueKey-class.html "UniqueKey class - foundation library - Dart API"
 [6]: https://api.flutter.dev/flutter/widgets/GlobalKey-class.html "GlobalKey class - widgets library - Dart API"
 [7]: https://api.flutter.dev/flutter/material/ReorderableListView-class.html "ReorderableListView class - material library - Dart API"
+
+---
+
+⬅️ [Previous: Module 07](../07-HotReload&HotRestart/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 09](../09-BasicWidgets/Readme.md) ➡️

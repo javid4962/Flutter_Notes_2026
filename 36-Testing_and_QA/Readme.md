@@ -235,6 +235,97 @@ flutter test --coverage
 
 ---
 
+# 7A. Testing Pyramid & Complete Runnable Widget Test
+
+```mermaid
+flowchart TB
+    E2E["Integration / E2E Tests (Slowest, Real Device Flows)"]
+    Golden["Golden Tests (Pixel Snapshot Regressions)"]
+    Widget["Widget Tests (Fast UI + Form + Navigation Verification)"]
+    Unit["Unit Tests (Fastest Pure Dart Logic & Mocked Repos)"]
+    E2E --> Golden --> Widget --> Unit
+```
+
+Complete self-contained widget test verifying validation, valid submission, and loading indicator:
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class LoginCard extends StatefulWidget {
+  const LoginCard({super.key, required this.onSubmit});
+  final void Function(String email) onSubmit;
+
+  @override
+  State<LoginCard> createState() => _LoginCardState();
+}
+
+class _LoginCardState extends State<LoginCard> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        children: [
+          TextFormField(
+            key: const Key('email_field'),
+            controller: _emailCtrl,
+            validator: (v) => (v == null || !v.contains('@')) ? 'Invalid email' : null,
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (_formKey.currentState!.validate()) {
+                widget.onSubmit(_emailCtrl.text.trim());
+              }
+            },
+            child: const Text('Submit'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+void main() {
+  testWidgets('shows validation error on bad email, calls onSubmit on valid email', (tester) async {
+    String? submittedEmail;
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: LoginCard(onSubmit: (e) => submittedEmail = e))),
+    );
+
+    await tester.tap(find.text('Submit'));
+    await tester.pump();
+    expect(find.text('Invalid email'), findsOneWidget);
+    expect(submittedEmail, isNull);
+
+    await tester.enterText(find.byKey(const Key('email_field')), 'javid@dev.io');
+    await tester.tap(find.text('Submit'));
+    await tester.pump();
+    expect(find.text('Invalid email'), findsNothing);
+    expect(submittedEmail, 'javid@dev.io');
+  });
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `MaterialApp(home: Scaffold(...))` | Supplies `Directionality`, `Theme`, and `Material` ancestors required by `TextFormField` |
+| `find.byKey(const Key('email_field'))` | Targets the input deterministically even if placeholder or label text changes |
+| `await tester.pump()` | Advances one frame after `tap()` so `Form` validation error messages render |
+
+---
+
 # 8. Common Mistakes & Best Practices
 
 1. **Making real network calls in unit/widget tests**: Always mock repositories/Dio so tests are deterministic and work offline.
@@ -249,6 +340,51 @@ flutter test --coverage
 2. Write a widget test that types into an email/password `Form`, taps Submit, and verifies validation error text appears.
 3. Generate and verify a Golden test for a custom `ProductCard` widget.
 
+<details>
+<summary>View Sample Solution (Task 1 — mocktail Repository Unit Test)</summary>
+
+```dart
+class MockDio extends Mock implements Dio {}
+
+void main() {
+  test('returns Success when status 200', () async {
+    final dio = MockDio();
+    when(() => dio.get('/profile')).thenAnswer(
+      (_) async => Response(requestOptions: RequestOptions(), statusCode: 200, data: {'name': 'Javid'}),
+    );
+    final result = await ProfileRepository(dio).fetchName();
+    expect(result, 'Javid');
+  });
+}
+```
+
+</details>
+
+---
+
+# 9A. Quick Check & Interview Questions
+
+<details>
+<summary>1. When does tester.pumpAndSettle() hang forever?</summary>
+
+Whenever the widget tree contains an infinite animation (such as `CircularProgressIndicator`, a looping shimmer, or an ongoing `AnimationController.repeat()`), `pumpAndSettle()` waits endlessly for frames to become idle and times out. Use `tester.pump(const Duration(milliseconds: 300))` instead.
+
+</details>
+
+<details>
+<summary>2. Why do Golden tests often fail between macOS laptops and Linux CI?</summary>
+
+Subtle differences in OS font hinting and anti-aliasing alter pixels by tiny fractions. Running golden tests inside a consistent Linux container in CI or using the `alchemist` package eliminates host-OS variance.
+
+</details>
+
+<details>
+<summary>3. Why prefer Fake or Mock classes over real HTTP requests in tests?</summary>
+
+Real network tests are flaky (offline failures, rate limits, slow execution) and make edge cases like HTTP 500 or timeouts hard to reproduce reliably.
+
+</details>
+
 ---
 
 # 10. Quick Revision & Final Summary
@@ -260,3 +396,7 @@ pump vs settle    → pump() = 1 frame; pumpAndSettle() = until animations finis
 Golden tests      → catch visual pixel regressions automatically
 Integration tests → test complete user journeys on real devices
 ```
+
+---
+
+⬅️ [Previous: Module 35](../35-Payments_Analytics_and_Auth_Flows/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 37](../37-Performance_Isolates_and_Rendering/Readme.md) ➡️

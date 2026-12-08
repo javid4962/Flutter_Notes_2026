@@ -179,6 +179,87 @@ flutter build appbundle --analyze-size
 
 ---
 
+# 8A. Complete Runnable Example: Keeping 60 FPS with `Isolate.run` + `RepaintBoundary`
+
+Compare blocking vs background-isolate work in a single Flutter screen without dropping UI frames:
+
+```dart
+import 'dart:isolate';
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: IsolateBenchmarkScreen()));
+
+int _heavyPrimeCount(int limit) {
+  var count = 0;
+  for (var n = 2; n <= limit; n++) {
+    var prime = true;
+    for (var d = 2; d * d <= n; d++) {
+      if (n % d == 0) {
+        prime = false;
+        break;
+      }
+    }
+    if (prime) count++;
+  }
+  return count;
+}
+
+class IsolateBenchmarkScreen extends StatefulWidget {
+  const IsolateBenchmarkScreen({super.key});
+  @override
+  State<IsolateBenchmarkScreen> createState() => _IsolateBenchmarkScreenState();
+}
+
+class _IsolateBenchmarkScreenState extends State<IsolateBenchmarkScreen> {
+  bool _running = false;
+  String _result = 'Tap to count primes up to 250,000';
+
+  Future<void> _computeInBackground() async {
+    setState(() => _running = true);
+    final sw = Stopwatch()..start();
+    final total = await Isolate.run(() => _heavyPrimeCount(250000));
+    sw.stop();
+    if (!mounted) return;
+    setState(() {
+      _running = false;
+      _result = 'Found $total primes in ${sw.elapsedMilliseconds}ms (0 UI jank!)';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Isolate.run 60 FPS Demo')),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const RepaintBoundary(child: CircularProgressIndicator()),
+            const SizedBox(height: 16),
+            Text(_result, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _running ? null : _computeInBackground,
+              child: const Text('Run Heavy Task in Isolate'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `Isolate.run(() => ...)` | Spawns a short-lived worker isolate, runs CPU work off the main thread, and returns the result cleanly |
+| `RepaintBoundary(...)` | Isolates the spinning `CircularProgressIndicator` layer so its 60 FPS repaints don't invalidate static text/buttons |
+| Continuous spinner | Proves visually that the UI isolate stays silky-smooth while `_heavyPrimeCount` executes |
+
+---
+
 # 9. Common Mistakes & Best Practices
 
 1. **Measuring FPS in Debug mode**: Debug mode is intentionally slow; use `--profile`.
@@ -193,6 +274,45 @@ flutter build appbundle --analyze-size
 2. Offload parsing a large JSON array using `Isolate.run()`.
 3. Run `flutter build apk --analyze-size` and identify your largest assets/packages.
 
+<details>
+<summary>View Sample Solution (Task 2 — Offloading Large JSON Decoding with Isolate.run)</summary>
+
+```dart
+Future<List<Map<String, dynamic>>> parseHugeJsonArray(String rawJson) {
+  return Isolate.run(() {
+    final decoded = jsonDecode(rawJson) as List<dynamic>;
+    return decoded.cast<Map<String, dynamic>>();
+  });
+}
+```
+
+</details>
+
+---
+
+# 10A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why can two unrelated heavy tasks make a 120Hz phone stutter?</summary>
+
+At 120Hz, Flutter only has **8.3 ms** per frame (`1000ms / 120`). Any synchronous build/JSON parse/image decode on the UI isolate exceeding 8.3 ms causes dropped frames (jank).
+
+</details>
+
+<details>
+<summary>2. How does Impeller eliminate first-run animation stutter compared to Skia?</summary>
+
+Skia compiled GPU shaders on the fly the first time an animation or blur ran on a device, causing micro-freezes. Impeller pre-compiles a compact set of Metal/Vulkan shaders at Flutter engine build time.
+
+</details>
+
+<details>
+<summary>3. When do you use async/await vs Isolate.run()?</summary>
+
+Use `async`/`await` for I/O waiting (HTTP responses, disk reads, timers) where the OS does the waiting. Use `Isolate.run()` for CPU-bound work (heavy JSON parsing, image processing, encryption, vector similarity math) that would block Dart's event loop.
+
+</details>
+
 ---
 
 # 11. Quick Revision & Final Summary
@@ -204,3 +324,7 @@ Isolate.run()  → run heavy CPU work off the UI isolate
 RepaintBoundary→ isolate fast-changing animations from static UI
 --profile      → only valid mode for benchmarking performance
 ```
+
+---
+
+⬅️ [Previous: Module 36](../36-Testing_and_QA/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 38](../38-App_Security_and_Hardening/Readme.md) ➡️

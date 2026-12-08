@@ -194,6 +194,57 @@ jobs:
 
 ---
 
+# 7A. Automated CI/CD Release Pipeline (Visual Flow & Flavor Config)
+
+```mermaid
+flowchart LR
+    PR["Pull Request / Tag v1.2.0"] --> Lint["flutter analyze & dart format --set-exit-if-changed"]
+    Lint --> Test["flutter test --coverage"]
+    Test --> TagCheck{"Tag starts with v*?"}
+    TagCheck -->|"No (PR)"| DonePR["Green PR Check"]
+    TagCheck -->|"Yes (Release)"| Secrets["Decode Keystore / P12 & Env"]
+    Secrets --> Build["build appbundle / ipa --flavor prod --obfuscate"]
+    Build --> Upload["Upload Play Internal / TestFlight + Store Symbols"]
+```
+
+Pair separate `dev` / `prod` entrypoints cleanly with compile-time flavor config:
+
+```dart
+// lib/main_common.dart
+import 'package:flutter/material.dart';
+
+enum AppFlavor { dev, prod }
+
+class FlavorConfig {
+  const FlavorConfig({required this.flavor, required this.apiUrl, required this.bannerText});
+  final AppFlavor flavor;
+  final String apiUrl;
+  final String bannerText;
+}
+
+void runWithFlavor(FlavorConfig config) {
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: config.flavor == AppFlavor.dev,
+      home: Scaffold(
+        appBar: AppBar(title: Text('App (${config.bannerText})')),
+        body: Center(child: Text('API Endpoint: ${config.apiUrl}')),
+      ),
+    ),
+  );
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `needs: verify` in GitHub Actions | Guarantees broken lints or failing tests block release `.aab`/`.ipa` builds automatically |
+| `FlavorConfig` | Lets `main_dev.dart` and `main_prod.dart` share 99% of your app while pointing to separate APIs and Firebase projects |
+| `--split-debug-info` on release | Shrinks binary size and creates symbol files required to de-obfuscate production crash reports |
+
+---
+
 # 8. Common Mistakes & Best Practices
 
 1. **Committing `upload-keystore.jks`, `key.properties`, or `.p12` certificates to Git**: Store them in GitHub Actions Encrypted Secrets / Fastlane Match.
@@ -208,6 +259,51 @@ jobs:
 2. Add a GitHub Actions workflow `.github/workflows/ci.yml` that runs `flutter analyze` and `flutter test` on every PR.
 3. Generate launcher icons with `flutter_launcher_icons`.
 
+<details>
+<summary>View Sample Solution (Task 1 — Gradle Flavor Block in build.gradle.kts)</summary>
+
+```kotlin
+flavorDimensions += "env"
+productFlavors {
+    create("dev") {
+        dimension = "env"
+        applicationIdSuffix = ".dev"
+        resValue("string", "app_name", "Shop Dev")
+    }
+    create("prod") {
+        dimension = "env"
+        resValue("string", "app_name", "Shop")
+    }
+}
+```
+
+</details>
+
+---
+
+# 9A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why use --flavor with applicationIdSuffix = ".dev" instead of editing strings manually?</summary>
+
+`applicationIdSuffix` gives `dev` and `prod` different package IDs (`com.shop.app.dev` vs `com.shop.app`), allowing QA testers and developers to keep both the live Play Store app and the staging build installed side-by-side on one phone.
+
+</details>
+
+<details>
+<summary>2. What is the difference between an APK and an Android App Bundle (.aab)?</summary>
+
+An `.apk` contains compiled code for all CPU architectures (`arm64`, `armeabi-v7a`, `x86_64`) and all screen densities. Google Play requires `.aab`, from which Play generates slim, device-specific APKs for each user's phone—reducing download size by ~30–50%.
+
+</details>
+
+<details>
+<summary>3. When is Shorebird allowed vs App Store review required?</summary>
+
+Shorebird pushes Over-The-Air patches for **Dart code** changes without changing native Android/iOS plugins, `Info.plist`, permissions, or SDK versions. Any change to native Kotlin/Swift code or app permissions still requires a normal store submission.
+
+</details>
+
 ---
 
 # 10. Quick Revision & Final Summary
@@ -219,3 +315,7 @@ CI/CD     → GitHub Actions / Codemagic / Fastlane automate test + build + uplo
 Shorebird → OTA Dart patches between store releases
 version+N → always increment build number (+N) before uploading
 ```
+
+---
+
+⬅️ [Previous: Module 39](../39-Web_Desktop_and_Embedded/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 41](../41-AI_Foundations_and_LLM_Integration/Readme.md) ➡️

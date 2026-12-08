@@ -226,12 +226,48 @@ Design consistent JSON contracts so your Flutter `ApiClient` handles errors unif
 
 Instead of streaming large images/videos *through* your API server:
 
-```txt
-1. Flutter calls POST /uploads/presign { "contentType": "image/jpeg" }
-2. Backend returns a short-lived signed PUT URL + public file URL
-3. Flutter uploads bytes directly to S3/GCS with Dio PUT
-4. Flutter saves only the file URL to your backend database
+```mermaid
+sequenceDiagram
+    participant App as Flutter App
+    participant API as Backend API
+    participant S3 as Cloud Storage (S3/GCS)
+    App->>API: POST /uploads/presign { contentType }
+    API-->>App: { uploadUrl (signed 5m), publicUrl }
+    App->>S3: PUT uploadUrl (raw bytes + Content-Type)
+    S3-->>App: 200 OK
+    App->>API: POST /profile { avatarUrl: publicUrl }
+    API-->>App: 200 OK
 ```
+
+```dart
+Future<String> uploadAvatarDirect(Dio dio, Uint8List bytes) async {
+  // 1. Ask your backend for a short-lived signed PUT URL
+  final presign = await dio.post('/uploads/presign', data: {'contentType': 'image/jpeg'});
+  final uploadUrl = presign.data['uploadUrl'] as String;
+  final publicUrl = presign.data['publicUrl'] as String;
+
+  // 2. Upload bytes straight to object storage without overloading your API server
+  await Dio().put(
+    uploadUrl,
+    data: Stream.fromIterable([bytes]),
+    options: Options(
+      headers: {
+        'Content-Type': 'image/jpeg',
+        'Content-Length': bytes.length,
+      },
+    ),
+  );
+  return publicUrl;
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `dio.post('/uploads/presign')` | Uses your authenticated `Dio` client so only logged-in users can request upload URLs |
+| `Dio().put(uploadUrl, ...)` | Uses a clean `Dio()` instance **without** your backend `Authorization` header (S3 rejects extra auth headers that aren't part of the signature!) |
+| `Content-Length` header | Required by S3/GCS pre-signed `PUT` requests when streaming raw bytes |
 
 ---
 
@@ -290,6 +326,55 @@ final featured = await client.product.getFeatured();
 3. Build a paginated Supabase or REST API feed using cursor/range pagination.
 4. Explore Serverpod (`serverpod create my_app`) to see shared Dart models across client and server.
 
+<details>
+<summary>View Sample Solution (Task 1 & 3 — Firestore Rule + Supabase RLS & Pagination)</summary>
+
+```javascript
+// Firestore Security Rule: user owns only their profile document
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+```sql
+-- Supabase PostgreSQL RLS: user sees only their own orders
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users manage own orders" ON orders
+  FOR ALL USING (auth.uid() = user_id);
+```
+
+</details>
+
+---
+
+# 8A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why are Firebase API keys visible inside firebase_options.dart safe, whereas OpenAI/Stripe keys are NOT?</summary>
+
+`firebase_options.dart` only identifies which Firebase project your app talks to; actual data access is protected by Firebase Auth + Security Rules (and App Check). By contrast, an OpenAI or Stripe *secret* key grants direct billing/admin privileges with zero user-level authorization checks.
+
+</details>
+
+<details>
+<summary>2. Why upload large files via pre-signed URLs instead of sending them through your backend API?</summary>
+
+Uploading directly from Flutter to S3/GCS avoids tying up your API server's RAM, bandwidth, and request timeouts, while scaling horizontally via cloud object storage.
+
+</details>
+
+<details>
+<summary>3. When would you pick Supabase over Firebase Firestore?</summary>
+
+Pick Supabase when your app needs relational joins, foreign keys, complex SQL aggregations, `pgvector` semantic search, or easy migration out of a vendor onto standard PostgreSQL.
+
+</details>
+
 ---
 
 # 9. Quick Revision & Final Summary
@@ -301,3 +386,7 @@ Custom API → full control + pre-signed S3 uploads + standardized JSON envelope
 Serverpod  → full-stack Dart with auto-generated type-safe Flutter client
 Security   → NEVER put secret keys in Flutter; enforce rules/RLS on server
 ```
+
+---
+
+⬅️ [Previous: Module 31](../31-Local_Storage_and_Offline_Sync/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 33](../33-Architecture_and_Monorepos/Readme.md) ➡️

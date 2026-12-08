@@ -1609,3 +1609,7 @@ These concepts are essential for building professional registration forms, booki
 [4]: https://api.flutter.dev/flutter/services/TextInputFormatter-class.html "TextInputFormatter class - services library - Dart API"
 [5]: https://api.flutter.dev/flutter/material/TextField/keyboardType.html "keyboardType property - TextField class - material library"
 [6]: https://docs.flutter.dev/ui/interactivity/focus "Understanding Flutter's keyboard focus system"
+
+---
+
+⬅️ [Previous: Module 16](../16-Forms&Inputs/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 18](../18-Material3&Cupertino/Readme.md) ➡️

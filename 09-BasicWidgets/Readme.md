@@ -1484,3 +1484,7 @@ This combination is commonly used in profile screens, settings screens, product 
 [9]: https://api.flutter.dev/flutter/material/CircleAvatar-class.html "CircleAvatar class - material library - Dart API"
 [10]: https://api.flutter.dev/flutter/material/Divider-class.html "Divider class - material library - Dart API"
 [11]: https://api.flutter.dev/flutter/material/ListTile-class.html "ListTile class - material library - Dart API"
+
+---
+
+⬅️ [Previous: Module 08](../08-Keys/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 10](../10-LayoutWidgets/Readme.md) ➡️

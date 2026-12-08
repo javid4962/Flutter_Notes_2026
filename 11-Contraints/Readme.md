@@ -33,13 +33,13 @@ This means a parent widget gives size limits to its child, the child chooses a s
 
 Flutter layout works like this:
 
-```txt
-Parent widget
-   ↓ gives constraints
-Child widget
-   ↑ returns size
-Parent widget
-   ↓ positions child
+```mermaid
+sequenceDiagram
+    participant Parent as Parent Widget (e.g., Center)
+    participant Child as Child Widget (e.g., Container 100x100)
+    Parent->>Child: 1. Constraints go DOWN (minW..maxW, minH..maxH)
+    Child-->>Parent: 2. Chosen Size goes UP (width: 100, height: 100)
+    Note over Parent: 3. Parent sets Child Position (x, y)
 ```
 
 Example:
@@ -1273,6 +1273,24 @@ Check BoxConstraints.
 
 Once you understand constraints clearly, layout widgets like `Row`, `Column`, `Expanded`, `Flexible`, `Stack`, `Container`, and `SizedBox` become much easier to debug and use professionally.
 
+---
+
+# Quick Check & Interview Questions
+
+<details>
+<summary>1. Why does Container(width: 100, height: 100) fill the entire screen when placed directly as Scaffold.body (without Center)?</summary>
+
+Wait: `Scaffold.body` passes **loose** constraints (`0..screenWidth`), whereas placing it directly as `MaterialApp.home` / `SizedBox.expand` child passes **tight** constraints (`minWidth == maxWidth == screenWidth`), forcing the child to fill the screen regardless of `width: 100`. Wrapping with `Center` relaxes tight constraints into loose ones so the child's own `100x100` wins.
+
+</details>
+
+<details>
+<summary>2. Why does putting an unexpanded ListView inside a Column throw "Vertical viewport was given unbounded height"?</summary>
+
+`Column` gives its non-flex children **unbounded** (`maxHeight = infinity`) constraints along the vertical axis, and `ListView` wants to expand to fit all available viewport height. Wrapping `ListView` in `Expanded` (or giving it a fixed `SizedBox` height) provides bounded height constraints.
+
+</details>
+
 [1]: https://docs.flutter.dev/ui/layout/constraints "Understanding constraints"
 [2]: https://api.flutter.dev/flutter/rendering/BoxConstraints-class.html "BoxConstraints class - rendering library - Dart API"
 [3]: https://api.flutter.dev/flutter/rendering/BoxConstraints/BoxConstraints.tight.html "BoxConstraints.tight constructor - rendering library"
@@ -1282,3 +1300,7 @@ Once you understand constraints clearly, layout widgets like `Row`, `Column`, `E
 [7]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox-class.html "FractionallySizedBox class - widgets library - Dart API"
 [8]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox/widthFactor.html "widthFactor property - FractionallySizedBox class"
 [9]: https://api.flutter.dev/flutter/widgets/FractionallySizedBox/alignment.html "alignment property - FractionallySizedBox class"
+
+---
+
+⬅️ [Previous: Module 10](../10-LayoutWidgets/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 12](../12-Lists&Grids/Readme.md) ➡️

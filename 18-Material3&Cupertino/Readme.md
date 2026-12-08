@@ -1835,3 +1835,7 @@ This gives a clean, modern, maintainable theme system for Flutter applications.
 [6]: https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html "BottomNavigationBar class - material library - Dart API"
 [7]: https://pub.dev/packages/dynamic_color "dynamic_color | Flutter package"
 [8]: https://api.flutter.dev/flutter/cupertino/CupertinoApp-class.html "CupertinoApp class - cupertino library - Dart API"
+
+---
+
+⬅️ [Previous: Module 17](../17-Pickers&Device_inputs/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 19](../19-Themeing&Styling/Readme.md) ➡️

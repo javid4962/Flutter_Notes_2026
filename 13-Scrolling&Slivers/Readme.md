@@ -1542,3 +1542,7 @@ This pattern is used in professional Flutter apps for dashboards, product pages,
 [3]: https://api.flutter.dev/flutter/widgets/CustomScrollView/slivers.html "slivers property - CustomScrollView class - widgets library"
 [4]: https://api.flutter.dev/flutter/material/SliverAppBar-class.html "SliverAppBar class - material library - Dart API"
 [5]: https://api.flutter.dev/flutter/widgets/PinnedHeaderSliver-class.html "PinnedHeaderSliver class - widgets library - Dart API"
+
+---
+
+⬅️ [Previous: Module 12](../12-Lists&Grids/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 14](../14-AppBars&Navigation/Readme.md) ➡️

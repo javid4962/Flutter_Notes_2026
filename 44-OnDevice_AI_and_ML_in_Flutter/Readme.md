@@ -166,6 +166,14 @@ Modern flagship phones (8 GB+ RAM, Snapdragon/Apple NPU) can run **quantized 2B�
 
 # 5. Hybrid AI Routing Pattern (Best of Both Worlds)
 
+```mermaid
+flowchart LR
+    Input["Camera Receipt Photo"] --> OCR["1. On-Device ML Kit OCR (0ms offline, $0)"]
+    OCR --> Check{"Network Online & Complex Summary Needed?"}
+    Check -->|"No (Offline / Privacy Mode)"| Local["Return Parsed Local OCR Lines Immediately"]
+    Check -->|"Yes"| Cloud["2. Send Compact Text Only to Cloud LLM (99% cheaper)"]
+```
+
 Route simple/offline tasks locally and escalate complex reasoning to the cloud:
 
 ```dart
@@ -189,6 +197,14 @@ class HybridAiRouter {
 }
 ```
 
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `Isolate.run(() => interpreter.run(...))` | Prevents heavy TensorFlow Lite matrix math from blocking Flutter's 60 FPS UI isolate |
+| `interpreter.close()` | Releases native C++ TFLite buffers cleanly after single-shot runs |
+| `scanDocumentText` before Cloud | Turns a 2 MB image into ~500 bytes of plain text before hitting a Cloud LLM |
+
 Notice how running ML Kit OCR on-device first and sending **only the extracted text** to a Cloud LLM cuts upload size by **99%** and reduces token costs dramatically!
 
 ---
@@ -207,6 +223,50 @@ Notice how running ML Kit OCR on-device first and sending **only the extracted t
 2. Build a QR/Barcode scanner that decodes product barcodes offline.
 3. Implement the **Hybrid AI Router** that extracts text offline via ML Kit and optionally summarizes it with a Cloud LLM when online.
 
+<details>
+<summary>View Sample Solution (Task 1 — ML Kit TextRecognizer Lifecycle Wrapper)</summary>
+
+```dart
+class OfflineOcrService {
+  final _recognizer = TextRecognizer(script: TextRecognitionScript.latin);
+
+  Future<String> readTextFromPath(String path) async {
+    final inputImage = InputImage.fromFilePath(path);
+    final recognized = await _recognizer.processImage(inputImage);
+    return recognized.text;
+  }
+
+  Future<void> dispose() => _recognizer.close();
+}
+```
+
+</details>
+
+---
+
+# 7A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why should on-device Gemma / SLM model weights NEVER be placed inside assets/?</summary>
+
+Google Play and Apple App Store enforce strict bundle download/binary limits (~150–200 MB). Putting a 1.5 GB model in `assets/` fails store validation and bloats every install; download models post-install on Wi-Fi into `getApplicationSupportDirectory()`.
+
+</details>
+
+<details>
+<summary>2. What happens if you run TFLite inference directly inside a Widget's build or tap callback?</summary>
+
+Synchronous C++ tensor execution stalls the Dart UI isolate, freezing animations and touch gestures until inference finishes. Offload inference into `Isolate.run()`.
+
+</details>
+
+<details>
+<summary>3. Why combine ML Kit OCR on-device with a Cloud LLM instead of pure Cloud Vision?</summary>
+
+On-device OCR gives instant offline results at zero API cost and shrinks a multi-megabyte photo down to tiny text tokens when the user *is* online.
+
+</details>
+
 ---
 
 # 8. Quick Revision & Final Summary
@@ -218,3 +278,7 @@ tflite       → custom .tflite models (run in Isolate for 60fps UI)
 SLM (Gemma)  → download weights post-install on Wi-Fi, check RAM
 Hybrid AI    → OCR/filter on-device first -> send compact text to Cloud LLM
 ```
+
+---
+
+⬅️ [Previous: Module 43](../43-Multimodal_Vision_Voice_and_RAG/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 45](../45-AI_Production_Guardrails_and_Capstone/Readme.md) ➡️

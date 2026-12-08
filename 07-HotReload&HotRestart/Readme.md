@@ -1383,3 +1383,7 @@ Test again
 [1]: https://docs.flutter.dev/tools/hot-reload "Hot reload"
 [2]: https://docs.flutter.dev/testing/build-modes "Flutter's build modes"
 [3]: https://docs.flutter.dev/tools/devtools "Flutter DevTools"
+
+---
+
+⬅️ [Previous: Module 06](../06-StatefulWidgets/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 08](../08-Keys/Readme.md) ➡️

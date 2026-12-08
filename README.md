@@ -3,6 +3,8 @@
 A structured, beginner-to-production Flutter learning guide covering core Flutter widgets, state management, backend integration, testing, CI/CD, and **AI-powered Mobile Application Development using Flutter** — with detailed explanations and runnable code examples for every concept, topic, and subtopic.
 
 > **Teaching this as a course?** Start with the [AI-Powered Flutter Course Syllabus & Teaching Guide](AI_POWERED_FLUTTER_SYLLABUS.md).
+>
+> **Quick Reference:** Bookmark the 1-page **[Flutter & AI Cheatsheet](CHEATSHEET.md)** for Dart 3, Layout Rules, State Management, Security, AI Patterns, and CLI commands.
 
 ---
 

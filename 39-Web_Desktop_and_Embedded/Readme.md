@@ -144,6 +144,83 @@ if (kIsWeb) {
 
 ---
 
+# 5A. Complete Runnable Example: Desktop & Web Ergonomics (`Scrollbar` + `SelectionArea` + Shortcut)
+
+Desktop and Web users expect selectable text, visible scrollbars, pointer hover feedback, and `Ctrl+K` / `Cmd+K` shortcuts:
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+void main() => runApp(const MaterialApp(home: DesktopDocsViewer()));
+
+class DesktopDocsViewer extends StatefulWidget {
+  const DesktopDocsViewer({super.key});
+  @override
+  State<DesktopDocsViewer> createState() => _DesktopDocsViewerState();
+}
+
+class _DesktopDocsViewerState extends State<DesktopDocsViewer> {
+  final _scrollCtrl = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  void _openQuickFind() {
+    showDialog(
+      context: context,
+      builder: (_) => const AlertDialog(
+        title: Text('Command Palette'),
+        content: Text('Triggered via Ctrl+K or Cmd+K!'),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true): _openQuickFind,
+        const SingleActivator(LogicalKeyboardKey.keyK, meta: true): _openQuickFind,
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(title: const Text('Web & Desktop Ergonomics (Press Ctrl+K)')),
+          body: SelectionArea(
+            child: Scrollbar(
+              controller: _scrollCtrl,
+              thumbVisibility: true,
+              child: ListView.builder(
+                controller: _scrollCtrl,
+                itemCount: 30,
+                itemBuilder: (_, i) => ListTile(
+                  title: Text('Selectable Doc Section #$i'),
+                  subtitle: const Text('Drag with mouse to copy text across rows.'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `CallbackShortcuts` | Maps keyboard chords (`Ctrl+K` on Windows/Linux, `Meta+K` on macOS) cleanly without manual `Shortcuts` + `Actions` classes |
+| `SelectionArea` | Enables native drag-to-highlight text selection across multiple `Text` widgets on Web/Desktop |
+| `thumbVisibility: true` | Keeps the scrollbar visible so desktop mouse users can grab and drag the thumb directly |
+
+---
+
 # 6. Common Mistakes & Best Practices
 
 1. **Using `dart:io`'s `Platform.isIOS` in shared code**: Breaks Flutter Web builds; use `kIsWeb` + `defaultTargetPlatform`.
@@ -158,6 +235,49 @@ if (kIsWeb) {
 2. Add `usePathUrlStrategy()` and test deep URL routes in Chrome.
 3. Wrap a `ListView` with `Scrollbar` and `SelectionArea` for Desktop/Web usability.
 
+<details>
+<summary>View Sample Solution (Task 2 — Web Clean URLs + Safe Platform Check)</summary>
+
+```dart
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+
+void main() {
+  if (kIsWeb) {
+    usePathUrlStrategy();
+  }
+  runApp(const MyApp());
+}
+```
+
+</details>
+
+---
+
+# 7A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why does importing dart:io break Flutter Web compilation?</summary>
+
+`dart:io` relies on native OS sockets, file handles, and `Platform.isAndroid` bindings that do not exist inside browser JavaScript/Wasm sandboxes. Use `kIsWeb` and `defaultTargetPlatform` from `package:flutter/foundation.dart`, or conditional imports (`import 'stub.dart' if (dart.library.io) 'io.dart'`).
+
+</details>
+
+<details>
+<summary>2. What advantage does flutter build web --wasm bring in Flutter 3.24+?</summary>
+
+Compiling Dart directly to **WebAssembly Garbage Collection (WasmGC)** eliminates JavaScript translation overhead, reducing startup latency and improving frame consistency for animation-heavy or canvas-heavy web apps.
+
+</details>
+
+<details>
+<summary>3. Why wrap Web/Desktop screens in SelectionArea?</summary>
+
+By default, Flutter `Text` widgets behave like mobile labels and cannot be highlighted with a mouse. `SelectionArea` opts an entire page subtree into desktop-style text selection and `Ctrl+C`/`Cmd+C` copy behavior.
+
+</details>
+
 ---
 
 # 8. Quick Revision & Final Summary
@@ -169,3 +289,7 @@ kIsWeb            → safe platform check (never use dart:io Platform on Web)
 Shortcuts/Actions → desktop keyboard commands (Ctrl+S / Cmd+S)
 PlatformMenuBar   → native macOS system menu bar
 ```
+
+---
+
+⬅️ [Previous: Module 38](../38-App_Security_and_Hardening/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 40](../40-Flavors_CICD_and_Deployment/Readme.md) ➡️

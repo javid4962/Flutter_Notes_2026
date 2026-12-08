@@ -128,6 +128,55 @@ Use Firebase Remote Config, LaunchDarkly, or PostHog to roll out features gradua
 
 ---
 
+# 8A. Server-Verified Payment Architecture & Checkout Example
+
+```mermaid
+sequenceDiagram
+    participant App as Flutter Checkout UI
+    participant API as Your Backend Server
+    participant PSP as Stripe / Razorpay
+    App->>API: POST /checkout { itemIds }
+    Note over API: Look up authoritative prices in DB
+    API->>PSP: Create PaymentIntent (amount, currency)
+    PSP-->>API: client_secret
+    API-->>App: { client_secret }
+    App->>PSP: Present native PaymentSheet
+    PSP-->>App: Payment submitted (UI feedback)
+    PSP->>API: Signed Webhook (payment_intent.succeeded)
+    API->>API: Mark Order PAID & fulfill
+```
+
+```dart
+class CheckoutController {
+  CheckoutController(this.analytics, this.api);
+  final AnalyticsService analytics;
+  final CheckoutApi api;
+
+  Future<bool> startCheckout(List<String> skuIds) async {
+    await analytics.logEvent('checkout_started', params: {'count': skuIds.length});
+    try {
+      final clientSecret = await api.createPaymentIntent(skuIds);
+      await api.presentPaymentSheet(clientSecret);
+      await analytics.logEvent('purchase_completed');
+      return true;
+    } catch (e) {
+      await analytics.logEvent('checkout_failed', params: {'reason': e.runtimeType.toString()});
+      return false;
+    }
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `createPaymentIntent(skuIds)` | Sends only product IDs—never prices—so users cannot tamper with amounts on the client |
+| Webhook fulfillment | Guarantees orders are recorded even if the user's battery dies right after paying |
+| `e.runtimeType.toString()` | Logs high-level error types to analytics without leaking sensitive card/user PII |
+
+---
+
 # 9. Common Mistakes & Best Practices
 
 1. **Calculating prices/discounts in Flutter**: Always compute final amounts on the server before creating a PaymentIntent.
@@ -142,6 +191,48 @@ Use Firebase Remote Config, LaunchDarkly, or PostHog to roll out features gradua
 2. Add global `FlutterError.onError` and `PlatformDispatcher.instance.onError` handlers in `main.dart`.
 3. Wrap an `AnalyticsService` interface and log `screen_view` and `button_tap` events cleanly.
 
+<details>
+<summary>View Sample Solution (Task 3 — Multi-Vendor Analytics Wrapper)</summary>
+
+```dart
+class CompositeAnalytics implements AnalyticsService {
+  CompositeAnalytics(this.providers);
+  final List<AnalyticsService> providers;
+
+  @override
+  Future<void> logEvent(String name, {Map<String, Object>? params}) async {
+    await Future.wait(providers.map((p) => p.logEvent(name, params: params)));
+  }
+}
+```
+
+</details>
+
+---
+
+# 10A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Why must payment amounts be calculated on the backend instead of Flutter?</summary>
+
+A compromised client or MITM tool can modify HTTP request bodies (`amount: 1` instead of `4999`). The backend must fetch SKU prices from its own database before creating the Stripe/Razorpay intent.
+
+</details>
+
+<details>
+<summary>2. What is Apple's App Store policy for digital vs physical goods?</summary>
+
+Physical goods and real-world services (food delivery, rides, e-commerce) can use Stripe/Razorpay. Digital content unlocked inside the app (subscriptions, coins, pro tiers) must use Apple In-App Purchase / Google Play Billing unless outside store-specific exceptions.
+
+</details>
+
+<details>
+<summary>3. Why hook both FlutterError.onError and PlatformDispatcher.instance.onError?</summary>
+
+`FlutterError.onError` captures errors caught inside Flutter's widget build/layout/paint pipeline, while `PlatformDispatcher.instance.onError` acts as the safety net for uncaught async exceptions thrown outside widget frames.
+
+</details>
+
 ---
 
 # 11. Quick Revision & Final Summary
@@ -153,3 +244,7 @@ OAuth 2.0 PKCE      → secure browser sign-in without handling passwords
 Crashlytics/Sentry  → hook FlutterError.onError + PlatformDispatcher.onError
 Feature flags       → toggle features safely without a new store release
 ```
+
+---
+
+⬅️ [Previous: Module 34](../34-Device_Hardware_and_Platform_Channels/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 36](../36-Testing_and_QA/Readme.md) ➡️

@@ -1680,3 +1680,7 @@ Design also for screen readers, keyboards, large text, and users who need bigger
 [10]: https://api.flutter.dev/flutter/widgets/FocusOrder-class.html "FocusOrder class - widgets library - Dart API"
 [11]: https://docs.flutter.dev/ui/accessibility/ui-design-and-styling "UI design & styling"
 [12]: https://api.flutter.dev/flutter/material/MaterialTapTargetSize.html "MaterialTapTargetSize enum - material library - Dart API"
+
+---
+
+⬅️ [Previous: Module 24](../24-Guestures&Interactivity/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 26](../26-Internationalization/Readme.md) ➡️

@@ -1232,3 +1232,7 @@ Once the first app runs successfully, the system is ready for Flutter developmen
 [4]: https://docs.flutter.dev/tools/android-studio "Android Studio and IntelliJ"
 [5]: https://pub.dev/packages/fvm "fvm | Dart package"
 [6]: https://fvm.app/documentation/getting-started/installation "Installation – FVM"
+
+---
+
+⬅️ [Previous: Module 00](../00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 02](../02-Project_Anatomy/Readme.md) ➡️

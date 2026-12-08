@@ -3,6 +3,11 @@
 ## Topics Covered
 
 ```txt
+Variables (var, final, const), Data types & Operators
+Control Flow (if/else, switch, for, while, break, continue)
+Functions (positional, optional, named, arrow, closures)
+Collections (List, Set, Map, .map(), .where(), collection-if / spread)
+Exception Handling (try, catch, on, finally, custom Exception)
 Null safety (?, !, late, ??, ?.)
 OOP in Dart (classes, constructors, abstract, implements, extends)
 Mixins (mixin, with, on)
@@ -11,7 +16,6 @@ Generics (<T>, bounded generics)
 Dart 3 Records & Destructuring
 Pattern Matching & switch expressions
 Sealed classes & exhaustive handling
-Collections & collection-if / spread
 Futures, async / await & Future.wait
 Streams & StreamController
 Isolates & Isolate.run()
@@ -22,7 +26,147 @@ Common mistakes & practice tasks
 
 # 1. Introduction
 
-Flutter apps are written in **Dart**. Understanding Dart's type system, modern Dart 3 features, and asynchronous programming prevents most runtime crashes and makes widget trees cleaner and safer.
+Flutter apps are written in **Dart**. Understanding Dart's fundamentals, type system, modern Dart 3 features, and asynchronous programming prevents most runtime crashes and makes widget trees cleaner and safer.
+
+---
+
+# 1A. Dart Fundamentals (Variables, Control Flow, Functions, Collections & Errors)
+
+## 1A.1 Variables, `var`, `final`, `const`, and Data Types
+
+| Keyword | Can Reassign? | Known At | Use Case |
+| --- | --- | --- | --- |
+| `var` / explicit type | Yes | Runtime | Mutable local state (`count++`) |
+| `final` | **No** (set once) | Runtime | API results, widget fields (`final String name;`) |
+| `const` | **No** | Compile time | Fixed UI widgets & constants (`const SizedBox(height: 16)`) |
+
+```dart
+void basicsDemo() {
+  int age = 24;
+  double price = 199.50;
+  String name = 'Javid';
+  bool isEnrolled = true;
+
+  var city = 'Vijayawada';       // Inferred as String
+  final loginTime = DateTime.now(); // Set once at runtime
+  const appTitle = 'Flutter AI';    // Compile-time constant
+
+  // String interpolation ($variable or ${expression})
+  print('$name ($age) from $city - Total: ₹${price * 2} at $loginTime ($appTitle, $isEnrolled)');
+}
+```
+
+## 1A.2 Operators & Control Flow (`if/else`, `switch`, `for`, `while`)
+
+```dart
+void controlFlowDemo(int score, String grade) {
+  // 1. if / else and ternary operator
+  final status = score >= 50 ? 'Pass' : 'Fail';
+  print('Status: $status');
+
+  // 2. Classic switch statement
+  switch (grade) {
+    case 'A':
+      print('Excellent');
+    case 'B':
+      print('Good');
+    default:
+      print('Keep practicing');
+  }
+
+  // 3. for, for-in, and while loops
+  for (int i = 1; i <= 3; i++) {
+    if (i == 2) continue; // Skips 2
+    print('Step $i');
+  }
+
+  for (final item in ['Dart', 'Flutter', 'AI']) {
+    print(item);
+  }
+
+  int retries = 0;
+  while (retries < 2) {
+    retries++;
+  }
+}
+```
+
+## 1A.3 Functions (Positional, Optional, Named, Arrow & Closures)
+
+Flutter widgets use **named parameters** (`required` or default values) almost everywhere:
+
+```dart
+// Arrow function (single-expression shorthand)
+int square(int n) => n * n;
+
+// Named parameters (most common in Flutter)
+String greetUser({required String name, String role = 'Learner'}) {
+  return 'Hello $name ($role)';
+}
+
+// Optional positional parameter in [brackets]
+String formatTag(String label, [String prefix = '#']) => '$prefix$label';
+
+// Higher-order function & closure
+void runAction(int times, void Function(int index) action) {
+  for (int i = 0; i < times; i++) {
+    action(i);
+  }
+}
+```
+
+## 1A.4 Collections (`List`, `Set`, `Map` & `.map` / `.where` / `.fold`)
+
+| Collection | Ordered? | Unique Items? | Syntax |
+| --- | --- | --- | --- |
+| `List<T>` | Yes | No | `['Apple', 'Banana']` |
+| `Set<T>` | Insertion order | **Yes** | `{'Dart', 'Flutter'}` |
+| `Map<K, V>` | Key-value pairs | Unique keys | `{'name': 'Javid', 'score': 95}` |
+
+```dart
+void collectionsDemo() {
+  final prices = <int>[100, 250, 80, 400];
+
+  // Filter items > 100 and apply 10% discount
+  final discounted = prices
+      .where((p) => p > 100)
+      .map((p) => p * 0.9)
+      .toList(); // [225.0, 360.0]
+
+  final total = prices.fold<int>(0, (sum, p) => sum + p); // 830
+
+  final uniqueTags = {'flutter', 'ai', 'flutter'}; // {'flutter', 'ai'}
+  final user = <String, dynamic>{'name': 'Javid', 'isPro': true};
+  print('$discounted | total=$total | tags=$uniqueTags | user=${user['name']}');
+}
+```
+
+## 1A.5 Exception Handling (`try`, `on`, `catch`, `finally`, Custom Exception)
+
+```dart
+class InsufficientBalanceException implements Exception {
+  final String message;
+  const InsufficientBalanceException(this.message);
+
+  @override
+  String toString() => 'InsufficientBalanceException: $message';
+}
+
+void withdraw(double balance, double amount) {
+  try {
+    if (amount > balance) {
+      throw const InsufficientBalanceException('Not enough funds');
+    }
+    print('Remaining: ${balance - amount}');
+  } on InsufficientBalanceException catch (e) {
+    print('Handled domain error: ${e.message}');
+  } catch (e, stackTrace) {
+    print('Unexpected error: $e\n$stackTrace');
+  } finally {
+    print('Transaction attempt finished');
+  }
+}
+```
 
 ---
 
@@ -405,6 +549,61 @@ Future<List<dynamic>> parseLargeJsonInBackground(String rawJson) async {
 3. Write a `countdown(10)` stream using `async*` and listen to it in Dart.
 4. Offload parsing a 10,000-item JSON string using `Isolate.run()`.
 
+<details>
+<summary>View Sample Solution (Tasks 1 & 2 — Sealed Result & DateTime Extension)</summary>
+
+```dart
+sealed class Result<T> {
+  const Result();
+}
+class Success<T> extends Result<T> {
+  final T value;
+  const Success(this.value);
+}
+class Failure<T> extends Result<T> {
+  final String error;
+  const Failure(this.error);
+}
+
+extension DateLabelX on DateTime {
+  String toFriendlyLabel() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final date = DateTime(year, month, day);
+    if (date == today) return 'Today';
+    if (date == today.subtract(const Duration(days: 1))) return 'Yesterday';
+    return '${day.toString().padLeft(2, '0')}/${month.toString().padLeft(2, '0')}/$year';
+  }
+}
+```
+
+</details>
+
+---
+
+# 15A. Quick Check & Interview Questions
+
+<details>
+<summary>1. What is the difference between final and const in Dart?</summary>
+
+`final` is assigned once at runtime (e.g., `final now = DateTime.now()`), whereas `const` is evaluated at **compile time** and canonicalized so identical `const` widgets share one memory instance across rebuilds.
+
+</details>
+
+<details>
+<summary>2. Why should you prefer Future.wait([...]) over awaiting two independent API calls sequentially?</summary>
+
+Awaiting them one after another sums their latencies (`1s + 1s = 2s`). `Future.wait` starts both concurrently and completes when the slower call finishes (`max(1s, 1s) = 1s`).
+
+</details>
+
+<details>
+<summary>3. What makes sealed classes paired with Dart 3 switch expressions safer than traditional enums or inheritance?</summary>
+
+`sealed` classes let each subtype carry different fields (unlike plain enums) while enabling the Dart compiler to verify exhaustiveness so adding a new subtype immediately flags every unhandled `switch`.
+
+</details>
+
 ---
 
 # 16. Quick Revision & Final Summary
@@ -419,3 +618,7 @@ Future       → single async value; use Future.wait for parallelism
 Stream       → multiple async values over time; always close controllers
 Isolate.run  → run heavy CPU work off the UI thread
 ```
+
+---
+
+⬅️ [Previous: Module 26](../26-Internationalization/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 28](../28-Navigation_and_Deep_Linking/Readme.md) ➡️

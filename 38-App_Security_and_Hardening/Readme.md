@@ -116,6 +116,80 @@ Keep `build/symbols/` private (upload to Crashlytics/Sentry, do **not** commit t
 
 ---
 
+# 6A. Defense-in-Depth Flow & Complete Runnable App-Switcher Privacy Overlay
+
+```mermaid
+flowchart LR
+    Secrets["No API Secrets in Client"] --> Storage["Keystore/Keychain Token Storage"]
+    Storage --> Network["HTTPS + TLS Certificate Pinning"]
+    Network --> Binary["--obfuscate + Play Integrity / App Attest"]
+    Binary --> Backend["Server-Side Auth & RLS"]
+```
+
+Hide sensitive screens (balances, OTPs, medical records) automatically whenever the OS takes a snapshot for the recent-apps switcher:
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: PrivacyShieldDemo()));
+
+class PrivacyShieldDemo extends StatefulWidget {
+  const PrivacyShieldDemo({super.key});
+  @override
+  State<PrivacyShieldDemo> createState() => _PrivacyShieldDemoState();
+}
+
+class _PrivacyShieldDemoState extends State<PrivacyShieldDemo> {
+  late final AppLifecycleListener _listener;
+  bool _hideSensitive = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _listener = AppLifecycleListener(
+      onInactive: () => setState(() => _hideSensitive = true),
+      onPause: () => setState(() => _hideSensitive = true),
+      onResume: () => setState(() => _hideSensitive = false),
+    );
+  }
+
+  @override
+  void dispose() {
+    _listener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Scaffold(
+          appBar: AppBar(title: const Text('Account Vault')),
+          body: const Center(child: Text('Balance: \$24,580.00')),
+        ),
+        if (_hideSensitive)
+          const ColoredBox(
+            color: Colors.indigo,
+            child: Center(
+              child: Icon(Icons.lock, size: 72, color: Colors.white),
+            ),
+          ),
+      ],
+    );
+  }
+}
+```
+
+### Code Explanation
+
+| Line / Symbol | What It Does |
+| --- | --- |
+| `onInactive` + `onPause` | Triggers before iOS/Android grabs the background thumbnail screenshot |
+| `Stack` + `ColoredBox` | Draws an opaque lock screen over sensitive UI without losing navigation state underneath |
+| `String.fromEnvironment` vs Server | Never forget: obfuscation slows reverse-engineering, **only keeping secrets off the client guarantees safety** |
+
+---
+
 # 7. Common Mistakes & Best Practices
 
 1. **Committing `.env` or `key.jks` to Git**: Always add secrets and signing keystores to `.gitignore`.
@@ -130,6 +204,48 @@ Keep `build/symbols/` private (upload to Crashlytics/Sentry, do **not** commit t
 2. Build a release APK with `--obfuscate --split-debug-info` and inspect the generated symbol files.
 3. Add a blur privacy overlay when `AppLifecycleListener` receives `onInactive`.
 
+<details>
+<summary>View Sample Solution (Task 1 — env/dev.json + Command)</summary>
+
+```json
+// env/dev.json (add env/*.json to .gitignore for private URLs)
+{
+  "API_BASE_URL": "https://staging-api.example.com",
+  "ENABLE_ANALYTICS": false
+}
+```
+
+```bash
+flutter run --dart-define-from-file=env/dev.json
+```
+
+</details>
+
+---
+
+# 8A. Quick Check & Interview Questions
+
+<details>
+<summary>1. Does --obfuscate protect an OpenAI or Stripe secret key stored in a Dart string?</summary>
+
+**No.** `--obfuscate` renames symbol names (classes and methods), not literal runtime strings/constants, and even obfuscated binaries can be inspected in memory. Always keep secret API keys on a backend proxy.
+
+</details>
+
+<details>
+<summary>2. Why must you keep build/symbols/ when enabling --split-debug-info?</summary>
+
+Because obfuscated stack traces only contain cryptic symbol addresses (`#00 abs 00412f`). Uploading the symbol directory to Crashlytics or Sentry (`flutter symbolize`) restores readable file names and line numbers.
+
+</details>
+
+<details>
+<summary>3. What breaks if you pin only a leaf TLS certificate without a backup?</summary>
+
+When your server renews its TLS certificate (every ~90 days with Let's Encrypt), every older app release will fail all network requests with SSL errors until users update! Pin an intermediate CA or include a rotated backup key hash.
+
+</details>
+
 ---
 
 # 9. Quick Revision & Final Summary
@@ -141,3 +257,7 @@ HTTPS + Pinning  → reject proxy MITM certificates in sensitive apps
 --obfuscate      → scramble Dart symbols in release + keep split-debug-info for crash decoding
 Server Auth      → enforce all permissions & prices on backend
 ```
+
+---
+
+⬅️ [Previous: Module 37](../37-Performance_Isolates_and_Rendering/Readme.md) | 🏠 [Curriculum Index](../README.md) | [Next: Module 39](../39-Web_Desktop_and_Embedded/Readme.md) ➡️
