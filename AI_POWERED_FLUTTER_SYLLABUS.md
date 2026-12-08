@@ -8,6 +8,7 @@ A complete teaching roadmap for instructors and learners delivering or studying 
 
 - **Goal**: Take learners from Flutter UI & architecture foundations to building, securing, testing, and shipping **production AI-powered mobile applications** (Streaming Chat, Structured JSON Extraction, Tool-Calling Agents, Multimodal Vision & Voice, RAG, On-Device ML, and CI/CD).
 - **Recommended Teaching Track**:
+  0. **Course Kickoff**: Module [`00`](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md) (AI vs ML vs GenAI, AI technologies, Mobile Approaches & Frameworks, Why Flutter, Visual Flutter Architecture)
   1. **Foundation Track**: Modules `01`–`26` (Flutter UI, Layouts, Navigation, Forms, Theming, Animations, Accessibility, i18n)
   2. **App Engineering & Backend Track**: Modules `27`–`40` (Dart 3, `go_router`, Riverpod/Bloc, Dio APIs, Drift Offline DB, Firebase/Supabase/Serverpod, Testing, Security, CI/CD)
   3. **AI-Powered Mobile App Track**: Modules `41`–`45` (Core AI Focus)
@@ -18,6 +19,7 @@ A complete teaching roadmap for instructors and learners delivering or studying 
 
 | Unit | Session Focus | Notes Module | Live Classroom Demo | Student Lab / Deliverable |
 | --- | --- | --- | --- | --- |
+| **Unit 0** | Course Intro: AI, Mobile Approaches, Frameworks & Flutter Architecture | [00](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md) | Visual walkthrough of Flutter 3-layer architecture & AI mobile stack | Compare Native vs Flutter vs RN + draw AI app architecture |
 | **Unit 1** | Flutter Setup, Widgets, Layouts & Forms | [01](01-Flutter_SDK_Setup/Readme.md)–[26](26-Internationalization/Readme.md) | Build responsive Material 3 shell with Navigation & Forms | Multi-screen starter app shell |
 | **Unit 2** | Dart 3 Async, Routing, State & Networking | [27](27-Dart_Essentials_for_Flutter/Readme.md)–[32](32-Backend_Integration_Firebase_Supabase_Custom/Readme.md) | Riverpod/Bloc + `go_router` + `Dio` + Firebase/Supabase auth | Authenticated app reading/writing cloud DB |
 | **Unit 3** | AI Foundations, Security & Streaming Chat | [41](41-AI_Foundations_and_LLM_Integration/Readme.md) | Proxy LLM via Firebase AI Logic / FastAPI + SSE `CancelToken` chat | Streaming Markdown Chat UI with Stop & Copy |

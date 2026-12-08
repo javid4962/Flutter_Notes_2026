@@ -8,7 +8,7 @@ A structured, beginner-to-production Flutter learning guide covering core Flutte
 
 ## How to Use These Notes
 
-1. **Follow the modules in order** (`01` → `46`) if you are learning Flutter from scratch, or jump straight to **Part 9 (`41`–`45`)** if you already know Flutter and are focusing on AI mobile app development.
+1. **Follow the modules in order** (`00` → `46`) if you are learning Flutter from scratch, or jump straight to **Part 9 (`41`–`45`)** if you already know Flutter and are focusing on AI mobile app development.
 2. **Every module includes**:
    - Clear definitions and real-world mental models
    - Detailed breakdown of **every topic and subtopic** (constructors, properties, callbacks, enums, and edge cases)
@@ -24,6 +24,7 @@ A structured, beginner-to-production Flutter learning guide covering core Flutte
 ### Part 1: Foundations & Core Architecture
 | # | Module | Key Topics Covered |
 | --- | --- | --- |
+| 00 | [Course Introduction: AI, Mobile & Flutter Architecture](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md) | What is AI & AI Technologies, Mobile App Approaches, Framework Differences (Flutter vs React Native vs Native vs KMP vs Ionic), Why Flutter, Flutter 3-Layer Architecture, JIT/AOT, Frame Pipeline & Visual Diagrams |
 | 01 | [Flutter SDK Setup](01-Flutter_SDK_Setup/Readme.md) | Flutter SDK (Windows/macOS/Linux), `flutter doctor`, Emulators & Physical Devices, IDE setup, FVM, CLI commands, First Run |
 | 02 | [Project Anatomy](02-Project_Anatomy/Readme.md) | Folder structure, `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml`, `main()`, `runApp()`, `lib/` organization, Assets & Fonts |
 | 03 | [App Entry & MaterialApp](03-App_entry&MaterialApp/Readme.md) | `MaterialApp`, `Scaffold`, `AppBar`, `body`, `title`, `debugShowCheckedModeBanner`, `routes`, `initialRoute`, `onUnknownRoute` |
