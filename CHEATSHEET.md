@@ -1,6 +1,6 @@
 # Flutter & AI-Powered Mobile Development — Quick Cheatsheet
 
-> One-page pocket reference for Modules `00`–`46`. Return to the [Curriculum Index](README.md).
+> One-page pocket reference for Modules `00`–`46` and the [12-Module Complete Dart Track](dart_programming/README.md). Return to the [Curriculum Index](README.md).
 
 ---
 

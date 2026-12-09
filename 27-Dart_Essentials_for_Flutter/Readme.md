@@ -28,6 +28,8 @@ Common mistakes & practice tasks
 
 Flutter apps are written in **Dart**. Understanding Dart's fundamentals, type system, modern Dart 3 features, and asynchronous programming prevents most runtime crashes and makes widget trees cleaner and safer.
 
+> **Looking for the full 12-module Pure Dart course?** Study every topic in depth—including OOP, Isolates, GC memory management, Testing, and SOLID Patterns—in the **[Complete Dart Programming Curriculum](../dart_programming/README.md)**.
+
 ---
 
 # 1A. Dart Fundamentals (Variables, Control Flow, Functions, Collections & Errors)

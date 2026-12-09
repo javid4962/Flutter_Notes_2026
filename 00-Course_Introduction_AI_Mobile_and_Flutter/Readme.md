@@ -501,18 +501,20 @@ These features help Flutter developers to:
 
 ## 10.4 Complete Dart Learning Roadmap
 
-1. **Dart Fundamentals**: Program structure, syntax, comments, variables, constants, data types, type system, and operators
-2. **Control Flow**: Conditions, `switch`, loops, `break`, `continue`, and pattern matching
-3. **Functions**: Parameters, return types, optional parameters, named parameters, closures, and higher-order functions
-4. **Object-Oriented Programming**: Classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, mixins, and interfaces
-5. **Collections and Data Structures**: `List`, `Set`, `Map`, `Iterable`, collection methods, and custom data structures
-6. **Advanced Language Features**: Null safety, generics, enums, extensions, records, patterns, typedefs, and operator overloading
-7. **Error and Exception Handling**: Exceptions, assertions, custom exceptions, and error propagation
-8. **Asynchronous Programming**: `Future`, `async`, `await`, `Stream`, `StreamController`, and event handling
-9. **Concurrency and Memory**: Isolates, message passing, event loop, garbage collection, and memory management
-10. **Dart Libraries and Project Structure**: Imports, exports, packages, visibility, `pubspec.yaml`, and package management
-11. **Testing and Code Quality**: Unit testing, debugging, static analysis, formatting, and documentation
-12. **Professional Dart Development**: Clean code, SOLID principles, design patterns, architecture, and real-world projects
+Explore the full **[12-Module Pure Dart Programming Curriculum](../dart_programming/README.md)**:
+
+1. **[Dart Fundamentals](../dart_programming/01-Dart_Fundamentals/Readme.md)**: Program structure, syntax, comments, variables, constants, data types, type system, and operators
+2. **[Control Flow](../dart_programming/02-Control_Flow_and_Loops/Readme.md)**: Conditions, `switch`, loops, `break`, `continue`, and pattern matching
+3. **[Functions](../dart_programming/03-Functions_and_Closures/Readme.md)**: Parameters, return types, optional parameters, named parameters, closures, and higher-order functions
+4. **[Object-Oriented Programming](../dart_programming/04-Object_Oriented_Programming/Readme.md)**: Classes, objects, constructors, encapsulation, inheritance, polymorphism, abstraction, mixins, and interfaces
+5. **[Collections and Data Structures](../dart_programming/05-Collections_and_Data_Structures/Readme.md)**: `List`, `Set`, `Map`, `Iterable`, collection methods, and custom data structures
+6. **[Advanced Language Features](../dart_programming/06-Advanced_Language_Features/Readme.md)**: Null safety, generics, enums, extensions, records, patterns, typedefs, and operator overloading
+7. **[Error and Exception Handling](../dart_programming/07-Error_and_Exception_Handling/Readme.md)**: Exceptions, assertions, custom exceptions, and error propagation
+8. **[Asynchronous Programming](../dart_programming/08-Asynchronous_Programming/Readme.md)**: `Future`, `async`, `await`, `Stream`, `StreamController`, and event handling
+9. **[Concurrency and Memory](../dart_programming/09-Concurrency_Isolates_and_Memory/Readme.md)**: Isolates, message passing, event loop, garbage collection, and memory management
+10. **[Dart Libraries and Project Structure](../dart_programming/10-Libraries_Packages_and_Project_Structure/Readme.md)**: Imports, exports, packages, visibility, `pubspec.yaml`, and package management
+11. **[Testing and Code Quality](../dart_programming/11-Testing_Debugging_and_Code_Quality/Readme.md)**: Unit testing, debugging, static analysis, formatting, and documentation
+12. **[Professional Dart Development](../dart_programming/12-Professional_Dart_SOLID_and_Patterns/Readme.md)**: Clean code, SOLID principles, design patterns, architecture, and real-world projects
 
 ---
 

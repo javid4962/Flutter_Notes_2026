@@ -9,7 +9,7 @@ A complete teaching roadmap for instructors and learners delivering or studying 
 - **Goal**: Train students to develop modern cross-platform mobile applications using **Flutter and Dart** while integrating **AI technologies** (Streaming Chat, Structured JSON Extraction, Tool-Calling Agents, Multimodal Vision & Voice, RAG, On-Device ML, and CI/CD).
 - **10-Stage Course Roadmap**:
   1. Programming Fundamentals ([00](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md))
-  2. Dart Programming Language ([00](00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md), [27](27-Dart_Essentials_for_Flutter/Readme.md))
+  2. Dart Programming Language ([Complete 12-Module Dart Track](dart_programming/README.md), [27](27-Dart_Essentials_for_Flutter/Readme.md))
   3. Flutter Fundamentals ([01](01-Flutter_SDK_Setup/Readme.md)–[26](26-Internationalization/Readme.md))
   4. State Management and Application Architecture ([28](28-Navigation_and_Deep_Linking/Readme.md), [29](29-State_Management/Readme.md), [33](33-Architecture_and_Monorepos/Readme.md))
   5. Back-end and API Integration ([30](30-Networking_and_APIs/Readme.md), [32](32-Backend_Integration_Firebase_Supabase_Custom/Readme.md))

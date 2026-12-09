@@ -4,6 +4,8 @@ A structured, beginner-to-production Flutter learning guide covering core Flutte
 
 > **Teaching this as a course?** Start with the [AI-Powered Flutter Course Syllabus & Teaching Guide](AI_POWERED_FLUTTER_SYLLABUS.md).
 >
+> **Complete Pure Dart Track (`01`–`12`):** Master fundamentals through SOLID & Patterns in the dedicated **[Complete Dart Programming Curriculum](dart_programming/README.md)** (with runnable `dart test` playground).
+>
 > **Quick Reference:** Bookmark the 1-page **[Flutter & AI Cheatsheet](CHEATSHEET.md)** for Dart 3, Layout Rules, State Management, Security, AI Patterns, and CLI commands.
 
 ---
