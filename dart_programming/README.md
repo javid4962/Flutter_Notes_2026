@@ -10,7 +10,12 @@ A complete, beginner-to-professional **Pure Dart Programming** course inside `Fl
 
 ## How to Use This Track
 
-1. **Study `01` → `12` in order**: Each module starts with a clear mental model, unpacks every keyword and edge case with line-by-line tables and Mermaid visuals, and finishes with common mistakes, collapsible practice solutions, and interview Quick Checks.
+1. **Study `01` → `12` in order**: Every module is built for maximum clarity and step-by-step understanding:
+   - **Plain-English Simple Meaning & Real-Life Analogy** before syntax
+   - **One concept at a time** (minimal focused examples, never overloaded walls of code)
+   - **Printed `Output:` blocks & Line-by-Line Explanation Tables** under examples
+   - **Dry-Run Execution Traces & Mermaid Flow Diagrams** (loops, closures, event loop, isolates, GC)
+   - **Common Mistakes, Collapsible Practice Solutions & Quick Check Interview Q&As**
 2. **Focus on Pure Dart**: Every example uses standard Dart libraries (`dart:core`, `dart:math`, `dart:convert`, `dart:async`, `dart:isolate`, `dart:io`) so you can run them directly from your terminal or in [DartPad](https://dartpad.dev).
 3. **Run & Test Locally**: Test concepts interactively in the companion [`dart_playground/`](dart_playground/bin/main.dart) CLI package (`dart run` and `dart test`).
 

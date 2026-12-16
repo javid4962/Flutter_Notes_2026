@@ -28,7 +28,14 @@ Common mistakes & practice tasks
 
 Flutter apps are written in **Dart**. Understanding Dart's fundamentals, type system, modern Dart 3 features, and asynchronous programming prevents most runtime crashes and makes widget trees cleaner and safer.
 
-> **Looking for the full 12-module Pure Dart course?** Study every topic in depth—including OOP, Isolates, GC memory management, Testing, and SOLID Patterns—in the **[Complete Dart Programming Curriculum](../dart_programming/README.md)**.
+> **Simple Meaning:** Module `27` gives you every Dart skill needed directly inside Flutter screens (`BuildContext`, `State`, `async`/`await`, `sealed` states, Records). Want full step-by-step mastery with beginner analogies, dry-run traces, and `dart test` exercises? Study the **[12-Module Pure Dart Curriculum](../dart_programming/README.md)**:
+>
+> | Topic Here | Full Deep-Dive Module |
+> | --- | --- |
+> | Variables, Operators, Control Flow, Functions | [01 Fundamentals](../dart_programming/01-Dart_Fundamentals/Readme.md), [02 Control Flow](../dart_programming/02-Control_Flow_and_Loops/Readme.md), [03 Functions & Closures](../dart_programming/03-Functions_and_Closures/Readme.md) |
+> | Classes, Constructors, Mixins, Collections | [04 OOP](../dart_programming/04-Object_Oriented_Programming/Readme.md), [05 Collections](../dart_programming/05-Collections_and_Data_Structures/Readme.md) |
+> | Null Safety, Generics, Records, Patterns, Errors | [06 Advanced Dart 3](../dart_programming/06-Advanced_Language_Features/Readme.md), [07 Errors & Result](../dart_programming/07-Error_and_Exception_Handling/Readme.md) |
+> | Async Event Loop, Streams, Isolates & GC | [08 Async](../dart_programming/08-Asynchronous_Programming/Readme.md), [09 Isolates & Memory](../dart_programming/09-Concurrency_Isolates_and_Memory/Readme.md) |
 
 ---
 
@@ -57,6 +64,13 @@ void basicsDemo() {
   print('$name ($age) from $city - Total: ₹${price * 2} at $loginTime ($appTitle, $isEnrolled)');
 }
 ```
+
+Output:
+```txt
+Javid (24) from Vijayawada - Total: ₹399.0 at 2026-12-16 ... (Flutter AI, true)
+```
+
+> **Plain-English Rule:** Prefer `const` for fixed compile-time values (`const EdgeInsets.all(16)`), `final` for values loaded once at runtime (`final userId = ...`), and `var` only when a local variable needs reassignment.
 
 ## 1A.2 Operators & Control Flow (`if/else`, `switch`, `for`, `while`)
 
@@ -143,6 +157,11 @@ void collectionsDemo() {
 }
 ```
 
+Output:
+```txt
+[225.0, 360.0] | total=830 | tags={flutter, ai} | user=Javid
+```
+
 ## 1A.5 Exception Handling (`try`, `on`, `catch`, `finally`, Custom Exception)
 
 ```dart
@@ -168,6 +187,12 @@ void withdraw(double balance, double amount) {
     print('Transaction attempt finished');
   }
 }
+```
+
+Output (`withdraw(500, 750)`):
+```txt
+Handled domain error: Not enough funds
+Transaction attempt finished
 ```
 
 ---

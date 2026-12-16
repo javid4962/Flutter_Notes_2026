@@ -3,265 +3,323 @@
 ## Topics Covered
 
 ```txt
-List (growable vs fixed-length, List.filled, List.generate, List.unmodifiable)
-Set (HashSet, LinkedHashSet, union, intersection, difference)
-Map (putIfAbsent, update, entries, Map.fromEntries, lookup performance)
-Iterable & Lazy Evaluation (.map, .where, .whereType, .expand, .take, .skip)
-Aggregation (.fold, .reduce, .any, .every, .firstWhere)
-Collection if, collection for, spread (...) & null-aware spread (...?)
-Sorting & Comparable<T>
-Custom Data Structures in Dart (Stack<T>, Queue, FrequencyCounter, LRU concept)
-Common mistakes, practice tasks & quick check
+Choosing the right collection (List vs Set vs Map)
+List in depth (growable, fixed-length, .generate, .unmodifiable, mutations & .sublist)
+Set in depth (LinkedHashSet vs HashSet, O(1) lookup, union, intersection, difference)
+Map in depth (putIfAbsent, update, entries destructuring, .map)
+Important Beginner Gotcha: `{}` is an empty Map, NOT a Set!
+Lazy `Iterable` Pipeline explained step-by-step (.where, .map, .take)
+Essential Helpers (.whereType<T>, .expand, .fold vs .reduce, .any, .every)
+Declarative Collection Operators (collection `if`, `for`, `...` & null-aware `...?`)
+Sorting safely & Implementing Comparable<T>
+Custom Data Structure: Generic Stack<T> with Dry-Run Trace
+Common mistakes, practice tasks, quick check & revision summary
 ```
 
 ---
 
-# 1. Introduction
+# 1. Introduction: Choosing `List`, `Set`, or `Map`
 
-Real programs process lists of users, deduplicated tag sets, lookup dictionaries, and transformed streams of JSON items. Mastering Dart's built-in collections (`List`, `Set`, `Map`) and **lazy `Iterable` pipelines** writes faster, cleaner, bug-free code.
+## Simple Meaning & Real-Life Analogy
 
-| Collection | Ordered? | Unique Items? | Lookup Speed | Literal Syntax |
+- **`List<T>`** = A **numbered bookshelf** (`[0]`, `[1]`, `[2]`). Duplicates allowed, order strictly kept.
+- **`Set<T>`** = A **club membership list**. No duplicates allowed; asking *"Is Javid a member?"* takes **O(1)** instant hash lookup!
+- **`Map<K, V>`** = A **dictionary / phonebook**. Every unique **Key** (`'Javid'`) points directly to a **Value** (`9876543210`).
+
+| Collection | Ordered? | Allows Duplicates? | Speed of Lookup | Literal Syntax |
 | --- | --- | --- | --- | --- |
-| **`List<T>`** | Yes (0-based index) | No (duplicates OK) | O(1) by index, O(n) by value | `[1, 2, 2]` |
-| **`Set<T>`** | Insertion order (`LinkedHashSet`) | **Yes (duplicates ignored)** | **O(1)** `.contains()` | `{1, 2, 3}` |
-| **`Map<K, V>`** | Insertion order (`LinkedHashMap`) | Unique keys | **O(1)** by key (`map[key]`) | `{'a': 1, 'b': 2}` |
+| `List<T>` | Yes (0-based index) | **Yes** | `O(1)` by index / `O(n)` search | `['a', 'b']` |
+| `Set<T>` | Insertion order | **No** (auto-dedupes) | **`O(1)`** `.contains()` | `{'a', 'b'}` |
+| `Map<K, V>` | Insertion order | Keys: **No**, Values: Yes | **`O(1)`** by key (`map[k]`) | `{'k': 10}` |
 
 > [!CAUTION]
-> Writing `final s = {};` creates an empty **`Map<dynamic, dynamic>`**, NOT a `Set`! Always specify a type or use `<String>{}` for an empty `Set`.
+> Writing `final x = {};` creates an empty **`Map<dynamic, dynamic>`**, NOT a `Set`! For an empty `Set`, always write `<String>{}` or `Set<String>()`.
 
 ---
 
-# 2. Lazy `Iterable` Evaluation Pipeline (Visual Diagram)
+# 2. `List<T>` Step-by-Step
 
-Methods like `.where()` and `.map()` on `List` or `Set` do **NOT** immediately allocate new lists—they return a **lazy `Iterable`** that computes items one by one only when iterated (`for-in`, `.toList()`, `.take(n)`):
-
-```mermaid
-flowchart LR
-    Src["[1, 2, 3, 4, 5, 6]"] -->|"where(n.isEven)"| W["Lazy Filter (yields 2, 4...)"]
-    W -->|"map(n * 10)"| M["Lazy Transform (20, 40...)"]
-    M -->|"take(2).toList()"| Out["Stops after 2nd match -> [20, 40]!"]
-```
-
-Notice that `.take(2).toList()` stops pulling after element `4`, never even running the predicate or transform on `5` and `6`!
-
----
-
-# 3. `List<T>` Deep Dive
-
-```dart
-void listOperations() {
-  // 1. Constructors
-  final growable = <String>['Dart', 'Flutter'];
-  final fixed = List<int>.filled(4, 0); // Fixed length 4: add() throws UnsupportedError!
-  final squares = List<int>.generate(5, (i) => (i + 1) * (i + 1)); // [1, 4, 9, 16, 25]
-  final locked = List<String>.unmodifiable(growable); // Prevents accidental mutation
-
-  // 2. Mutations & slicing
-  growable
-    ..add('AI')
-    ..insert(1, '3.x')
-    ..removeWhere((e) => e == '3.x');
-
-  final slice = squares.sublist(1, 4); // [4, 9, 16] (start inclusive, end exclusive)
-  print('$fixed | $squares | $locked | $slice');
-}
-```
-
----
-
-# 4. `Set<T>` & `Map<K, V>` Deep Dive
-
-## 4.1 `Set<T>` Algebra (`union`, `intersection`, `difference`)
-
-```dart
-void setMathDemo() {
-  final backendDevs = {'Aarav', 'Javid', 'Diya'};
-  final mobileDevs = {'Javid', 'Meera', 'Diya'};
-
-  print(backendDevs.union(mobileDevs));        // All unique devs
-  print(backendDevs.intersection(mobileDevs)); // {'Javid', 'Diya'}
-  print(backendDevs.difference(mobileDevs));   // {'Aarav'} (only backend)
-}
-```
-
-> [!TIP]
-> When checking membership (`if (allowedIds.contains(id))`) inside loops, convert a `List` to a `Set` first so lookups drop from O(n) to O(1)!
-
-## 4.2 `Map<K, V>` Idiomatic Patterns (`putIfAbsent`, `update`, Grouping)
-
-```dart
-void mapPatternsDemo() {
-  final scores = <String, int>{'Aarav': 80, 'Diya': 92};
-
-  // Safely read or insert default
-  scores.putIfAbsent('Javid', () => 85);
-
-  // Increment existing OR initialize if missing
-  scores.update('Aarav', (old) => old + 5, ifAbsent: () => 50);
-
-  // Iterate entries with Dart 3 destructuring!
-  for (final MapEntry(:key, :value) in scores.entries) {
-    print('$key -> $value');
-  }
-
-  // Transform all values cleanly
-  final curved = scores.map((name, val) => MapEntry(name, val + 2));
-  print(curved);
-}
-```
-
----
-
-# 5. Collection Transformation Methods (`.fold` vs `.reduce`, `.expand`, `.whereType`)
-
-| Method | Purpose | Edge Case / Note |
-| --- | --- | --- |
-| `.where((e) => ...)` | Filters matching elements | Returns lazy `Iterable<T>` |
-| `.whereType<String>()` | Filters AND narrows mixed list to `Iterable<String>` | Much safer than `.where((e) => e is String).cast()` |
-| `.map((e) => ...)` | Transforms every element 1-to-1 | Lazy; call `.toList()` to materialize |
-| `.expand((e) => ...)` | Flattens nested lists (`flatMap`) 1-to-N | Turns `[[1, 2], [3]]` into `[1, 2, 3]` |
-| **`.fold(init, (acc, e) => ...)`** | Reduces to any summary type `R` cleanly | **Safe on empty lists** (returns `init`!) |
-| **`.reduce((acc, e) => ...)`** | Combines elements using first item as seed | **Throws `StateError` on empty list!** |
-| `.any(...)` / `.every(...)` | True if >= 1 matches / true if all match | Short-circuits early |
-
----
-
-# 6. Declarative Collection Operators (`if`, `for`, `...`, `...?`)
-
-Build dynamic lists/maps declaratively without imperative `.addAll()` boilerplate:
-
-```dart
-List<String> buildMenu({required bool isAdmin, List<String>? extraTags}) {
-  return [
-    'Home',
-    'Profile',
-    if (isAdmin) 'Admin Console',
-    for (int i = 1; i <= 2; i++) 'Course $i',
-    ...?extraTags, // Null-aware spread: adds nothing if extraTags is null!
-  ];
-}
-```
-
----
-
-# 7. Sorting & Custom Data Structures
-
-## 7.1 Implementing `Comparable<T>`
-
-```dart
-class LeaderboardEntry implements Comparable<LeaderboardEntry> {
-  final String name;
-  final int points;
-  const LeaderboardEntry(this.name, this.points);
-
-  @override
-  int compareTo(LeaderboardEntry other) => other.points.compareTo(points); // Descending!
-
-  @override
-  String toString() => '$name ($points)';
-}
-```
-
-> [!WARNING]
-> `list.sort()` mutates the list **in-place** and returns `void`! To avoid mutating shared state, copy first: `final sorted = [...items]..sort();`.
-
-## 7.2 Generic Custom `Stack<T>` Data Structure
-
-```dart
-class Stack<T> {
-  final List<T> _storage = [];
-
-  void push(T item) => _storage.add(item);
-  T pop() {
-    if (_storage.isEmpty) throw StateError('Cannot pop from empty Stack');
-    return _storage.removeLast();
-  }
-
-  T? get peek => _storage.isEmpty ? null : _storage.last;
-  bool get isEmpty => _storage.isEmpty;
-  int get length => _storage.length;
-}
-```
-
----
-
-# 8. Complete Runnable Example & Breakdown
+## 2.1 Creating Lists (Growable, Fixed, Generated, Locked)
 
 ```dart
 void main() {
-  final rawEvents = [
-    {'category': 'Food', 'amount': 180},
-    {'category': 'Travel', 'amount': 420},
-    {'category': 'Food', 'amount': 95},
-    {'category': 'Books', 'amount': 310},
-  ];
+  final growable = <String>['Dart', 'Flutter'];
+  final fixed = List<int>.filled(3, 0);          // Fixed length 3: [0, 0, 0]
+  final squares = List<int>.generate(4, (i) => (i + 1) * (i + 1)); // [1, 4, 9, 16]
+  final readOnly = List<String>.unmodifiable(growable);
 
-  // Group totals by category using fold / update
-  final totalsByCategory = <String, int>{};
-  for (final event in rawEvents) {
-    final cat = event['category'] as String;
-    final amt = event['amount'] as int;
-    totalsByCategory.update(cat, (sum) => sum + amt, ifAbsent: () => amt);
+  growable.add('AI');
+  print('growable : $growable');
+  print('fixed    : $fixed');
+  print('squares  : $squares');
+  print('readOnly : $readOnly');
+}
+```
+
+### Output
+```txt
+growable : [Dart, Flutter, AI]
+fixed    : [0, 0, 0]
+squares  : [1, 4, 9, 16]
+readOnly : [Dart, Flutter]
+```
+
+> [!NOTE]
+> What happens if you call `fixed.add(5)` or `readOnly.add('X')`? Dart throws `UnsupportedError` because fixed-length and unmodifiable lists cannot change size!
+
+## 2.2 Adding, Removing & Slicing Safely
+
+```dart
+void main() {
+  final items = ['A', 'B', 'C', 'D', 'E'];
+  items.insert(1, 'X');              // Insert at index 1 -> ['A', 'X', 'B', 'C', 'D', 'E']
+  items.removeWhere((e) => e == 'X'); // Safe removal by condition
+
+  // sublist(startInclusive, endExclusive)
+  final middle = items.sublist(1, 4);
+  print('items  : $items');
+  print('middle : $middle');
+}
+```
+
+### Output
+```txt
+items  : [A, B, C, D, E]
+middle : [B, C, D]
+```
+
+---
+
+# 3. `Set<T>` & Set Algebra
+
+**Why do we need `Set<T>`?** Automatically removes duplicate tags and turns `.contains()` checks across 50,000 IDs from slow linear scans into instant O(1) lookups.
+
+```dart
+void main() {
+  final androidTeam = {'Javid', 'Aarav', 'Diya'};
+  final iosTeam = {'Diya', 'Meera', 'Javid'};
+
+  print('All devs     : ${androidTeam.union(iosTeam)}');
+  print('Both teams   : ${androidTeam.intersection(iosTeam)}');
+  print('Android only : ${androidTeam.difference(iosTeam)}');
+}
+```
+
+### Output
+```txt
+All devs     : {Javid, Aarav, Diya, Meera}
+Both teams   : {Javid, Diya}
+Android only : {Aarav}
+```
+
+---
+
+# 4. `Map<K, V>` Patterns (`putIfAbsent`, `update`, Destructuring)
+
+```dart
+void main() {
+  final marks = <String, int>{'Aarav': 80, 'Diya': 92};
+
+  // Add ONLY if key doesn't already exist
+  marks.putIfAbsent('Javid', () => 85);
+  marks.putIfAbsent('Aarav', () => 0); // Ignored because Aarav exists!
+
+  // Update existing value, OR insert default if missing
+  marks.update('Aarav', (old) => old + 5, ifAbsent: () => 50);
+
+  // Clean Dart 3 destructuring over entries:
+  for (final MapEntry(:key, :value) in marks.entries) {
+    print('$key scored $value');
+  }
+}
+```
+
+### Output
+```txt
+Aarav scored 85
+Diya scored 92
+Javid scored 85
+```
+
+---
+
+# 5. Lazy `Iterable` Evaluation (Crucial Concept!)
+
+## Simple Meaning
+
+Calling `.where(...)` or `.map(...)` does **NOT** immediately create a brand-new list in memory! It creates a **lazy assembly line (`Iterable`)** that processes elements **one item at a time** only when you call `.toList()`, `.first`, or loop over it.
+
+```mermaid
+flowchart LR
+    Src["[1, 2, 3, 4, 5, 6]"] -->|"where(isEven)"| Step1["Checks 1(no), 2(YES), 3(no), 4(YES)..."]
+    Step1 -->|"map(n * 10)"| Step2["Transforms 2->20, 4->40"]
+    Step2 -->|"take(2).toList()"| Out["Stops after item 4! Output: [20, 40]"]
+```
+
+```dart
+void main() {
+  final result = [1, 2, 3, 4, 5, 6]
+      .where((n) {
+        print('  checking $n');
+        return n.isEven;
+      })
+      .map((n) => n * 10)
+      .take(2)
+      .toList(); // Stops right after finding 2 & 4 -> NEVER even checks 5 or 6!
+
+  print('Final result: $result');
+}
+```
+
+### Output
+```txt
+  checking 1
+  checking 2
+  checking 3
+  checking 4
+Final result: [20, 40]
+```
+
+---
+
+# 6. Essential Collection Methods (`.fold` vs `.reduce`, `.whereType`, `.expand`)
+
+| Method | What It Does | Safe on Empty List? |
+| --- | --- | --- |
+| `.where(test)` | Keeps matching items | Yes (`[]`) |
+| `.whereType<int>()` | Filters AND narrows mixed list safely to `Iterable<int>` | Yes |
+| `.map(fn)` | Converts each item 1-to-1 | Yes |
+| `.expand(fn)` | Flattens nested lists (`[[1, 2], [3]]` -> `[1, 2, 3]`) | Yes |
+| **`.fold(init, fn)`** | Summarizes into one value starting from `init` | **YES! Returns `init`** |
+| **`.reduce(fn)`** | Summarizes using first item as start | **NO! Crashes (`StateError`) on `[]`** |
+
+```dart
+void main() {
+  final mixed = <Object?>[10, 'skip', 25, null, 15];
+  final numbers = mixed.whereType<int>().toList(); // [10, 25, 15]
+  final sum = numbers.fold<int>(0, (acc, n) => acc + n);
+
+  final nested = [
+    ['Dart', 'Flutter'],
+    ['AI'],
+  ];
+  final flat = nested.expand((group) => group).toList();
+
+  print('Numbers: $numbers | Sum: $sum');
+  print('Flattened: $flat');
+}
+```
+
+### Output
+```txt
+Numbers: [10, 25, 15] | Sum: 50
+Flattened: [Dart, Flutter, AI]
+```
+
+---
+
+# 7. Declarative Collection Operators (`if`, `for`, `...`, `...?`)
+
+Build clean dynamic lists inline without calling `.addAll()` repeatedly:
+
+```dart
+List<String> buildSidebar({required bool isAdmin, List<String>? extraTabs}) {
+  return [
+    'Dashboard',
+    if (isAdmin) 'Admin Settings',
+    for (int i = 1; i <= 2; i++) 'Module $i',
+    ...?extraTabs, // Adds nothing if extraTabs is null!
+  ];
+}
+
+void main() {
+  print(buildSidebar(isAdmin: true, extraTabs: ['Help']));
+  print(buildSidebar(isAdmin: false));
+}
+```
+
+### Output
+```txt
+[Dashboard, Admin Settings, Module 1, Module 2, Help]
+[Dashboard, Module 1, Module 2]
+```
+
+---
+
+# 8. Sorting & Custom Data Structures
+
+## 8.1 Why `list.sort()` Surprises Beginners
+
+`sort()` changes the original list **in place** and returns `void` (so `final x = items.sort();` fails to compile!). Copy first if keeping the original intact: `final sorted = [...items]..sort();`.
+
+## 8.2 Custom Generic `Stack<T>` (LIFO)
+
+```dart
+class Stack<T> {
+  final List<T> _items = [];
+
+  void push(T value) => _items.add(value);
+  T pop() {
+    if (_items.isEmpty) throw StateError('Cannot pop empty Stack');
+    return _items.removeLast();
   }
 
-  final grandTotal = totalsByCategory.values.fold<int>(0, (a, b) => a + b);
-  final bigCategories = totalsByCategory.entries
-      .where((e) => e.value >= 250)
-      .map((e) => '${e.key}: ₹${e.value}')
-      .toList();
-
-  print('Totals: $totalsByCategory | Grand: ₹$grandTotal');
-  print('Big Spend Categories: $bigCategories');
+  T? get peek => _items.isEmpty ? null : _items.last;
+  bool get isEmpty => _items.isEmpty;
 }
+
+void main() {
+  final history = Stack<String>()
+    ..push('/home')
+    ..push('/courses');
+  print('Top: ${history.peek} | Popped: ${history.pop()} | Now top: ${history.peek}');
+}
+```
+
+### Output
+```txt
+Top: /courses | Popped: /courses | Now top: /home
 ```
 
 ---
 
 # 9. Common Beginner Mistakes
 
-1. **Writing `{}` expecting an empty `Set`**: `{}` is `Map<dynamic, dynamic>`. Use `<String>{}` for an empty `Set`.
-2. **Calling `.reduce()` on empty lists**: Throws `Bad state: No element`. Always prefer `.fold(0, ...)`.
-3. **Mutating a list inside a `for-in` loop**: Calling `items.remove(x)` while iterating throws `Concurrent modification during iteration`. Use `items.removeWhere(...)` or iterate over `[...items]`.
-4. **Calling `.firstWhere(pred)` without `orElse` when no element matches**: Throws `StateError`. Use `firstWhereOrNull` or pass `orElse`.
+1. **Writing `var s = {};` expecting a `Set`**: Creates `Map<dynamic, dynamic>`. Always write `<String>{}`!
+2. **Deleting elements inside `for (final x in list)`**: Throws `ConcurrentModificationError` because you changed length mid-iteration. Use `list.removeWhere((x) => ...)` or iterate over `[...list]`.
+3. **Using `.reduce()` on an empty list**: Crashes with `StateError: No element`. Always prefer `.fold(0, ...)`.
 
 ---
 
 # 10. Practice Tasks
 
-1. **Word Frequency Counter**: Given `'dart is fast and dart is clean'`, return a `Map<String, int>` counting each word's occurrences.
-2. **Bracket Validator using `Stack<String>`**: Check if `'({[]})'` is balanced vs `'([)]'`.
-3. **Safe Aggregation**: Sum all positive prices from `['100', 'bad', '-5', '250']` using `.map(int.tryParse)`, `.whereType<int>()`, `.where((p) => p > 0)`, and `.fold()`.
+1. **Word Counter**: Write `Map<String, int> countWords(String text)` using `split` + `Map.update`.
+2. **Balanced Brackets**: Write `bool isBalanced(String expr)` checking `'({[]})'` vs `'([)]'` using `Stack<String>`.
+3. **Safe Parse & Sum**: Turn `['10', 'oops', '25', '-4']` into the sum of positive integers using `.map(int.tryParse)`, `.whereType<int>()`, `.where(...)`, `.fold(...)`.
 
 <details>
-<summary>View Sample Solution (Tasks 1 & 2)</summary>
+<summary>View Sample Solution (Tasks 1 & 3)</summary>
 
 ```dart
-Map<String, int> countWords(String sentence) {
-  final counts = <String, int>{};
-  for (final word in sentence.toLowerCase().split(RegExp(r'\s+'))) {
+Map<String, int> countWords(String text) {
+  final freq = <String, int>{};
+  for (final word in text.toLowerCase().split(RegExp(r'\s+'))) {
     if (word.isEmpty) continue;
-    counts.update(word, (n) => n + 1, ifAbsent: () => 1);
+    freq.update(word, (n) => n + 1, ifAbsent: () => 1);
   }
-  return counts;
-}
-
-bool isBalancedBrackets(String input) {
-  const pairs = {')': '(', ']': '[', '}': '{'};
-  final stack = <String>[];
-  for (final ch in input.split('')) {
-    if (pairs.containsValue(ch)) {
-      stack.add(ch);
-    } else if (pairs.containsKey(ch)) {
-      if (stack.isEmpty || stack.removeLast() != pairs[ch]) return false;
-    }
-  }
-  return stack.isEmpty;
+  return freq;
 }
 
 void main() {
-  print(countWords('Dart is fast and Dart is clean'));
-  print(isBalancedBrackets('({[]})')); // true
-  print(isBalancedBrackets('([)]'));   // false
+  print(countWords('Dart is neat and Dart is fast'));
+
+  final raw = ['10', 'oops', '25', '-4'];
+  final positiveSum = raw
+      .map(int.tryParse)
+      .whereType<int>()
+      .where((n) => n > 0)
+      .fold<int>(0, (sum, n) => sum + n);
+  print('Positive sum: $positiveSum'); // 35
 }
 ```
 
@@ -272,23 +330,23 @@ void main() {
 # 11. Quick Check & Interview Questions
 
 <details>
-<summary>1. Why does Dart have Iterable.fold() in addition to Iterable.reduce()?</summary>
+<summary>1. When should you convert a List to a Set before checking .contains()?</summary>
 
-`.reduce()` requires at least 1 element and constrains the return type to match the element type (`List<int>` -> `int`). `.fold(initialValue, combine)` safely handles empty collections and can accumulate into any different return type (`List<Order>` -> `double`).
-
-</details>
-
-<details>
-<summary>2. What is the difference between LinkedHashSet and HashSet in Dart?</summary>
-
-Dart's default `{...}` literal creates a `LinkedHashSet`, which preserves insertion order at tiny extra memory cost. `HashSet` (`dart:collection`) offers unordered hashing when order doesn't matter.
+Inside loops or search filters checking thousands of items: `List.contains()` scans sequentially (`O(n)`), whereas `Set.contains()` uses hash buckets (`O(1)` instant lookup).
 
 </details>
 
 <details>
-<summary>3. Why does list.map(...).where(...) NOT print debug logs inside the lambda if you forget to iterate it?</summary>
+<summary>2. Why does a chained .where().map() stop running early when paired with .take(2)?</summary>
 
-`.map()` and `.where()` are **lazy Iterables**. Until consumed by `for-in`, `.toList()`, `.length`, or `.first`, zero elements are evaluated!
+Both `.where()` and `.map()` return lazy `Iterable` objects that yield items on demand. Once `.take(2)` receives two transformed values, iteration halts without touching remaining elements.
+
+</details>
+
+<details>
+<summary>3. Why is .fold() safer than .reduce()?</summary>
+
+`.reduce()` crashes with `StateError` if the collection is empty and limits the accumulator to the same element type. `.fold(initialValue, combine)` handles empty collections gracefully and accumulates into any return type.
 
 </details>
 
@@ -297,11 +355,11 @@ Dart's default `{...}` literal creates a `LinkedHashSet`, which preserves insert
 # 12. Quick Revision & Final Summary
 
 ```txt
-List / Set / Map → indexed sequence / unique O(1) lookups / key-value dictionary
-{} vs <T>{}      → {} is an empty Map; <T>{} is an empty Set
-Lazy Iterable    → .where/.map wait until .toList() or iteration runs
-.fold vs .reduce → prefer .fold (safe on empty collections!)
-removeWhere()    → prevents ConcurrentModificationError when deleting items
+List / Set / Map → indexed order / unique O(1) lookup / key-value dictionary
+{} vs <T>{}      → empty Map vs empty Set
+Lazy Iterable    → .where / .map pull items on demand until .toList()
+.fold vs .reduce → prefer .fold (safe on empty lists!)
+removeWhere      → prevents ConcurrentModificationError during removal
 ```
 
 ---

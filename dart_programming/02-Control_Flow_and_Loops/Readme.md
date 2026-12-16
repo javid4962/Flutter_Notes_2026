@@ -3,200 +3,363 @@
 ## Topics Covered
 
 ```txt
-Decision branching: if, else if, else
-Conditional ternary operator (?:) and null-coalescing logic
-if-case pattern matching guard
-Classic switch statements (and why Dart needs no break fallthrough!)
-Modern Dart 3 switch expressions & exhaustive checking
-when guard clauses inside switch
-Loops: for, for-in, while, do-while
-Loop control: break, continue, and labeled loops
-Common mistakes, practice tasks & quick check
+Sequential vs Branching vs Looping execution
+Conditional branching: if, else if, else
+Conditional ternary operator (?:) — good vs messy usage
+if-case pattern guard (Dart 3)
+Classic switch statements (no accidental fallthrough in Dart 3!)
+Modern Dart 3 switch expressions (=>, ||, relational >= && <, when guards, exhaustiveness)
+For loops (for, step-by-step dry run trace) & for-in loops
+While vs do-while loops (0-or-more vs at-least-1)
+Loop control: continue, break, and labeled outer loops (outerLoop:)
+Common mistakes, practice tasks, quick check & revision summary
 ```
 
 ---
 
 # 1. Introduction
 
-Programs rarely execute top-to-bottom in one straight line. **Control flow** decides **which** block runs (conditions & pattern switching) and **how many times** a block repeats (loops).
+## Simple Meaning
 
-Dart 3 upgraded `switch` from a C-style statement into a concise, **exhaustively checked expression** with `when` guards and pattern destructuring.
+Normally, Dart reads your code top-to-bottom one line at a time. **Control flow** lets your program **make decisions** (*skip or choose a path*) and **repeat actions** (*loop over items or retry until a goal is met*).
+
+```txt
+Conditions (if / switch) → pick WHICH path to run
+Loops (for / while)      → decide HOW MANY TIMES to run
+```
+
+## Real-Life Analogy
+
+Imagine walking up to a metro station ticket gate:
+- **Condition (`if/else`)**: *IF* your card has balance → open gate; *ELSE* → show "Recharge Required".
+- **Loop (`for-in`)**: Scan each passenger in the queue one by one until the line is empty.
 
 ---
 
-# 2. Control Flow & Exhaustive `switch` Architecture
+# 2. Control Flow Visual Overview
 
 ```mermaid
 flowchart TD
-    In["Input Value / Status"] --> Cond{"if / switch expression"}
-    Cond -->|"Matches Case 1 && guard"| B1["Execute Branch 1"]
-    Cond -->|"Matches Case 2 (a || b)"| B2["Execute Branch 2"]
-    Cond -->|"Exhaustive Default / Wildcard _"| B3["Execute Fallback Branch"]
-    B1 --> Loop["Optional Loop (for / while) with continue / break"]
+    In["Input Score / Order"] --> Cond{"if / switch Check"}
+    Cond -->|"Matches Condition 1"| B1["Run Branch A"]
+    Cond -->|"Matches Condition 2 + when Guard"| B2["Run Branch B"]
+    Cond -->|"Fallback (_ or else)"| B3["Run Default Branch"]
+    B1 --> Loop["Optional Loop (for / while)"]
     B2 --> Loop
     B3 --> Loop
+    Loop -->|"continue -> next item | break -> exit loop"| Done["Program Continues"]
 ```
 
 ---
 
-# 3. Conditional Branching (`if`, `else if`, `else`)
+# 3. Decision Branching (`if`, `else if`, `else`)
 
-Remember: Dart conditions **must strictly be `bool`**—numbers (`1`), empty strings (`''`), or `null` do not act as booleans.
+Remember from Module 01: Dart conditions **must strictly be `bool`** (`true` or `false`).
+
+## 3.1 Basic `if` / `else`
 
 ```dart
-String classifyTemperature(int celsius) {
-  if (celsius >= 35) {
-    return 'Hot';
-  } else if (celsius >= 20) {
-    return 'Pleasant';
+void main() {
+  const int battery = 15;
+
+  if (battery < 20) {
+    print('Low battery — turn on saver mode!');
   } else {
-    return 'Cold';
+    print('Battery level is healthy.');
   }
 }
 ```
 
-## 3.1 Ternary Operator (`condition ? exprIfTrue : exprIfFalse`)
+### Output
+```txt
+Low battery — turn on saver mode!
+```
 
-Use ternary for **short, single-expression values**:
+## 3.2 `else if` Ladder (Mutually Exclusive Ranges)
+
+Dart tests conditions **from top to bottom** and executes **only the first true branch**:
 
 ```dart
-final int items = 0;
-final String label = items == 0 ? 'Cart Empty' : '$items item(s)';
+String classifyMarks(int score) {
+  if (score >= 90) {
+    return 'Grade A+';
+  } else if (score >= 75) {
+    return 'Grade A';
+  } else if (score >= 50) {
+    return 'Pass';
+  } else {
+    return 'Needs Practice';
+  }
+}
+
+void main() {
+  print(classifyMarks(82));
+  print(classifyMarks(41));
+}
+```
+
+### Output
+```txt
+Grade A
+Needs Practice
+```
+
+## 3.3 Ternary Operator (`condition ? whenTrue : whenFalse`)
+
+Use the ternary operator for **one clean, short assignment or return**:
+
+```dart
+void main() {
+  const int unreadCount = 3;
+  final String label = unreadCount == 0 ? 'All caught up' : '$unreadCount unread messages';
+  print(label);
+}
+```
+
+### Output
+```txt
+3 unread messages
 ```
 
 > [!TIP]
-> Avoid nesting 3 ternary expressions inside each other (`a ? b ? c : d : e`) — extract a helper function or `switch` expression for readability.
+> Never chain 3 ternary operators inside one line (`a ? b ? c : d : e`). Whenever there are more than 2 outcomes, use a `switch` expression or `if/else`.
 
-## 3.2 `if-case` Statement (Dart 3 Pattern Guard)
+## 3.4 `if-case` Pattern Guard (Dart 3)
 
-`if-case` lets you match structure, unwrap fields cleanly, and bind local variables in one check:
+**Why do we need `if-case`?** When data comes from an unknown `Object` or dynamic JSON pair, `if-case` **checks the shape AND extracts variables in one step**:
 
 ```dart
-void processCoordinate(Object data) {
-  if (data case (int x, int y) when x >= 0 && y >= 0) {
-    print('Valid positive quadrant point: ($x, $y)');
+void printValidPoint(Object input) {
+  if (input case (int x, int y) when x >= 0 && y >= 0) {
+    print('Valid Quadrant-1 point: x=$x, y=$y');
   } else {
-    print('Unsupported or negative coordinate: $data');
+    print('Rejected input: $input');
   }
 }
+
+void main() {
+  printValidPoint((12, 25));
+  printValidPoint((-3, 10));
+}
+```
+
+### Output
+```txt
+Valid Quadrant-1 point: x=12, y=25
+Rejected input: (-3, 10)
 ```
 
 ---
 
 # 4. Classic `switch` Statement vs Dart 3 `switch` Expression
 
-## 4.1 Classic `switch` Statement
+## 4.1 Classic `switch` Statement (Executing Actions)
 
-In Dart 3, **non-empty cases do NOT fall through** accidentally (so `break;` is optional at the end of a non-empty case!).
+In older languages like C or Java, forgetting `break;` accidentally ran the next case too (**fallthrough bug**). In **Dart 3**, non-empty cases **automatically stop** when finished!
 
 ```dart
-void handleCommand(String cmd) {
-  switch (cmd) {
-    case 'start':
-    case 'run': // Empty case falls through intentionally to share logic!
-      print('Starting engine...');
-    case 'stop':
-      print('Stopping engine.');
+void runCommand(String command) {
+  switch (command) {
+    case 'play':
+    case 'resume': // Empty case falls through intentionally to share the next block!
+      print('Playback running...');
+    case 'pause':
+      print('Playback paused.');
     default:
-      print('Unknown command: $cmd');
+      print('Unknown command: $command');
+  }
+}
+
+void main() {
+  runCommand('resume');
+  runCommand('pause');
+}
+```
+
+### Output
+```txt
+Playback running...
+Playback paused.
+```
+
+## 4.2 Modern Dart 3 `switch` Expression (Returning Values Cleanly!)
+
+**Simple Meaning:** Instead of writing `case ...: return ...;` ten times, a **`switch` expression** directly produces a value using `=>`.
+
+```dart
+String describeHttpStatus(int code) => switch (code) {
+      200 || 201 => 'Success ($code)',
+      >= 400 && < 500 => 'Client Error ($code)',
+      >= 500 && < 600 => 'Server Error ($code)',
+      _ => 'Other Status ($code)', // Wildcard matches everything else
+    };
+
+void main() {
+  print(describeHttpStatus(201));
+  print(describeHttpStatus(404));
+  print(describeHttpStatus(503));
+}
+```
+
+### Output
+```txt
+Success (201)
+Client Error (404)
+Server Error (503)
+```
+
+### Features Inside `switch` Expressions Unpacked
+
+| Syntax | Meaning | Example |
+| --- | --- | --- |
+| `=>` | Maps matched pattern to result value | `200 => 'OK'` |
+| `\|\|` | Logical OR combining multiple values on one line | `200 \|\| 201` |
+| `>= 400 && < 500` | Relational range pattern | Checks bounds concisely |
+| `when condition` | Extra runtime check on matched item | `_ when isVip => 'Free'` |
+| `_` | Wildcard (replaces `default:`) | Catches remaining values |
+
+## 4.3 Exhaustiveness Check (Why the Compiler Loves `switch`)
+
+When switching over an `enum` or `bool` or `sealed` class, Dart checks **every possible case** at compile time. If you miss one, your code refuses to compile until you handle it!
+
+---
+
+# 5. Loops: Repeating Actions Cleanly
+
+## 5.1 Standard `for` Loop (With Dry-Run Trace!)
+
+**When to use:** When you know **how many times** to repeat, or need the numeric **index** (`0, 1, 2...`).
+
+```dart
+void main() {
+  int total = 0;
+  for (int i = 1; i <= 4; i++) {
+    total += i;
+    print('Step i=$i -> total=$total');
   }
 }
 ```
 
-## 4.2 Dart 3 `switch` Expression (Modern & Concise)
-
-A `switch` **expression** returns a value directly using `=>`, separates cases with `,`, and enforces **exhaustiveness** (the compiler errors if a possible enum/sealed/bool case is missing):
-
-```dart
-String httpStatusMessage(int code) => switch (code) {
-      200 || 201 => 'Success',
-      >= 400 && < 500 => 'Client Error ($code)',
-      >= 500 && < 600 => 'Server Error ($code)',
-      _ => 'Other Status ($code)', // Wildcard catches everything else
-    };
+### Output
+```txt
+Step i=1 -> total=1
+Step i=2 -> total=3
+Step i=3 -> total=6
+Step i=4 -> total=10
 ```
 
-### Notice the Upgrades in `switch` Expressions
-1. **Relational patterns**: `>= 400 && < 500` directly inside cases!
-2. **Logical-OR patterns**: `200 || 201` replaces empty fallthrough lines.
-3. **Wildcard `_`**: Replaces `default:`.
-4. **`when` guard clause**: Adds an arbitrary runtime condition on top of a pattern:
+### Dry-Run Trace Table
 
-```dart
-String shippingFee(int total, {required bool isVip}) => switch (total) {
-      _ when isVip => 'Free (VIP)',
-      >= 1000 => 'Free (> ₹1000)',
-      _ => '₹60 standard shipping',
-    };
-```
-
----
-
-# 5. Loops in Dart
-
-## 5.1 Standard `for` Loop (Index Needed)
-
-```dart
-for (int i = 0; i < 5; i++) {
-  print('Index: $i');
-}
-```
-
-## 5.2 `for-in` Loop (Iterating Elements Cleanly)
-
-Preferred whenever you don't need the numeric index:
-
-```dart
-const languages = ['Dart', 'Kotlin', 'Swift'];
-for (final lang in languages) {
-  print('Language: $lang');
-}
-```
-
-## 5.3 `while` & `do-while` Loops
-
-| Loop | Condition Checked | Runs At Least Once? | Best Use Case |
+| Iteration | Condition (`i <= 4`) | Body (`total += i`) | Post-Step (`i++`) |
 | --- | --- | --- | --- |
-| `while (cond)` | **Before** each iteration | 0 or more times | Polling until done, token scanning |
-| `do { ... } while (cond);` | **After** each iteration | **At least 1 time** | Interactive retry prompts / menu loops |
+| Start | `i = 1` -> `true` | `total = 0 + 1 = 1` | `i` becomes `2` |
+| #2 | `i = 2` -> `true` | `total = 1 + 2 = 3` | `i` becomes `3` |
+| #3 | `i = 3` -> `true` | `total = 3 + 3 = 6` | `i` becomes `4` |
+| #4 | `i = 4` -> `true` | `total = 6 + 4 = 10` | `i` becomes `5` |
+| Exit | `i = 5` -> `false` | Loop terminates! | — |
+
+## 5.2 `for-in` Loop (Preferred When Index Isn't Needed)
 
 ```dart
-void retryExample() {
+void main() {
+  const skills = ['Dart', 'OOP', 'Streams'];
+  for (final skill in skills) {
+    print('Mastering: $skill');
+  }
+}
+```
+
+### Output
+```txt
+Mastering: Dart
+Mastering: OOP
+Mastering: Streams
+```
+
+## 5.3 `while` vs `do-while`
+
+| Loop | Checks Condition | Minimum Executions | Best Use Case |
+| --- | --- | --- | --- |
+| `while (cond)` | **Before** entering body | **0** (skips if false initially) | Reading unknown queue / countdown |
+| `do { ... } while (cond);` | **After** running body | **1** (always runs at least once!) | Menus, password prompt at least once |
+
+```dart
+void main() {
+  int batteries = 0;
+  while (batteries > 0) {
+    print('Never prints because condition is false at start!');
+  }
+
   int attempt = 0;
   do {
     attempt++;
-    print('Attempt #$attempt');
-  } while (attempt < 2);
+    print('do-while runs attempt #$attempt even if condition ends false!');
+  } while (attempt < 1);
 }
+```
+
+### Output
+```txt
+do-while runs attempt #1 even if condition ends false!
 ```
 
 ---
 
-# 6. `break`, `continue`, and Labeled Loops
+# 6. `continue`, `break`, and Labeled Loops
 
-| Keyword | Behavior |
+| Keyword | Action |
 | --- | --- |
-| `continue` | Skips the rest of the current iteration and jumps to the next iteration |
-| `break` | Exits the innermost loop immediately |
-| `break labelName;` / `continue labelName;` | Breaks or continues an **outer** loop when nested |
+| `continue` | Skips the remaining lines **only for this iteration** and jumps to the next step |
+| `break` | Terminates the **innermost** loop immediately |
+| `break outerLoop;` | Terminates a specific **outer loop** when nested inside loops |
+
+## 6.1 Side-by-Side `continue` vs `break`
 
 ```dart
-void findPairTarget(List<int> nums, int target) {
+void main() {
+  for (int i = 1; i <= 5; i++) {
+    if (i == 2) continue; // Skip printing 2
+    if (i == 4) break;    // Stop completely when reaching 4
+    print('Number: $i');
+  }
+}
+```
+
+### Output
+```txt
+Number: 1
+Number: 3
+```
+
+## 6.2 Labeled Outer Break (`outerLoop:`)
+
+```dart
+void main() {
+  final grid = [
+    [10, 20, 30],
+    [40, 50, 60],
+  ];
+
   outerLoop:
-  for (int i = 0; i < nums.length; i++) {
-    for (int j = i + 1; j < nums.length; j++) {
-      if (nums[i] + nums[j] == target) {
-        print('Found pair: (${nums[i]}, ${nums[j]})');
-        break outerLoop; // Exits BOTH loops cleanly!
+  for (int row = 0; row < grid.length; row++) {
+    for (int col = 0; col < grid[row].length; col++) {
+      if (grid[row][col] == 20) {
+        print('Found 20 at row=$row, col=$col -> exiting BOTH loops!');
+        break outerLoop;
       }
     }
   }
 }
 ```
 
+### Output
+```txt
+Found 20 at row=0, col=1 -> exiting BOTH loops!
+```
+
 ---
 
-# 7. Complete Runnable Example & Explanation
+# 7. Complete Runnable Example & Breakdown
 
 ```dart
 void main() {
@@ -212,42 +375,41 @@ void main() {
       continue;
     }
 
-    final tier = switch (order.total) {
-      >= 2000 => 'Priority Express',
-      >= 1000 => 'Standard Free',
-      _ => 'Regular Shipping',
+    final shipping = switch (order.total) {
+      >= 2000 => 'Free Priority Express',
+      >= 1000 => 'Free Standard',
+      _ => '₹60 Standard',
     };
-    print('${order.id}: Ready -> $tier');
+    print('${order.id}: Confirmed -> $shipping');
   }
 }
 ```
 
-### Code Breakdown
-
-| Line / Syntax | What It Does |
-| --- | --- |
-| `if (!order.paid) continue;` | Guard clause skipping unpaid records immediately without deep nesting |
-| `switch (order.total) { >= 2000 => ... }` | Evaluates relational bounds cleanly in order top-to-bottom |
-| `for (final order in orders)` | Binds immutable `order` per iteration cleanly |
+### Output
+```txt
+ORD-1: Confirmed -> ₹60 Standard
+ORD-2: Skipped (unpaid)
+ORD-3: Confirmed -> Free Priority Express
+```
 
 ---
 
 # 8. Common Beginner Mistakes
 
-1. **Forgetting `;` after `do { ... } while (cond);`**: Unlike `while`, `do-while` ends with a semicolon.
-2. **Writing `if (count = 5)` instead of `==`**: In Dart assignments are expressions of `int`, which causes an immediate `Conditions must have a static type of 'bool'` compile error—catch it early!
-3. **Writing redundant `default:` in an exhaustive `switch` on an enum**: If all enum values are handled, `default:` / `_` triggers dead-code warnings and prevents compiler alerts if you later add a new enum value.
+1. **Forgetting `;` at the end of `do { ... } while (cond);`**: Unlike `while`, `do-while` requires a semicolon after the closing `)`.
+2. **Adding an unnecessary `default:` / `_` when switching on an `enum`**: If you handle every enum value explicitly, omitting `_` guarantees the compiler will warn you whenever you add a new enum value later!
+3. **Writing infinite `while (true)` loops without a guaranteed `break`**: Always ensure an exit path updates the loop condition or calls `break`.
 
 ---
 
 # 9. Practice Tasks
 
-1. **FizzBuzz**: Loop `1..30`, printing `'FizzBuzz'` for multiples of 15, `'Fizz'` for 3, `'Buzz'` for 5, or the number itself—using a `switch` expression on `(i % 3, i % 5)`.
-2. **Grade Calculator**: Convert numeric scores `0..100` into grades (`A+`, `A`, `B`, `C`, `Fail`) with invalid-range protection using a `switch` expression with relational patterns.
-3. **Prime Finder with Labels**: Print the first 5 prime numbers between `10` and `50`, using `continue outer;` when a divisor is found.
+1. **Pattern FizzBuzz**: Loop `1..15`, using a `switch` expression on `(i % 3 == 0, i % 5 == 0)` to print `Fizz`, `Buzz`, `FizzBuzz`, or the number.
+2. **VIP Shipping Switch**: Write `shippingFee(int amount, {required bool isVip})` using a `when isVip` guard.
+3. **Prime Scanner with `continue outer`**: Print all prime numbers from `2` to `25` using a labeled outer loop.
 
 <details>
-<summary>View Sample Solution (Tasks 1 & 2 — Pattern Switch FizzBuzz & Grade Calculator)</summary>
+<summary>View Sample Solution (Tasks 1 & 2)</summary>
 
 ```dart
 String fizzBuzz(int n) => switch ((n % 3 == 0, n % 5 == 0)) {
@@ -257,20 +419,17 @@ String fizzBuzz(int n) => switch ((n % 3 == 0, n % 5 == 0)) {
       (false, false) => '$n',
     };
 
-String gradeOf(int score) => switch (score) {
-      < 0 || > 100 => 'Invalid Score',
-      >= 90 => 'A+',
-      >= 80 => 'A',
-      >= 70 => 'B',
-      >= 50 => 'C',
-      _ => 'Fail',
+String shippingFee(int amount, {required bool isVip}) => switch (amount) {
+      _ when isVip => 'Free (VIP)',
+      >= 1000 => 'Free (> ₹1000)',
+      _ => '₹60 Standard',
     };
 
 void main() {
   for (int i = 1; i <= 15; i++) {
     print(fizzBuzz(i));
   }
-  print('Score 84 -> ${gradeOf(84)}');
+  print(shippingFee(300, isVip: true));
 }
 ```
 
@@ -281,23 +440,23 @@ void main() {
 # 10. Quick Check & Interview Questions
 
 <details>
-<summary>1. Does Dart's classic switch require break statements after every non-empty case?</summary>
+<summary>1. Why doesn't Dart 3 need break statements inside every non-empty switch case?</summary>
 
-In Dart 3, non-empty `switch` cases do **not** implicitly fall through to the next case, so `break` is no longer needed unless jumping out early inside a block. Empty cases (e.g., `case 'a': case 'b':`) still combine cases intentionally.
+Dart prevents accidental C-style case fallthrough automatically. When the body of a non-empty case finishes, execution leaves the `switch` block cleanly. Only empty cases (`case 'a': case 'b':`) share logic intentionally.
 
 </details>
 
 <details>
 <summary>2. What is the difference between a switch statement and a switch expression?</summary>
 
-A `switch` statement executes statement blocks and doesn't return a value directly (`switch (x) { case 1: ... }`). A `switch` expression evaluates to a value using `=>`, separates arms with commas, and guarantees exhaustiveness at compile time.
+A `switch` statement executes code blocks (`case x: ...`), whereas a `switch` expression returns a value (`=>`), supports comma-separated arms, and enforces compile-time exhaustiveness checking.
 
 </details>
 
 <details>
-<summary>3. When is while preferred over do-while?</summary>
+<summary>3. When is do-while better than while?</summary>
 
-Use `while` when the loop body might need to execute **zero times** (e.g., reading until EOF on an empty queue). Use `do-while` when the body must run **at least once** before testing the exit condition.
+When the loop body must run **at least once** before evaluating whether to repeat (for example, prompting a user for valid input or rolling dice until a `6`).
 
 </details>
 
@@ -306,11 +465,11 @@ Use `while` when the loop body might need to execute **zero times** (e.g., readi
 # 11. Quick Revision & Final Summary
 
 ```txt
-bool only        → if/while never treat numbers or empty strings as true/false
-switch expr      → returns values via =>, supports >=, ||, when, and exhaustiveness
-if-case          → unwraps records/objects cleanly inside an if statement
-for-in vs for    → prefer for-in when index is unneeded
-labeled loops    → break outerLoop / continue outerLoop cleanly exit nested loops
+bool only        → conditions never accept 0/1 or empty strings
+if-case          → check pattern + extract variables in one step
+switch expr      → returns values cleanly using =>, ||, >=, and when guards
+for-in vs for    → use for-in unless index `i` is needed
+continue / break → skip current step vs exit loop (or labeled outer loop)
 ```
 
 ---

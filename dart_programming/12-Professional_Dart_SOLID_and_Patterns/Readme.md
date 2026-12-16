@@ -3,214 +3,305 @@
 ## Topics Covered
 
 ```txt
-Clean Code Principles in Dart (immutability, small single-purpose functions, guard clauses)
-SOLID Principles explained cleanly in idiomatic Dart
-Essential Design Patterns:
-  - Repository Pattern (separating storage/API from domain logic)
-  - Factory & Named Construction Pattern
-  - Strategy Pattern (classes OR clean function typedefs!)
-  - Observer Pattern via Broadcast Streams
-  - Decorator / Adapter Pattern
-  - Dependency Injection vs Singleton anti-patterns
-Layered Pure Dart Project Architecture
-Mini Capstone Design: Modular Task & Expense Engine (`dart_playground`)
-Common mistakes, practice tasks & quick check
+Clean Code Rules in Dart (Before vs After comparisons!)
+All 5 SOLID Principles explained simply with Bad vs Good Dart code:
+  - S: Single Responsibility Principle (SRP)
+  - O: Open/Closed Principle (OCP)
+  - L: Liskov Substitution Principle (LSP)
+  - I: Interface Segregation Principle (ISP)
+  - D: Dependency Inversion Principle (DIP)
+Essential Design Patterns in Dart:
+  - Repository Pattern (hiding DB/API/Files behind clean contracts)
+  - Strategy Pattern (using Dart `typedef` functions instead of boilerplate classes)
+  - Observer Pattern (using Broadcast Streams cleanly)
+  - Decorator Pattern (wrapping extra behavior like Logging without changing core classes)
+  - Singleton Pitfalls vs Constructor Dependency Injection
+Layered Pure Dart Architecture & Walkthrough of `dart_playground/lib/task_engine/`
+Common mistakes, practice tasks, quick check & revision summary
 ```
 
 ---
 
-# 1. Introduction
+# 1. Introduction: Writing Code Humans Love Maintaining
 
-Syntax gets your program compiling; **architecture and design principles** keep it changeable a year later without breaking everything when requirements change. In this final module, you bring together OOP, `sealed` classes, interfaces, Streams, and tests into clean, production-grade Dart design.
+## Simple Meaning
+
+Anyone can write 100 lines that work **today**. Professional Dart engineering is writing clean, modular code so **6 months later** you can add features or swap databases **without breaking existing logic or rewriting tests**.
 
 ---
 
-# 2. Clean Layered Architecture & Dependency Inversion (Visual Diagram)
+# 2. Clean Code Quick Habits (Before vs After)
+
+### Habit 1: Guard Clauses (Avoid Deep Arrow-Head Nesting!)
+
+```dart
+// BAD (Hard to read nested pyramids):
+String processOrderBad(int? qty, bool paid) {
+  if (qty != null) {
+    if (qty > 0) {
+      if (paid) {
+        return 'Shipped $qty item(s)';
+      } else {
+        return 'Unpaid';
+      }
+    } else {
+      return 'Invalid qty';
+    }
+  }
+  return 'Missing qty';
+}
+
+// GOOD (Early-return Guard Clauses -> crystal clear & flat!):
+String processOrderClean(int? qty, bool paid) {
+  if (qty == null) return 'Missing qty';
+  if (qty <= 0) return 'Invalid qty';
+  if (!paid) return 'Unpaid';
+  return 'Shipped $qty item(s)';
+}
+```
+
+### Habit 2: Immutability (`final` + `copyWith`)
+Keep data models immutable (`final String title; final bool done;`) and produce updated copies via `.copyWith(done: true)` so passing models across Streams or Isolates never causes surprise mutations!
+
+---
+
+# 3. Clean Layered Architecture & Dependency Inversion (Diagram)
 
 ```mermaid
 flowchart TB
-    CLI["Presentation / CLI Layer (bin/main.dart)"] -->|"calls"| Service["Application / Use-Case Service (TaskService)"]
-    Service -->|"depends ONLY on interface"| RepoInterface["abstract interface class TaskRepository"]
-    InMem["InMemoryTaskRepository"] -->|"implements"| RepoInterface
-    FileJson["JsonFileTaskRepository"] -->|"implements"| RepoInterface
+    CLI["CLI / UI Entry (bin/main.dart)"] -->|"calls"| Service["TaskService (Business Rules Only)"]
+    Service -->|"depends ONLY on interface"| RepoContract["abstract interface class TaskRepository"]
+    Mem["InMemoryTaskRepository (Tests / Dev)"] -->|"implements"| RepoContract
+    File["JsonFileTaskRepository (Disk Storage)"] -->|"implements"| RepoContract
 ```
 
-Notice the **Dependency Inversion** arrow: `InMemoryTaskRepository` and `JsonFileTaskRepository` depend on the domain interface—`TaskService` **never** knows or cares whether tasks live in RAM, SQLite, JSON files, or PostgreSQL!
+Notice the superpower here: **`TaskService` never mentions files, SQLite, or HTTP!** Swapping storage engines changes zero lines of `TaskService` and zero unit tests.
 
 ---
 
-# 3. The 5 SOLID Principles in Idiomatic Dart
+# 4. All 5 SOLID Principles Unpacked With Examples
 
-## S — Single Responsibility Principle (SRP)
-> *"A class or module should have one clear reason to change."*
+## 4.1 S — Single Responsibility Principle (SRP)
 
-- **Bad**: `InvoiceManager` calculates taxes, prints to console, AND writes SQLite rows.
-- **Good**: `TaxCalculator` computes totals; `InvoicePrinter` formats strings; `InvoiceRepository` handles persistence.
+**Simple Meaning:** One class should own **one clear job**.
+- **Violation:** `InvoiceManager` computes tax, connects to SMTP email, AND writes PDF bytes. Changing email credentials forces touching tax code!
+- **Fix:** Split into `TaxCalculator`, `InvoiceMailer`, and `InvoicePdfWriter`.
 
-## O — Open/Closed Principle (OCP)
-> *"Open for extension, closed for modification."*
+## 4.2 O — Open/Closed Principle (OCP)
 
-Adding a new discount tier shouldn't force rewriting `switch` statements in 6 places—define a strategy interface or function type:
+**Simple Meaning:** Add new variants (like a new discount type) by **adding new classes**, NOT hacking existing `if/else` chains everywhere!
 
 ```dart
 abstract interface class DiscountRule {
-  double apply(double amount);
+  double apply(double total);
 }
 
 class FlatDiscount implements DiscountRule {
   final double off;
   const FlatDiscount(this.off);
   @override
-  double apply(double amount) => (amount - off).clamp(0, amount);
+  double apply(double total) => (total - off).clamp(0, total);
 }
 
 class PercentDiscount implements DiscountRule {
   final double percent;
   const PercentDiscount(this.percent);
   @override
-  double apply(double amount) => amount * (1 - percent / 100);
+  double apply(double total) => total * (1 - percent / 100);
+}
+
+// Adding `FestiveBogoDiscount` later requires ZERO edits to checkoutTotal()!
+double checkoutTotal(double subtotal, DiscountRule rule) => rule.apply(subtotal);
+
+void main() {
+  print('Flat ₹100 off ₹500 -> ₹${checkoutTotal(500, const FlatDiscount(100))}');
+  print('20% off ₹500       -> ₹${checkoutTotal(500, const PercentDiscount(20))}');
 }
 ```
 
-## L — Liskov Substitution Principle (LSP)
-> *"Subtypes must be safely usable wherever the base type is expected."*
+### Output
+```txt
+Flat ₹100 off ₹500 -> ₹400.0
+20% off ₹500       -> ₹400.0
+```
 
-Never override a method just to `throw UnimplementedError()` (e.g., making `ReadOnlyStorage implements Storage` and throwing inside `save()`). Split `Reader` and `Writer` instead!
+## 4.3 L — Liskov Substitution Principle (LSP)
 
-## I — Interface Segregation Principle (ISP)
-> *"Keep interfaces small and role-focused."*
+**Simple Meaning:** If a function asks for a `Storage`, **any subtype you pass must actually work**—never surprise callers by overriding a method just to `throw UnimplementedError()`!
+- **Violation:** Making `ReadOnlyFile implements FileStorage` and crashing on `write()`.
+- **Fix:** Separate `ReadableStorage` and `WritableStorage` cleanly!
+
+## 4.4 I — Interface Segregation Principle (ISP)
+
+**Simple Meaning:** Don't force classes to implement huge 10-method interfaces when they only need 2 methods! Keep contracts small and focused:
 
 ```dart
-abstract interface class ReadableStore<T> {
-  Future<List<T>> loadAll();
+abstract interface class TaskReader {
+  List<String> listAll();
 }
 
-abstract interface class WritableStore<T> {
-  Future<void> save(T item);
+abstract interface class TaskWriter {
+  void save(String title);
 }
 ```
 
-## D — Dependency Inversion Principle (DIP)
-> *"Pass dependencies IN via constructors instead of instantiating concrete implementations inside classes."*
+## 4.5 D — Dependency Inversion Principle (DIP)
+
+**Simple Meaning:** Pass dependencies **INTO** a class via its constructor (`TaskService(TaskRepository repo)`) instead of creating `final repo = SqliteRepo();` hardcoded inside!
 
 ```dart
-class CheckoutService {
-  // Constructor Injection: easy to test with FakePaymentGateway!
-  CheckoutService(this._gateway);
-  final PaymentGateway _gateway;
-
-  Future<bool> pay(double amount) => _gateway.charge(amount);
+abstract interface class Notifier {
+  void notify(String msg);
 }
 
-abstract interface class PaymentGateway {
-  Future<bool> charge(double amount);
+class ConsoleNotifier implements Notifier {
+  @override
+  void notify(String msg) => print('[NOTIFY] $msg');
 }
+
+class OrderProcessor {
+  // Dependency injected via constructor -> trivial to swap FakeNotifier in tests!
+  OrderProcessor(this._notifier);
+  final Notifier _notifier;
+
+  void completeOrder(String id) {
+    _notifier.notify('Order $id confirmed!');
+  }
+}
+
+void main() {
+  OrderProcessor(ConsoleNotifier()).completeOrder('ORD-77');
+}
+```
+
+### Output
+```txt
+[NOTIFY] Order ORD-77 confirmed!
 ```
 
 ---
 
-# 4. Essential Design Patterns in Modern Dart
+# 5. Essential Design Patterns in Idiomatic Dart
 
-## 4.1 Repository Pattern + Observer Pattern (`Stream`)
+## 5.1 Repository + Observer Pattern (Via Broadcast Stream)
 
-Combine a clean storage interface with a `.broadcast()` Stream so listeners stay updated without coupling:
+1. **Repository**: Abstracts *where* items live (`getAll`, `save`).
+2. **Observer**: `watchAll()` returns a `Stream<List<TaskItem>>` so any listener updates automatically whenever data changes!
+
+See the complete implementation inside [`dart_playground/lib/task_engine/`](../dart_playground/lib/task_engine/task_service.dart).
+
+## 5.2 Strategy Pattern (Dart Function Shorthand!)
+
+Whenever a strategy has just one behavior (like sorting tasks differently), Dart lets you pass a **function type** directly instead of creating tiny wrapper classes:
 
 ```dart
-import 'dart:async';
+typedef SortRule<T> = int Function(T a, T b);
 
-class TaskItem {
-  final String id;
-  final String title;
-  final bool done;
+List<T> sortedCopy<T>(List<T> items, SortRule<T> compare) =>
+    [...items]..sort(compare);
 
-  const TaskItem({required this.id, required this.title, this.done = false});
+void main() {
+  final words = ['Flutter', 'AI', 'Dart'];
+  print('By length: ${sortedCopy(words, (a, b) => a.length.compareTo(b.length))}');
+  print('A-Z      : ${sortedCopy(words, (a, b) => a.compareTo(b))}');
+}
+```
 
-  TaskItem copyWith({bool? done}) =>
-      TaskItem(id: id, title: title, done: done ?? this.done);
+### Output
+```txt
+By length: [AI, Dart, Flutter]
+A-Z      : [AI, Dart, Flutter]
+```
+
+## 5.3 Decorator Pattern (Adding Logging Without Touching Core Classes)
+
+Wrap an existing repository in a decorator implementing the **same interface** to add timing, caching, or logging without modifying the original class:
+
+```dart
+abstract interface class KeyValueStore {
+  String? get(String key);
+  void set(String key, String value);
 }
 
-abstract interface class TaskRepository {
-  List<TaskItem> getAll();
-  void save(TaskItem item);
-  Stream<List<TaskItem>> watchAll();
+class MemoryStore implements KeyValueStore {
+  final Map<String, String> _data = {};
+  @override
+  String? get(String key) => _data[key];
+  @override
+  void set(String key, String value) => _data[key] = value;
 }
 
-class InMemoryTaskRepository implements TaskRepository {
-  final Map<String, TaskItem> _store = {};
-  final _changes = StreamController<List<TaskItem>>.broadcast();
+class LoggingStoreDecorator implements KeyValueStore {
+  LoggingStoreDecorator(this._inner);
+  final KeyValueStore _inner;
 
   @override
-  List<TaskItem> getAll() => List.unmodifiable(_store.values);
-
-  @override
-  void save(TaskItem item) {
-    _store[item.id] = item;
-    _changes.add(getAll());
+  String? get(String key) {
+    print('[Log] Reading "$key"');
+    return _inner.get(key);
   }
 
   @override
-  Stream<List<TaskItem>> watchAll() => _changes.stream;
+  void set(String key, String value) {
+    print('[Log] Writing "$key" = "$value"');
+    _inner.set(key, value);
+  }
+}
 
-  Future<void> dispose() => _changes.close();
+void main() {
+  final KeyValueStore store = LoggingStoreDecorator(MemoryStore());
+  store.set('theme', 'dark');
+  print('Value: ${store.get('theme')}');
 }
 ```
 
-## 4.2 Strategy Pattern (Dart Function Shortcut!)
-
-In Java you often need small strategy classes; in Dart, **a function `typedef` often IS the cleanest Strategy pattern**:
-
-```dart
-typedef SortStrategy<T> = int Function(T a, T b);
-
-List<T> sortWith<T>(List<T> items, SortStrategy<T> strategy) =>
-    [...items]..sort(strategy);
+### Output
+```txt
+[Log] Writing "theme" = "dark"
+[Log] Reading "theme"
+Value: dark
 ```
 
-## 4.3 Singleton Pitfalls vs Constructor Injection
+## 5.4 Why Global Singletons Hurt vs Constructor Injection
 
-While Dart supports `static final instance = MyDb._();`, **global singletons hurt testing** because tests cannot swap in fakes cleanly. Prefer **constructor injection** (passing shared instances down from `main()` or a lightweight service locator).
-
----
-
-# 5. Putting It All Together: Capstone Task Engine Architecture
-
-Inside [`dart_playground/lib/task_engine/`](../dart_playground/lib/task_engine/task_service.dart), all 12 modules combine into a testable engine:
-- Immutable models (`TaskItem` + `copyWith`)
-- Exhaustive `sealed class TaskResult<T>`
-- Segregated `TaskRepository` interface + `InMemoryTaskRepository` with broadcast `Stream`
-- Clean `TaskService` business rules verified with `package:test` unit tests!
+Writing `Db.instance.save(...)` everywhere hides dependencies and shares dirty state across unit tests. Passing dependencies through constructors makes every class's requirements **explicit and 100% testable**.
 
 ---
 
 # 6. Common Beginner Mistakes
 
-1. **Over-engineering tiny scripts with 10 interfaces**: Apply SOLID where variation or testability actually exists—don't add an interface for every helper class that never varies.
-2. **Global mutable Singletons (`AppState.instance.user = ...`)**: Creates hidden dependencies that leak state between unit tests.
-3. **Mutating input lists inside services**: Returning `List.unmodifiable(...)` or `[...items]` prevents external callers from corrupting repository internals.
+1. **Over-engineering simple scripts with 8 interfaces**: Apply SOLID where variation, storage swaps, or test isolation genuinely need abstraction—keep simple utilities simple!
+2. **Global mutable Singletons (`Session.current.user = ...`)**: Leaks test state between unit tests and creates hidden coupling.
+3. **Returning mutable internal lists (`return _items;`) from Repositories**: Lets outside code do `repo.getAll().clear()`! Always return `List.unmodifiable(_items)`.
 
 ---
 
 # 7. Practice Tasks
 
-1. **Decorator Pattern**: Wrap `TaskRepository` in a `LoggingTaskRepository` that logs every `save()` call before delegating to the inner repository.
-2. **File-Backed Swap**: Implement a `JsonFileTaskRepository implements TaskRepository` (`dart:io` + `dart:convert`) and swap it into `TaskService` without touching a single line of `TaskService`.
-3. **Strategy Checkout**: Add a `CouponDiscount` rule to `DiscountRule` and unit-test stacking rules cleanly.
+1. **Capstone Extension**: Inside `dart_playground/lib/task_engine/`, add a `deleteTask(String id)` method returning `Result<void>` and write unit tests covering both existing and missing IDs.
+2. **Logging Decorator**: Wrap `InMemoryTaskRepository` with a `LoggingTaskRepository implements TaskRepository` decorator logging every `save()`.
+3. **Stacked Discount**: Compose `List<DiscountRule>` inside `applyAllDiscounts(double price, List<DiscountRule> rules)` using `.fold()`.
 
 <details>
-<summary>View Sample Solution (Task 1 — Logging Decorator on TaskRepository)</summary>
+<summary>View Sample Solution (Tasks 2 & 3)</summary>
 
 ```dart
-class LoggingTaskRepository implements TaskRepository {
-  LoggingTaskRepository(this._inner, this._logger);
+import 'package:dart_playground/dart_playground.dart';
+
+class LoggingTaskRepo implements TaskRepository {
+  LoggingTaskRepo(this._inner, this._log);
   final TaskRepository _inner;
-  final void Function(String msg) _logger;
+  final void Function(String message) _log;
 
   @override
   List<TaskItem> getAll() => _inner.getAll();
 
   @override
+  TaskItem? findById(String id) => _inner.findById(id);
+
+  @override
   void save(TaskItem item) {
-    _logger('Saving task [${item.id}]: ${item.title} (done=${item.done})');
+    _log('Saving [${item.id}]: ${item.title} (done=${item.done})');
     _inner.save(item);
   }
 
@@ -226,23 +317,23 @@ class LoggingTaskRepository implements TaskRepository {
 # 8. Quick Check & Interview Questions
 
 <details>
-<summary>1. How does Dependency Inversion make unit testing effortless?</summary>
+<summary>1. How does Dependency Inversion improve unit testing?</summary>
 
-Because high-level services accept abstractions (`abstract interface class TaskRepository`) via constructor parameters instead of hardcoding SQLite/HTTP clients inside `main` methods, tests pass a fast in-memory Fake repository with zero network or disk setup.
-
-</details>
-
-<details>
-<summary>2. Why prefer copyWith() on immutable models instead of mutable setters?</summary>
-
-Immutable objects guarantee safe sharing across Streams, Isolates, and UI rebuilds—nothing can mutate an object out from under another listener's feet, and value comparisons remain predictable.
+High-level services depend only on `abstract interface` contracts passed via constructors, so production passes `SqliteTaskRepo` while unit tests inject a blazing-fast `InMemoryTaskRepo` Fake in milliseconds.
 
 </details>
 
 <details>
-<summary>3. When is a Dart function typedef better than a 1-method abstract Strategy class?</summary>
+<summary>2. Why return List.unmodifiable(...) from Repository getters?</summary>
 
-When the strategy has only a single behavior (`int Function(Task a, Task b)` comparator or `void Function(String)` logger), a `typedef` avoids boilerplate wrapper classes and supports inline lambdas and tear-offs directly.
+Returning the internal mutable `_list` lets accidental caller mutations (`list.clear()` or `list.sort()`) silently corrupt stored state without triggering repository streams or validation.
+
+</details>
+
+<details>
+<summary>3. When is a Dart function typedef cleaner than a single-method Strategy class?</summary>
+
+Whenever the behavior needs no persistent internal fields—like comparators, validators, or log formatters—a `typedef` lets callers pass compact inline lambdas or method tear-offs directly.
 
 </details>
 
@@ -251,11 +342,11 @@ When the strategy has only a single behavior (`int Function(Task a, Task b)` com
 # 9. Quick Revision & Final Summary
 
 ```txt
-SRP / ISP / DIP → small focused roles + interface contracts + constructor injection
-Repository      → isolates data sources (RAM / File / API) behind clean interfaces
-copyWith()      → safe immutable updates without accidental side effects
-Strategy / Stream → composable behavior via typedefs + reactive Observer notifications
-Congrats!       → Ready to build Dart CLIs, Serverpod backends, & Flutter + AI apps!
+Guard Clauses    → early returns keep code flat and readable
+SOLID in Dart    → small classes + focused interfaces + constructor injection
+Repository       → hides RAM / File / SQLite behind one clean contract
+Strategy / Stream→ flexible function typedefs + reactive Stream observers
+Decorator        → wrap logging/caching around existing interfaces safely
 ```
 
 ---
