@@ -1052,6 +1052,8 @@ flutter:
 
 ## Full Flutter Example
 
+> **Assembly note** — Install cached_network_image and flutter_svg. Verify the asset paths in your own pubspec.yaml.
+
 ```dart
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';

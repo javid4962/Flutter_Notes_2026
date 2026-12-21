@@ -350,6 +350,13 @@ void main() {
 }
 ```
 
+### Output from the worked solution (Dart 3.14.0)
+```txt
+Valid email? true
+first=10, middle=[20, 30, 40], last=50
+10 USD in INR: ₹840.0
+```
+
 </details>
 
 ---

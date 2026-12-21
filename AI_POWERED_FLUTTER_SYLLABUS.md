@@ -1,5 +1,7 @@
 # Course Teaching Syllabus: AI-Powered Mobile Application Development Using Flutter
 
+Use the [eight-level student path](docs/roadmap/README.md) alongside the ten teaching stages below. Demonstrate [integer division](dart_programming/01-Dart_Fundamentals/lessons/09-arithmetic-division-and-modulo.md) before asking learners to explain [cart prices](projects/shopping_cart/README.md).
+
 A complete teaching roadmap for instructors and learners delivering or studying **"AI-powered Mobile Application Development using Flutter"** using the notes in this repository.
 
 ---

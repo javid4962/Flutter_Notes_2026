@@ -880,6 +880,8 @@ Use the current version from pub.dev when creating a new project.
 
 # 17. Setup `ScreenUtilInit`
 
+> **Assembly note** — Install flutter_screenutil and include ScreenUtilHomeScreen in the app.
+
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

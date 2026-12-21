@@ -86,9 +86,12 @@ Future<void> main() async {
     (t) => print('Main Isolate responsive tick #${t.tick}'),
   );
 
-  final total = await Isolate.run(() => countPrimes(20000));
-  ticker.cancel();
-  print('Worker Isolate finished! Primes <= 20,000 = $total');
+  try {
+    final total = await Isolate.run(() => countPrimes(20000));
+    print('Worker Isolate finished! Primes <= 20,000 = $total');
+  } finally {
+    ticker.cancel();
+  }
 }
 ```
 
@@ -99,7 +102,9 @@ Main Isolate responsive tick #2
 Worker Isolate finished! Primes <= 20,000 = 2262
 ```
 
-Notice the Main Isolate kept firing timer ticks smoothly while `countPrimes(20000)` crunched numbers on another CPU core!
+The result is 2,262 primes. You may see zero, one or several ticks. [Timer.periodic](https://api.dart.dev/dart-async/Timer/Timer.periodic.html) depends on scheduling and the calculation may finish before the first tick. A tick demonstrates that the main isolate had an opportunity to handle an event. It cannot identify which CPU core ran the worker.
+
+The finally block cancels the timer even when the worker throws. [Isolate.run](https://api.dart.dev/dart-isolate/Isolate/run.html) can transfer its result without copying it. Captured inputs and results still must be sendable. Keep open files and controllers out of the worker closure.
 
 ---
 
@@ -236,6 +241,11 @@ Future<void> main() async {
   final total = await countItemsInWorker(sample);
   print('Decoded item count in worker Isolate: $total');
 }
+```
+
+### Output from the worked solution (Dart 3.14.0)
+```txt
+Decoded item count in worker Isolate: 5000
 ```
 
 </details>

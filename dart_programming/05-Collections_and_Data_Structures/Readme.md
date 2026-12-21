@@ -323,6 +323,12 @@ void main() {
 }
 ```
 
+### Output from the worked solution (Dart 3.14.0)
+```txt
+{dart: 2, is: 2, neat: 1, and: 1, fast: 1}
+Positive sum: 35
+```
+
 </details>
 
 ---

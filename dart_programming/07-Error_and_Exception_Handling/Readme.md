@@ -141,7 +141,10 @@ void main() {
 }
 ```
 
-### Output
+### Sample stack trace
+
+File paths, line numbers and extra frames depend on the runtime. Check that the first failing function is step3DeepFailure and that the wrapper preserves the origin.
+
 ```txt
 [Log] Saw error inside wrapper
 Caller sees origin:
@@ -304,6 +307,12 @@ void main() {
     Err(:final error) => 'Failed: $error',
   });
 }
+```
+
+### Output from the worked solution (Dart 3.14.0)
+```txt
+Success: {status: 200}
+Failed: Malformed JSON: Unexpected character
 ```
 
 </details>

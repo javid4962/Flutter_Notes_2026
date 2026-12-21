@@ -33,13 +33,14 @@ Demo AI apps are easy to build; **production AI apps** must stay affordable as u
 ## 2.1 Local Response Cache Example (Preventing Duplicate Paid Calls)
 
 ```dart
+// Single-user demonstration for public, non-sensitive topics only.
 class CachedAiRepository {
   final Map<String, String> _memoryCache = {};
 
   Future<String> summarizeTopic(String topic, Future<String> Function(String) callApi) async {
     final key = topic.trim().toLowerCase();
     if (_memoryCache.containsKey(key)) {
-      return _memoryCache[key]!; // $0 instant cache hit
+      return _memoryCache[key]!; // Reuse a completed answer without invoking callApi here.
     }
     final answer = await callApi(topic);
     _memoryCache[key] = answer;
@@ -49,6 +50,12 @@ class CachedAiRepository {
 ```
 
 ---
+
+### Test the cache boundary
+
+Request the same topic twice in sequence with a counting fake. Expect one call after a successful first reply. Now hold the first reply pending and request the same topic again. Both calls can miss because the map stores completed answers only.
+
+Use this example only for public content. A shared cache keyed solely by a topic can expose a previous user’s answer. For personalized content, start with caching disabled. If caching is justified, isolate accounts and permissions, include the model and prompt revision, bound size and lifetime, and invalidate on sign-out. Lowercasing also merges case-sensitive identifiers.
 
 # 3. Privacy, PII Redaction & Prompt Injection Defense
 
@@ -63,6 +70,8 @@ String redactSensitiveInfo(String input) {
       .replaceAll(RegExp(r'[\w.-]+@[\w.-]+\.\w+'), '[EMAIL_REDACTED]');
 }
 ```
+
+**Limit of this exercise.** Try a synthetic number such as `123-456-7890`. The pattern expects ten contiguous digits and leaves this formatted value intact. Avoid sending raw documents when a few approved fields suffice. Treat the output as sensitive even after replacement. Use synthetic test fixtures and exclude request bodies from routine logs.
 
 ## 3.2 Defending Against Prompt Injection
 

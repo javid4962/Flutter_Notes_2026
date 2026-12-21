@@ -361,6 +361,8 @@ If your project uses a different output directory, import from that generated lo
 
 # 13. Configure `MaterialApp`
 
+> **Assembly note** — Configure flutter_localizations, generate l10n/app_localizations.dart and include HomeScreen.
+
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -797,6 +799,8 @@ Use it inside your app state.
 
 # 23. Complete Locale Switching Example
 
+> **Assembly note** — Configure flutter_localizations and generate l10n/app_localizations.dart from the lesson’s ARB files.
+
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -1230,6 +1234,8 @@ DateFormat.EEEE()
 For default `en_US`, date formatting does not require initialization. For other locales, `intl` date formatting data may need initialization using `initializeDateFormatting`. The `DateFormat` docs show importing `package:intl/date_symbol_data_local.dart` and calling `initializeDateFormatting('fr_FR', null)` before using that locale’s date data. ([Dart packages][4])
 
 Example:
+
+> **Assembly note** — Install intl and keep the Flutter widgets import and MyApp declaration.
 
 ```dart
 import 'package:intl/date_symbol_data_local.dart';

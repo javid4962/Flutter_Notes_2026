@@ -20,6 +20,8 @@ In Flutter, everything displayed on the screen is a **widget**.
 
 A simple Flutter app usually starts like this:
 
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
+
 ```dart
 void main() {
   runApp(const MyApp());
@@ -978,6 +980,8 @@ class CartScreen extends StatelessWidget {
 
 ## Step 1
 
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyShoppingApp root widget.
+
 ```dart
 void main() {
   runApp(const MyShoppingApp());
@@ -1168,6 +1172,8 @@ Navigator.pushNamed(context, '/profile');
 Usually, one app should have one main `MaterialApp`.
 
 Good:
+
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
 
 ```dart
 void main() {

@@ -39,6 +39,8 @@ flutterfire configure
 
 Initialize in `main.dart`:
 
+> **Assembly note** — Configure firebase_core and generate firebase_options.dart for your own project. Keep your MyApp declaration.
+
 ```dart
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -158,6 +160,8 @@ Future<void> setupPushNotifications() async {
 ```bash
 flutter pub add supabase_flutter
 ```
+
+> **Assembly note** — Import supabase_flutter and Flutter widgets. Provide your app widget and project-specific public configuration.
 
 ```dart
 Future<void> main() async {

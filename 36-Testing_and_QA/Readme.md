@@ -34,6 +34,8 @@ Automated tests catch regressions before users do and give you confidence to ref
 flutter pub add --dev mocktail
 ```
 
+> **Assembly note** — Test file. Add mocktail as a development dependency before running flutter test.
+
 ```dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -184,6 +186,8 @@ dev_dependencies:
 ```
 
 `integration_test/app_test.dart`:
+
+> **Assembly note** — Integration test. Add integration_test from the Flutter SDK and replace my_app with your package name.
 
 ```dart
 import 'package:flutter_test/flutter_test.dart';
@@ -342,6 +346,8 @@ void main() {
 
 <details>
 <summary>View Sample Solution (Task 1 — mocktail Repository Unit Test)</summary>
+
+> **Assembly note** — Test fragment. Import Dio, mocktail, flutter_test and your ProfileRepository implementation before running.
 
 ```dart
 class MockDio extends Mock implements Dio {}
