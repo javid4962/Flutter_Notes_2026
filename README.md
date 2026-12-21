@@ -1,6 +1,6 @@
 # Flutter Notes 2026 — AI-Powered Mobile Application Development Using Flutter
 
-A structured, beginner-to-production Flutter learning guide covering core Flutter widgets, state management, backend integration, testing, CI/CD, and **AI-powered Mobile Application Development using Flutter** — with detailed explanations and runnable code examples for every concept, topic, and subtopic.
+A structured, beginner-to-production Flutter learning guide covering core Flutter widgets, state management, backend integration, testing, CI/CD, and **AI-powered Mobile Application Development using Flutter** — with lessons, code fragments and runnable workshops.
 
 > **Teaching this as a course?** Start with the [AI-Powered Flutter Course Syllabus & Teaching Guide](AI_POWERED_FLUTTER_SYLLABUS.md).
 >
@@ -12,14 +12,9 @@ A structured, beginner-to-production Flutter learning guide covering core Flutte
 
 ## How to Use These Notes
 
-1. **Follow the modules in order** (`00` → `46`) if you are learning Flutter from scratch, or jump straight to **Part 9 (`41`–`45`)** if you already know Flutter and are focusing on AI mobile app development.
-2. **Every module includes**:
-   - Clear definitions and real-world mental models
-   - Detailed breakdown of **every topic and subtopic** (constructors, properties, callbacks, enums, and edge cases)
-   - Practical, copy-paste-ready Dart/Flutter examples
-   - Common beginner mistakes and how to fix them
-   - Best practices, practice tasks, and quick revision summaries
-3. **Try code snippets locally** inside [`demo_app/lib/main.dart`](demo_app/lib/main.dart) by running `flutter run` inside the `demo_app/` folder.
+1. **New to programming?** Follow the [eight-level roadmap](docs/roadmap/README.md). Start with setup and the dedicated Dart track. Use module 27 for review before building your first widget.
+2. **Learning by doing?** Start with the [division workshop](dart_programming/01-Dart_Fundamentals/lessons/09-arithmetic-division-and-modulo.md), then try the [five demo tabs](demo_app/README.md) or the [seven-way shopping cart comparison](projects/shopping_cart/README.md).
+3. **Using a code block?** Check the assembly note. Some examples show one method, depend on another file or need optional packages. Follow the [verification tracker](PROGRESS.md) for test results and outstanding work.
 
 ---
 

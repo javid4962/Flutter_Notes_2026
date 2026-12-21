@@ -23,31 +23,31 @@ Common mistakes, practice tasks, quick check & revision summary
 
 ## Simple Meaning
 
-**Dart** is a clean, modern, strongly typed programming language developed by Google. You write your logic once in clear, readable code, and Dart compiles it to run natively on **phones, desktops, web browsers, and backend servers**.
+Dart is a programming language. A program is a set of instructions. In a Flutter app, Dart can calculate a price, respond to a tap and describe what to draw. A **type** tells the analyzer what operations a value supports. For example, a string can be trimmed and an integer can be checked for evenness.
 
-```txt
-Dart = Clean Syntax (like Java / C# / TypeScript)
-     + Native Speed (compiles straight to machine code)
-     + Sound Null Safety (catches null crashes BEFORE you run the app)
-```
+### Before your first program
+
+1. Follow [SDK setup](../../01-Flutter_SDK_Setup/Readme.md). Flutter includes Dart.
+2. Open a new terminal and run `dart --version`. If it cannot find Dart, check that the Flutter SDK's bin folder is on PATH and restart the terminal.
+3. Create `hello.dart` in a practice folder, paste the program in section 3, save it and run `dart run hello.dart` from that folder. Change the message and run again.
+
+Sound null safety catches many accidental uses of missing values. You can still trigger a runtime failure by asserting a null value is present or by reading an uninitialized late field.
 
 ## Real-Life Analogy
 
-Imagine translating an instruction manual:
-- Some languages force you to write different manuals for Android phones, iPhones, laptops, and websites.
-- Dart lets you write **one single manual** and uses specialized compilers to publish native editions everywhere—while still giving you a fast instant-preview mode during editing.
+A compiler resembles a translator preparing a manual for different readers. You can share the rules for calculating an order total. Device access still depends on the target platform, just as a translated recipe can call for equipment unavailable in a particular kitchen.
 
 ---
 
 # 2. How Dart Runs Your Code (JIT vs AOT)
 
-Computers do not execute plain English or raw `.dart` text files directly; they understand binary machine code (`0`s and `1`s) or browser code. Dart solves both **fast coding** and **fast production apps** by offering two compilation engines:
+During native development the Dart virtual machine can compile code as it runs. Ahead-of-time compilation prepares native code before launch. Web builds have their own compilation targets. Use Flutter build commands for Flutter apps and Dart commands for standalone programs.
 
 ```mermaid
 flowchart LR
     Src["Your Code (main.dart)"] --> Mode{"Which Mode?"}
-    Mode -->|"Coding / Testing (dart run / Hot Reload)"| JIT["Dart VM + JIT Compiler (Sub-second edits)"]
-    Mode -->|"Mobile / Server Release (dart compile exe)"| AOT["AOT Compiler -> Native Machine Code (ARM64 / x64)"]
+    Mode -->|"Coding / Testing (dart run / Hot Reload)"| JIT["Dart VM + JIT Compiler"]
+    Mode -->|"Native Dart CLI (dart compile exe)"| AOT["AOT Compiler -> Native Machine Code (ARM64 / x64)"]
     Mode -->|"Web Browser (dart compile js / wasm)"| Web["JavaScript / WasmGC Bundle"]
 ```
 
@@ -107,7 +107,7 @@ First argument: Javid
 
 > [!WARNING]
 > **What happens if `main` is missing?**
-> Dart refuses to start the program and reports `NoSuchMethodError` / missing entry point. Every executable script must contain one top-level `main()`.
+> The entry file needs a main function. Library files imported by that program can omit it. Every executable script must contain one top-level `main()`.
 
 ---
 
@@ -232,7 +232,7 @@ Length safely checked: 4
 
 ## Why Do We Need `final` and `const`?
 
-If a variable like `userId` or `taxRate` should never accidentally change halfway through a function, locking it prevents bugs and helps Dart optimize memory.
+If a variable like `userId` or `taxRate` should never accidentally change halfway through a function, a single assignment lets the analyzer catch accidental reassignment.
 
 | Keyword | Can Reassign? | Known When? | Best Analogy |
 | --- | --- | --- | --- |
@@ -304,7 +304,9 @@ Everything in Dart is an **object** (meaning numbers, text, and booleans even ha
 | `num` | Parent of `int` & `double` | Holds either `10` or `10.5` | Common when parsing JSON numbers |
 | `String` | Text sequences | `'Hi'`, `"Dart"` | `.length`, `.trim()`, `.contains()` |
 | `bool` | Strictly `true` or `false` | `true`, `false` | Used in `if` and `while` |
-| `Runes` | Unicode UTF-32 code points | `'🚀'.runes` | Safe handling of multi-byte emojis |
+| `Runes` | Unicode code points | `'🚀'.runes` | A displayed symbol can contain multiple code points |
+
+A String’s length counts UTF-16 code units. The rocket emoji has two code units and one code point. A flag can contain two code points and still look like one symbol. For limits expressed in user-perceived characters, study [grapheme clusters](https://dart.dev/language/built-in-types#runes-and-grapheme-clusters).
 
 ## 7.1 Strings: Interpolation, Multi-Line & Raw Strings
 
@@ -484,6 +486,8 @@ Nickname: Rookie | Parent check: Meera
 
 # 10. Console Input & Output (`dart:io`)
 
+This terminal example uses dart:io. Use a text field in a Flutter screen. Browser code cannot import dart:io.
+
 Use `stdout.write()` when you want the prompt and user's typing on the **same line**:
 
 ```dart
@@ -492,9 +496,15 @@ import 'dart:io';
 void main() {
   stdout.write('Enter your name: ');
   final String? typed = stdin.readLineSync(); // Returns null if stream hits EOF
-  final String cleanName = (typed ?? '').trim().isEmpty ? 'Learner' : typed!.trim();
+  final trimmed = (typed ?? '').trim();
+  final cleanName = trimmed.isEmpty ? 'Learner' : trimmed;
   print('Welcome to Complete Dart, $cleanName!');
 }
+```
+
+### Output with piped input `  Ada  ` (the terminal does not echo piped input)
+```txt
+Enter your name: Welcome to Complete Dart, Ada!
 ```
 
 ---
@@ -531,7 +541,7 @@ void main() {
 | --- | --- | --- |
 | `var x = 10; x = 'ten';` | `var` permanently locked `x` as `int` | Keep types consistent or use `Object?` |
 | `if (count)` or `if (text)` | Dart conditions require strictly `bool` | Write `if (count > 0)` or `if (text.isNotEmpty)` |
-| `int n = int.parse(raw);` | Crashes with `FormatException` on `'abc'` | Use `int.tryParse(raw) ?? 0` |
+| `int n = int.parse(raw);` | Crashes with `FormatException` on `'abc'` | Check the nullable result of `int.tryParse(raw)`. Default only if zero has the right meaning. |
 | `int half = 10 / 2;` | `/` returns `double` (`5.0`), cannot fit in `int` | Use `10 ~/ 2` for integer division or change type to `double` |
 
 ---
@@ -561,6 +571,12 @@ void main() {
   final int ones = numVal % 10;
   print('Digits of $numVal -> $hundreds, $tens, $ones');
 }
+```
+
+### Output
+```txt
+BMI = 22.37
+Digits of 482 -> 4, 8, 2
 ```
 
 </details>
@@ -599,10 +615,15 @@ main()             → starting door of every Dart program
 var / final / const→ inferred mutable / runtime single-set / compile-time frozen
 Object? over dynamic→ keeps compiler safety while checking runtime types via `is`
 / vs ~/            → double division vs whole-number integer division
-tryParse ?? 0      → safe string-to-number conversion without crashes
+tryParse           → check for null before using the parsed number
 .. (cascade)       → call multiple methods/fields on one object cleanly
 ```
 
 ---
 
 🏠 [Dart Track Index](../README.md) | 📘 [Flutter Curriculum](../../README.md) | [Next: Module 02 - Control Flow & Loops](../02-Control_Flow_and_Loops/Readme.md) ➡️
+
+
+## Official reading
+
+[Dart platforms](https://dart.dev/overview) · [Types](https://dart.dev/language/built-in-types) · [Null safety](https://dart.dev/null-safety/understanding-null-safety) · [Variables](https://dart.dev/language/variables) · [Execution log](../../docs/audit/DART_01_RUNS.md)

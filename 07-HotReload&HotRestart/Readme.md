@@ -305,6 +305,8 @@ build()
 
 Example:
 
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
+
 ```dart
 void main() {
   print('main called');
@@ -767,6 +769,8 @@ Loop debugging
 ## Step 5: Use Flutter Inspector (With Debug Paint & Overflow Debugging)
 
 Flutter Inspector helps inspect the live widget tree and layout constraints. You can also toggle visual helpers directly in Dart code:
+
+> **Assembly note** — Debug entry point. Keep the widgets import for runApp and supply MyApp alongside the rendering import.
 
 ```dart
 import 'package:flutter/rendering.dart';

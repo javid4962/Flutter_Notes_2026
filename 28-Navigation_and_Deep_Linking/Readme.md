@@ -288,6 +288,8 @@ Host `https://shop.example.com/.well-known/assetlinks.json` containing your app'
 
 By default Flutter Web uses hash URLs (`example.com/#/products/42`). To remove `#` and use clean URLs (`example.com/products/42`):
 
+> **Assembly note** — Web entry point. Declare flutter_web_plugins from the Flutter SDK and include the widgets import and MyApp.
+
 ```dart
 import 'package:flutter_web_plugins/url_strategy.dart';
 
@@ -323,7 +325,15 @@ flowchart TD
 
 # 9B. Complete Runnable Example: Protected Checkout Flow
 
-Save and run this standalone `Navigator` + `AuthState` demo to see imperative guards, `pushReplacement`, and `WillPopScope`/`PopScope` result passing without extra setup:
+Run this login gate to see how a pushed route sends a result to its caller. Signing in returns true. Back dismisses the gate without a successful result. The in-memory flag simulates login for this exercise. A real server must authorize access to the product.
+
+**Three separate decisions**
+
+- Use [Navigator.pop](https://api.flutter.dev/flutter/widgets/Navigator/pop.html) to return a value to a waiting route. Here the shop remains on the stack throughout.
+- Use replacement when the previous screen should leave the history. Replacing the shop with the gate would change the return path in this example.
+- Use [PopScope](https://api.flutter.dev/flutter/widgets/PopScope-class.html) when the screen needs to declare whether back navigation is allowed, for example during an unsaved edit. The deprecated WillPopScope does not support Android predictive back.
+
+**Try both paths** from a fresh launch. Cancel the gate and confirm the shop remains visible. Try again and sign in. Back from the product should return to the shop without reopening the gate.
 
 ```dart
 import 'package:flutter/material.dart';
@@ -418,8 +428,8 @@ class ProductDetailPage extends StatelessWidget {
 
 # 10. Common Mistakes & Best Practices
 
-1. **Calling `Navigator.pop()` when `canPop()` is false**: Results in a black screen; check `if (Navigator.canPop(context))` or use `go_router`.
-2. **Using `Navigator.push` on Login**: Always use `pushReplacement` or `go_router` redirect so Back doesn't re-open Login.
+1. **Closing the initial route** can leave the app without the expected screen. Use `Navigator.maybePop(context)` to consult the route’s pop policy and handle an unhandled request at the appropriate level.
+2. **Leaving a standalone login page in history** may reopen it on Back. Replace that page after success or redirect declaratively. A temporary login gate can instead pop a result as above.
 3. **Forgetting `if (!context.mounted) return;` after `await Navigator.push(...)`**: Causes unsafe `BuildContext` usage across async gaps.
 
 ---

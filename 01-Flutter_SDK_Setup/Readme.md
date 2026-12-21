@@ -878,6 +878,8 @@ class MyFirstApp extends StatelessWidget {
 
 ### `main()`
 
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyFirstApp root widget.
+
 ```dart
 void main() {
   runApp(const MyFirstApp());

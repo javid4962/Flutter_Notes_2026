@@ -79,6 +79,8 @@ my_app/
 - **`windows/`, `macos/`, `linux/`**: Native desktop shell runners (`C++`, `Swift`, `GTK/C++`) that host your compiled Flutter engine on desktop platforms.
 - **`test/`**: Holds automated tests run with `flutter test`. Example `test/widget_test.dart`:
 
+> **Assembly note** — Widget test. Replace my_app with the package name in pubspec.yaml and supply MyApp showing Hello Flutter.
+
 ```dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_app/main.dart';
@@ -471,6 +473,8 @@ In Flutter, app execution starts from `main()`.
 
 Example:
 
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
+
 ```dart
 void main() {
   runApp(const MyApp());
@@ -493,6 +497,8 @@ Similarly, before a Flutter app starts, execution enters through `main()`.
 
 ## Example
 
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
+
 ```dart
 import 'package:flutter/material.dart';
 
@@ -502,6 +508,8 @@ void main() {
 ```
 
 Here:
+
+> **Assembly note** — Signature only. Add a function body before running it.
 
 ```dart
 void main()
@@ -516,6 +524,8 @@ This function starts the application.
 ### Async `main()` and `WidgetsFlutterBinding.ensureInitialized()`
 
 When your app needs to initialize plugins (such as `SharedPreferences`, `Firebase.initializeApp()`, or orientation locks) **before** calling `runApp()`, make `main()` `async` and call `WidgetsFlutterBinding.ensureInitialized()` first:
+
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
 
 ```dart
 import 'package:flutter/material.dart';
@@ -544,6 +554,8 @@ Future<void> main() async {
 The official Flutter API describes `runApp()` as a function that inflates the given widget and attaches it to the view. ([Flutter API Docs][3])
 
 Example:
+
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
 
 ```dart
 void main() {
@@ -662,6 +674,8 @@ Container
 ---
 
 ### `main()`
+
+> **Assembly note** — Entry-point fragment. Keep the Flutter widgets or Material import and include the MyApp root widget.
 
 ```dart
 void main() {
@@ -801,6 +815,8 @@ lib/
 ---
 
 ## 9.3 Example: `main.dart`
+
+> **Assembly note** — Multi-file example. Put the root widget MyApp in lib/app.dart beside lib/main.dart.
 
 ```dart
 import 'package:flutter/material.dart';

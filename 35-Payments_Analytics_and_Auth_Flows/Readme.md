@@ -100,6 +100,8 @@ abstract class AnalyticsService {
 
 Capture both Flutter framework errors and uncaught async platform errors at startup:
 
+> **Assembly note** — Import dart:ui for PlatformDispatcher and Flutter widgets for MyApp startup. The commented reporting calls do nothing. Only return true from the error handler after handling the error.
+
 ```dart
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

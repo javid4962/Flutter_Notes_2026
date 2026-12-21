@@ -1,5 +1,7 @@
 # Flutter & AI-Powered Mobile Development — Quick Cheatsheet
 
+[Division](dart_programming/01-Dart_Fundamentals/lessons/09-arithmetic-division-and-modulo.md) — `-10 ~/ 3` yields −3, `-10 % 3` yields 2 and `(-10).remainder(3)` yields −1. For an integer capacity require a positive value before computing full pages.
+
 > One-page pocket reference for Modules `00`–`46` and the [12-Module Complete Dart Track](dart_programming/README.md). Return to the [Curriculum Index](README.md).
 
 ---
@@ -8,7 +10,7 @@
 
 ```dart
 // Variables & Immutability
-final createdAt = DateTime.now();      // runtime constant
+final createdAt = DateTime.now();      // assigned once at runtime
 const kPadding = 16.0;                 // compile-time canonical constant
 String? nickname;                      // nullable
 final display = nickname ?? 'Guest';   // null fallback (avoid !)

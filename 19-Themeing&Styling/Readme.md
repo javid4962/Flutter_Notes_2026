@@ -1480,6 +1480,8 @@ class AppTheme {
 
 # 30. Using the Theme in `main.dart`
 
+> **Assembly note** — Combine the theme file at lib/core/theme/app_theme.dart with the HomeScreen widget.
+
 ```dart
 import 'package:flutter/material.dart';
 

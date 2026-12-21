@@ -79,6 +79,8 @@ Flutter’s `ThemeData` is the main place where app-wide Material styling is con
 
 # 3. Basic Material 3 Setup
 
+> **Assembly note** — Include the HomeScreen widget when assembling the app.
+
 ```dart
 import 'package:flutter/material.dart';
 
@@ -623,6 +625,8 @@ The package documentation shows `flutter pub add dynamic_color` and importing `p
 ---
 
 ## Basic Dynamic Color Example
+
+> **Assembly note** — Add dynamic_color and include DynamicHomeScreen before running.
 
 ```dart
 import 'package:dynamic_color/dynamic_color.dart';
@@ -1362,6 +1366,8 @@ Use selected Cupertino widgets carefully inside MaterialApp when needed.
 ---
 
 # 26. Complete Example: Material 3 + Dynamic Color App
+
+> **Assembly note** — Add dynamic_color to your application before running this demo.
 
 ```dart
 import 'package:dynamic_color/dynamic_color.dart';

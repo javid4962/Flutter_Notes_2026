@@ -238,6 +238,8 @@ class _DesktopDocsViewerState extends State<DesktopDocsViewer> {
 <details>
 <summary>View Sample Solution (Task 2 — Web Clean URLs + Safe Platform Check)</summary>
 
+> **Assembly note** — Add flutter_web_plugins from the Flutter SDK and supply the application root MyApp.
+
 ```dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
