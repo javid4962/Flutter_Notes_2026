@@ -194,7 +194,7 @@ Hyderabad -> 100
 ```
 
 > [!IMPORTANT]
-> **Beginner Myth Busted:** Unlike JavaScript's old `var`, Dart's `var` is **100% statically typed**. Once `var x = 'hi';` runs, `x` stays a `String` forever.
+> With `var city = 'Paris';`, Dart infers String from the initializer. Assigning an integer later fails analysis. A declaration like `var value;` without an initializer has type dynamic. See [Dart variables](https://dart.dev/language/variables).
 
 ## 5.3 `dynamic` vs `Object` vs `Object?`
 
@@ -209,6 +209,7 @@ What if a box genuinely needs to hold a `String` first and an `int` later? Dart 
 void main() {
   dynamic looseBox = 'Hello';
   looseBox = 42;
+  print(looseBox);
   // looseBox.toUpperCase(); // Compiles, then CRASHES at runtime! (int has no toUpperCase)
 
   Object? safeBox = 'Dart';
@@ -221,6 +222,7 @@ void main() {
 
 ### Output
 ```txt
+42
 Length safely checked: 4
 ```
 
@@ -237,7 +239,7 @@ If a variable like `userId` or `taxRate` should never accidentally change halfwa
 | **`var` / Type** | **Yes** | Runtime | Pencil notes (can erase & rewrite) |
 | **`final`** | **No** | **Runtime** (first time line runs) | Ink receipt printed at checkout (fixed once created) |
 | **`const`** | **No** | **Compile time** (hardcoded forever) | Engraved metal plaque (fixed before program even starts) |
-| **`late`** | Yes (or 1x if `late final`) | First time read | "Promise box": empty now, filled before use |
+| **`late`** | Yes (or 1x if `late final`) | Lazy with initializer | Without one, assign before reading |
 
 ## 6.1 Side-by-Side Example
 
@@ -248,6 +250,7 @@ void main() {
 
   const double pi = 3.14159;                // Known before running -> valid `const`
 
+  print('Read the clock: ${openedAt.year > 0}, pi: $pi');
   // Memory Canonicalization Proof:
   const listA = [1, 2];
   const listB = [1, 2];
@@ -261,6 +264,7 @@ void main() {
 
 ### Output
 ```txt
+Read the clock: true, pi: 3.14159
 const shares memory? true
 Modified final list: [1, 2, 3]
 ```
@@ -270,21 +274,21 @@ Modified final list: [1, 2, 3]
 
 ## 6.2 Understanding `late`
 
-Use `late` only when a non-nullable variable cannot be given its value at declaration, **but is guaranteed to be assigned before anyone reads it**:
+Without an initializer, assign a value before reading. With an initializer such as `late final String label = buildLabel();`, Dart defers that call until the first read. Use ordinary initialization when possible.
 
 ```dart
 void main() {
-  late String apiKey; // Not ready yet
+  late String course; // Not ready yet
 
   // ... load config ...
-  apiKey = 'key_live_123'; // Assigned before first read
-  print('Using key: $apiKey');
+  course = 'Dart'; // Assigned before first read
+  print('Course: $course');
 }
 ```
 
 ### Output
 ```txt
-Using key: key_live_123
+Course: Dart
 ```
 
 ---
@@ -372,6 +376,8 @@ age=25 | bad=null | formatted=50.0
 
 ## 9.1 Arithmetic & Truncating Division (`/` vs `~/`)
 
+[Open the division workshop with tested examples and ten exercises](lessons/09-arithmetic-division-and-modulo.md).
+
 Beginners frequently mix up `/` and `~/`:
 
 ```dart
@@ -429,9 +435,9 @@ postfix: val=5, b=6
   - `condA || condB` (OR: stops immediately if `condA` is `true`)
 
 ```dart
-void main() {
-  String? name;
-  // Short-circuit protects us: `name.isNotEmpty` is NEVER evaluated because `name != null` is false!
+void main(List<String> args) {
+  final String? name = args.isEmpty ? null : args.first;
+  // Without arguments, the first condition is false and the second is skipped.
   if (name != null && name.isNotEmpty) {
     print('Hi $name');
   } else {
