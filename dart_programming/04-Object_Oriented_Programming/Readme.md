@@ -449,6 +449,13 @@ void main() {
 }
 ```
 
+### Output from the worked solution (Dart 3.14.0)
+```txt
+Javid earns 4.5%
+Shop business checking (0%)
+Unique ISBN count: 1
+```
+
 </details>
 
 ---

@@ -375,6 +375,12 @@ void main() {
 }
 ```
 
+### Output from the worked solution (Dart 3.14.0)
+```txt
+24
+[4, 7, 2]
+```
+
 </details>
 
 ---

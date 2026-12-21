@@ -122,9 +122,11 @@ An `async` function **ALWAYS wraps its return value inside a `Future`**. If you 
 
 ---
 
-# 4. Sequential vs Parallel `await` (2x Faster Code!)
+# 4. Sequential and concurrent requests
 
-What if you need to load **Profile** (200ms) and **Notifications** (200ms), and neither depends on the other?
+Imagine opening a dashboard. The greeting needs a name, while a badge needs an alert count. Neither request needs the other's result. Each simulated operation below asks for a 100 ms delay. Start both before waiting so their waiting periods can overlap.
+
+If the second call needs an ID from the first, await the first result before starting the second. Running independent asynchronous operations concurrently does not move synchronous CPU work to another isolate.
 
 ```dart
 Future<String> fetchUser() async {
@@ -140,7 +142,7 @@ Future<int> fetchAlerts() async {
 Future<void> main() async {
   final sw = Stopwatch()..start();
 
-  // Dart 3 Record `.wait`: runs BOTH in parallel AND keeps exact static types!
+  // Both calls start before the combined wait. The record preserves both types.
   final (user, alerts) = await (fetchUser(), fetchAlerts()).wait;
 
   sw.stop();
@@ -148,13 +150,17 @@ Future<void> main() async {
 }
 ```
 
-### Output (approx. 100ms instead of 200ms!)
+### Sample output (elapsed time varies)
 ```txt
-Aarav has 4 alerts (finished in ~105ms)
+Aarav has 4 alerts (finished in ~126ms)
 ```
 
 > [!TIP]
-> Prefer `(f1, f2).wait` over `Future.wait([f1, f2])` when Futures return **different types** (`String` and `int`), because `Future.wait` returns `List<Object>` whereas Record `.wait` returns strongly typed `(String, int)`!
+The values Aarav and 4 are fixed. The stopwatch includes scheduling overhead. The observed 126 ms is one run, not a promised speedup.
+
+**Failure exercise.** Replace the return in fetchAlerts with `throw StateError('offline');`. The combined wait finishes after both futures settle. A [ParallelWaitError](https://api.dart.dev/dart-async/FutureRecord2/wait.html) exposes successful values and individual errors by position. Handle the failure before updating a dashboard. A failed request does not automatically cancel its sibling.
+
+Use record wait for a fixed collection of differently typed results. Use Future.wait for a variable number of results sharing a useful element type.
 
 ---
 
@@ -266,7 +272,7 @@ Stream closed!
 # 7. Common Beginner Mistakes
 
 1. **Forgetting `await` on an async call**: Calling `saveUser();` without `await` continues immediately while saving happens unpredictably in the background!
-2. **Awaiting sequential calls inside a `for` loop (`for (var id in ids) await fetch(id);`)**: Turns 10 parallel 200ms requests into a sluggish 2,000ms wait. Use `await Future.wait(ids.map(fetch))`.
+2. **Choosing concurrency blindly** can overload a service. Await dependent operations in order. For independent calls use a bounded batch when the list is large or rate limits apply.
 3. **Forgetting to `.close()` a `StreamController` or `.cancel()` a `StreamSubscription`**: Leaks timers and listeners indefinitely!
 4. **Attaching 2 listeners to a single-subscription stream**: Throws `StateError: Stream has already been listened to`. Use `.asBroadcastStream()` or `StreamController.broadcast()`.
 
@@ -275,7 +281,7 @@ Stream closed!
 # 8. Practice Tasks
 
 1. **Event Loop Quiz**: Predict the exact print order of `sync`, `Future`, and `scheduleMicrotask`, then run to verify.
-2. **Parallel Data Fetch**: Combine 3 independent `Future` functions (`name`, `score`, `badges`) in parallel using Dart 3 `(f1, f2, f3).wait`.
+2. **Concurrent Data Fetch**: Combine 3 independent `Future` functions (`name`, `score`, `badges`) concurrently using Dart 3 `(f1, f2, f3).wait`.
 3. **Filtered Event Ticker**: Create an `async*` stream yielding `1..8`, keep only odd numbers, multiply each by `10`, and consume via `await for`.
 
 <details>
@@ -300,6 +306,15 @@ Future<void> main() async {
     print('Tick: $val'); // 10, 30, 50, 70
   }
 }
+```
+
+### Output from the worked solution (Dart 3.14.0)
+```txt
+Diya -> score=98, badges=5
+Tick: 10
+Tick: 30
+Tick: 50
+Tick: 70
 ```
 
 </details>
@@ -336,7 +351,7 @@ Pick `async*` when values naturally generate from one sequential loop/algorithm 
 ```txt
 Event Loop       → Sync code -> drain Microtask Queue -> pop 1 Event Queue item
 Future<T>        → 1 async result (Uncompleted -> Value or Error)
-(f1, f2).wait    → parallel execution keeping strong tuple types
+(f1, f2).wait    → wait for concurrent work with typed results
 Stream<T>        → 0, 1, or many async values over time
 async* / Controller → yield stream items cleanly; ALWAYS .close() & .cancel()!
 ```

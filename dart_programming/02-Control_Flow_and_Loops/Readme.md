@@ -433,6 +433,26 @@ void main() {
 }
 ```
 
+### Output from the worked solution (Dart 3.14.0)
+```txt
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+Free (VIP)
+```
+
 </details>
 
 ---
