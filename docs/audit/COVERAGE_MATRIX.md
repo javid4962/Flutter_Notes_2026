@@ -1,0 +1,3002 @@
+# Topic map
+
+Original headings outside fenced blocks with source lines.
+
+## [F00 00-Course_Introduction_AI_Mobile_and_Flutter](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/00-Course_Introduction_AI_Mobile_and_Flutter/Readme.md)
+
+- L1 AI-Powered Mobile Application Development Using Flutter
+- L3 Topics Covered
+- L20 1. Introduction to AI-Powered Mobile Application Development Using Flutter
+- L30 Real-World Examples
+- L40 2. Main Objective & 10-Stage Learning Roadmap
+- L42 Main Objective
+- L48 The 10 Learning Stages
+- L65 3. Application & Application Development
+- L67 3.1 What is an Application?
+- L75 3.2 What is Application Development?
+- L83 4. Five Major Ways to Develop Applications
+- L87 4.1 Native Application Development
+- L95 4.2 Cross-Platform Application Development
+- L103 4.3 Web Application Development
+- L112 4.4 Hybrid Application Development
+- L118 4.5 Progressive Web Application (PWA)
+- L129 5. Why Cross-Platform Development & What is a Framework?
+- L133 Key Terms Explained
+- L139 Real-Life Analogy: Constructing a House
+- L143 Question & Answer
+- L150 6. Cross-Platform Application Development Frameworks
+- L154 Popular Frameworks
+- L185 7. Major Differences: Flutter vs React Native vs .NET MAUI
+- L200 Code Comparison: Same "Student Portal" Screen Across All 3 Frameworks
+- L202 1. Flutter (`lib/main.dart`)
+- L264 2. React Native (`App.js`)
+- L332 3. .NET MAUI (`MainPage.xaml` & `MainPage.xaml.cs`)
+- L397 8. How Flutter Actually Works & Flutter Architecture (Visualized)
+- L399 8.1 Why Flutter Renders Differently
+- L413 8.2 Flutter's 3 Architectural Layers
+- L433 8.3 Frame Rendering Pipeline & The 3 Trees
+- L451 9. Programming Fundamentals
+- L453 9.1 What is Programming?
+- L458 9.2 What is a Programming Language?
+- L463 10. Dart Programming Language
+- L470 10.1 Where is Dart Used?
+- L476 10.2 Features of the Dart Programming Language
+- L493 10.3 Why Are These Features Important in Flutter?
+- L502 10.4 Complete Dart Learning Roadmap
+- L521 11. Dart Fundamentals: Your First Dart Program
+- L523 11.1 Introduction to Dart
+- L526 11.2 Dart Program Structure
+- L542 11.3 Understand Each Part
+- L556 11A. Quick Check & Interview Questions
+- L583 11A. Quick Check & Interview Questions
+- L610 12. Next Steps
+
+## [F01 01-Flutter_SDK_Setup](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/01-Flutter_SDK_Setup/Readme.md)
+
+- L1 Flutter Setup
+- L3 Topics: Install Flutter SDK, `flutter doctor`, Device/Emulator Setup, FVM, First Run
+- L5 1. Introduction
+- L23 2. Install Flutter SDK
+- L25 What is Flutter SDK?
+- L43 Windows Installation Steps
+- L45 Step 1: Download Flutter SDK
+- L65 Step 2: Add Flutter to PATH
+- L83 Step 3: Install Android Studio
+- L99 macOS Installation Steps
+- L131 Linux Installation Steps
+- L160 Web & Windows Desktop Setup
+- L167 3. `flutter doctor`
+- L169 What is `flutter doctor`?
+- L195 Example Output
+- L215 Verbose Output (`flutter doctor -v`)
+- L239 Common `flutter doctor` Issues
+- L241 Issue 1: Android licenses not accepted
+- L261 Issue 2: Flutter command not recognized
+- L285 Issue 3: No devices found
+- L305 4. Device / Emulator Setup
+- L319 A. Android Emulator Setup
+- L321 Step 1: Open Android Studio
+- L337 Step 2: Create Virtual Device
+- L353 Step 3: Select Android System Image
+- L361 Step 4: Start Emulator
+- L379 B. Physical Android Device Setup
+- L381 Step 1: Enable Developer Options
+- L391 Step 2: Enable USB Debugging
+- L401 Step 3: Connect Phone Using USB
+- L434 C. Wireless Android Debugging (`adb pair` / `adb connect`)
+- L451 D. iOS Simulator Setup (macOS Only)
+- L474 E. Web & Desktop Targets
+- L486 5. Android Studio / VS Code Setup
+- L488 Android Studio Flutter Plugin
+- L502 VS Code Extensions
+- L519 6. FVM for Version Management
+- L521 What is FVM?
+- L545 Why Use FVM?
+- L559 Install FVM
+- L577 Basic FVM Commands
+- L579 Check FVM version
+- L587 Install a Flutter version
+- L601 Use Flutter version in a project
+- L625 List Available & Installed Versions
+- L635 Run Flutter using FVM
+- L675 FVM Folder Structure & IDE Setup
+- L700 Pointing VS Code & Android Studio to FVM
+- L714 7. First Flutter Run
+- L716 Step 1: Create New Flutter Project
+- L730 Step 2: Open Project
+- L738 Step 3: Check Devices
+- L761 Step 4: Run App
+- L787 Step 5: Hot Reload
+- L805 8. First App Folder Structure
+- L821 Important Files
+- L834 9. Simple First App Code
+- L877 Code Explanation
+- L879 `main()`
+- L891 `runApp()`
+- L901 `MaterialApp`
+- L919 `Scaffold`
+- L937 10. Setup Flow Summary
+- L963 11. Important Commands (Explained with Examples)
+- L981 Detailed Command Examples
+- L1044 12. Common Beginner Mistakes
+- L1046 Mistake 1: Installing only Android Studio
+- L1052 Mistake 2: Forgetting PATH
+- L1062 Mistake 3: Not accepting Android licenses
+- L1072 Mistake 4: Using charging-only USB cable
+- L1080 Mistake 5: Running app without device
+- L1096 Mistake 6: Mixing global Flutter and FVM Flutter
+- L1112 13. Classroom Practice Tasks
+- L1114 Task 1
+- L1130 Task 2
+- L1142 Task 3
+- L1152 Task 4
+- L1164 Task 5
+- L1188 14. Final Checklist
+- L1207 15. Simple Teaching Summary
+
+## [F02 02-Project_Anatomy](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/02-Project_Anatomy/Readme.md)
+
+- L1 Flutter Project Basics
+- L3 Topics: Folder Structure, `pubspec.yaml`, `main()`, `runApp()`, `lib/` Organization, Assets & Fonts Declaration
+- L7 1. Introduction
+- L28 2. Flutter Project Folder Structure
+- L59 2.1 Important Folders
+- L74 Detailed Breakdown of Key Folders
+- L96 2.2 Most Important Folder: `lib/`
+- L115 3. Important Project Files
+- L117 3.1 `pubspec.yaml`
+- L137 3.2 `pubspec.lock`
+- L159 3.3 `analysis_options.yaml`
+- L189 3.4 `README.md`, `.gitignore`, and `.metadata`
+- L197 4. Understanding `pubspec.yaml`
+- L229 4.1 `name`
+- L259 4.2 `description`
+- L275 4.3 `publish_to`
+- L291 4.4 `version`
+- L323 4.5 `environment`
+- L334 4.6 `dependencies`
+- L363 Version Constraints & Dependency Sources Explained
+- L384 4.7 `dev_dependencies`
+- L400 4.8 `flutter` Section
+- L428 5. YAML Indentation Rules
+- L450 Important Rules
+- L464 6. `main()` Function
+- L466 What is `main()`?
+- L484 Simple Real-Life Meaning
+- L494 Example
+- L516 Async `main()` and `WidgetsFlutterBinding.ensureInitialized()`
+- L538 7. `runApp()`
+- L540 What is `runApp()`?
+- L564 Simple Meaning
+- L578 Important Point
+- L604 8. Complete First App Example
+- L639 Code Explanation
+- L641 Import Material Package
+- L664 `main()`
+- L676 `MyApp`
+- L688 `build()`
+- L698 `MaterialApp`
+- L718 `Scaffold`
+- L738 9. `lib/` Folder Organization
+- L753 9.1 Beginner-Friendly `lib/` Structure
+- L789 9.2 Folder Meanings
+- L803 9.3 Example: `main.dart`
+- L816 9.4 Example: `app.dart`
+- L838 9.5 Example: `screens/home_screen.dart`
+- L868 9.6 Example: `widgets/custom_button.dart`
+- L895 10. Why Organize `lib/`?
+- L897 Bad Structure
+- L918 Good Structure
+- L943 11. Assets in Flutter
+- L945 What are Assets?
+- L974 11.1 Asset Folder Example
+- L995 11.2 Declaring Assets in `pubspec.yaml`
+- L997 Single File Declaration
+- L1009 Full Folder Declaration
+- L1025 11.3 Using Image Asset
+- L1057 Loading JSON or Text Assets with `rootBundle`
+- L1073 12. Common Asset Errors
+- L1075 Error 1: Unable to load asset
+- L1093 Correct Example
+- L1121 13. Fonts in Flutter
+- L1123 What are Fonts?
+- L1142 13.1 Font Folder Structure
+- L1154 13.2 Declaring Fonts in `pubspec.yaml`
+- L1172 Font Weights & Styles Reference
+- L1186 13.3 Apply Font to Whole App
+- L1200 13.4 Apply Font to One Text Widget
+- L1215 14. Full Example with Assets and Fonts
+- L1217 Folder Structure
+- L1238 `pubspec.yaml`
+- L1274 `lib/main.dart`
+- L1340 15. Recommended Professional `lib/` Structure for Beginners
+- L1374 Example: `utils/app_images.dart`
+- L1394 Example: `utils/app_colors.dart`
+- L1416 16. Best Practices
+- L1418 For Folder Structure
+- L1442 For `pubspec.yaml`
+- L1462 For Assets
+- L1483 For Fonts
+- L1506 17. Common Beginner Mistakes
+- L1508 Mistake 1: Wrong Asset Path
+- L1530 Mistake 2: Not Running `flutter pub get`
+- L1540 Mistake 3: Wrong YAML Indentation
+- L1560 Mistake 4: Font Family Name Mismatch
+- L1582 Mistake 5: Keeping Everything in `main.dart`
+- L1604 18. Practice Tasks
+- L1606 Task 1: Create Project Structure
+- L1622 Task 2: Add Image Asset
+- L1648 Task 3: Add Custom Font
+- L1677 Task 4: Move Home Screen to Separate File
+- L1691 19. Quick Revision
+- L1706 20. Final Summary
+
+## [F03 03-App_entry&MaterialApp](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/03-App_entry&MaterialApp/Readme.md)
+
+- L1 Lecture Notes: Flutter Basic App Structure Widgets
+- L3 Topics:
+- L17 1. Introduction
+- L56 2. Basic App Structure
+- L99 3. `MaterialApp`
+- L101 What is `MaterialApp`?
+- L121 Simple Meaning
+- L147 Common Properties of `MaterialApp`
+- L163 Examples for Important `MaterialApp` Properties
+- L221 4. `Scaffold`
+- L223 What is `Scaffold`?
+- L243 Simple Meaning
+- L269 Real-Life Example
+- L282 All Major `Scaffold` Slots with Example
+- L319 5. `AppBar`
+- L321 What is `AppBar`?
+- L331 Basic Example
+- L346 Common Properties of `AppBar`
+- L362 Example: `AppBar` with Gradient `flexibleSpace` and `foregroundColor`
+- L383 Example with Icons
+- L415 `AppBar` Layout
+- L435 6. `body`
+- L437 What is `body`?
+- L460 Simple Meaning
+- L469 Body with `Center`
+- L481 Body with `Column`
+- L498 Body with `ListView`
+- L521 7. `title`
+- L534 7.1 `MaterialApp title`
+- L548 7.2 `AppBar title`
+- L562 Difference Between Both
+- L573 Example
+- L598 8. `debugShowCheckedModeBanner`
+- L600 What is `debugShowCheckedModeBanner`?
+- L614 Example
+- L632 Important Point
+- L654 9. `routes`
+- L656 What are Routes?
+- L672 Why Use Routes?
+- L695 Basic Routes Example
+- L712 Full Example with Routes
+- L805 10. `home` vs `routes`
+- L807 Using `home`
+- L821 Using `routes`
+- L836 Important Rule
+- L866 11. Complete Beginner App Example
+- L977 12. Code Flow Explanation
+- L979 Step 1
+- L991 Step 2
+- L1019 Step 3
+- L1032 Step 4
+- L1042 13. Common Mistakes
+- L1044 Mistake 1: Writing `debugShowCheckedModeBanner` inside `Scaffold`
+- L1064 Mistake 2: Missing `home` or `routes`
+- L1096 Mistake 3: Using `home` and `/` Route Together
+- L1113 Mistake 4: AppBar Without Scaffold
+- L1140 Mistake 5: Route Name Spelling Error
+- L1164 14. Best Practices
+- L1166 1. Keep `MaterialApp` only once
+- L1188 2. Use `Scaffold` for each screen
+- L1205 3. Use named routes for multiple screens
+- L1219 4. Hide debug banner during class projects
+- L1229 15. Mini Project: Simple Navigation App
+- L1231 Requirement
+- L1255 Solution
+- L1361 16. Quick Revision Table
+- L1376 17. Practice Tasks
+- L1378 Task 1
+- L1397 Task 2
+- L1407 Task 3
+- L1421 Task 4
+- L1434 Task 5
+- L1447 18. Final Summary
+
+## [F04 04-Widget_Tree_Concept](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/04-Widget_Tree_Concept/Readme.md)
+
+- L1 Lecture Notes: Flutter Widget System
+- L3 Topics Covered
+- L13 1. Introduction
+- L43 2. Everything is a Widget
+- L45 2.1 What is a Widget?
+- L68 2.2 Examples of Widgets
+- L110 2.3 Visible and Invisible Widgets
+- L114 Visible widgets
+- L125 Invisible layout widgets
+- L156 3. Simple Widget Tree Example
+- L188 4. Why Flutter Says “Everything is a Widget”
+- L230 5. Widget Composition
+- L232 5.1 What is Composition?
+- L272 5.2 Real-Life Example
+- L304 6. Composition Over Inheritance
+- L306 6.1 What is Inheritance?
+- L336 6.2 What is Composition Over Inheritance?
+- L356 6.3 Bad Approach: Large Widget
+- L393 6.4 Good Approach: Composition
+- L479 7. Benefits of Composition
+- L492 8. Example: Product Card Using Composition
+- L494 Output idea
+- L505 Code
+- L625 9. Widget Tree, Element Tree, Render Tree
+- L639 10. Widget Tree
+- L641 10.1 What is Widget Tree?
+- L670 10.2 Important Points About Widgets
+- L705 11. Element Tree
+- L707 11.1 What is Element Tree?
+- L722 11.2 Why Do We Need Elements?
+- L749 11.3 Simple Example
+- L773 `Widget.canUpdate` — How Elements Reuse or Replace Nodes
+- L793 Types of Elements and RenderObjectWidgets
+- L804 12. Render Tree
+- L806 12.1 What is Render Tree?
+- L828 12.2 Examples of Render Objects
+- L843 13. Difference Between Widget, Element, and Render Tree
+- L853 Easy Memory Trick
+- L863 14. Simple Comparison Example
+- L873 Widget tree
+- L880 Element tree
+- L887 Render tree
+- L908 15. Important: Not Every Widget Directly Draws UI
+- L930 16. Build and Rebuild Overview
+- L932 16.1 What Happens When UI Changes?
+- L966 17. Full Example: Counter App Flow
+- L1026 What happens when button is clicked?
+- L1048 18. Common Beginner Confusion
+- L1050 Confusion 1: “Does Flutter recreate the whole app?”
+- L1064 Confusion 2: “Is widget the actual thing on screen?”
+- L1077 Confusion 3: “Why is build() called many times?”
+- L1105 19. Best Practices
+- L1107 19.1 Create Small Widgets
+- L1136 19.2 Prefer Composition
+- L1153 19.3 Keep Widgets Reusable
+- L1198 20. Classroom Analogy
+- L1200 Flutter app as a restaurant menu
+- L1218 21. Quick Revision
+- L1242 22. Practice Tasks
+- L1244 Task 1
+- L1259 Task 2
+- L1274 Task 3
+- L1288 Task 4
+- L1302 23. Final Summary
+- L1333 Quick Check & Interview Questions
+
+## [F05 05-StatelessWidget](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/05-StatelessWidget/Readme.md)
+
+- L1 `build()`, Immutability, When to Use, `BuildContext`, Passing Data via Constructor
+- L3 Topics: 
+- L15 1. Introduction
+- L40 2. What is `build()`?
+- L42 Simple Definition
+- L56 Basic Example
+- L79 3. Structure of `build()`
+- L88 Explanation
+- L100 4. `build()` in `StatelessWidget`
+- L128 5. `build()` in `StatefulWidget`
+- L186 6. When is `build()` Called?
+- L202 Important Rule
+- L238 7. What is Immutability?
+- L240 Simple Definition
+- L254 Example
+- L276 8. Why Are Flutter Widgets Immutable?
+- L291 Example
+- L309 9. Mutable State vs Immutable Widget
+- L313 Widget is immutable
+- L337 State is mutable
+- L374 10. When to Use `StatelessWidget`
+- L378 Good examples
+- L421 11. When to Use `StatefulWidget`
+- L425 Good examples
+- L480 12. What is `BuildContext`?
+- L482 Simple Definition
+- L496 Example
+- L513 13. Why Do We Need `BuildContext`?
+- L531 Example 1: Navigation
+- L546 Example 2: Theme (`Theme.of` vs `ColorScheme.of` / `TextTheme.of`)
+- L563 Example 3: Screen Size (`MediaQuery.sizeOf` vs `MediaQuery.of`)
+- L577 Example 4: SnackBar & Dialog
+- L606 14. Common `BuildContext` Mistake
+- L608 Problem
+- L672 15. Passing Data via Constructor
+- L674 Simple Definition
+- L693 16. Why Pass Data via Constructor?
+- L714 17. Example: Passing Data to a Custom Widget
+- L716 Step 1: Create reusable widget
+- L742 Step 2: Use widget and pass data
+- L778 18. Constructor Parameters: Required and Optional
+- L780 Required Constructor Parameters
+- L815 Optional Constructor Parameters
+- L819 Nullable value
+- L846 Default value
+- L889 Passing Callbacks & Child Widgets via Constructor
+- L937 Why `const` Constructors Matter
+- L961 19. Passing Data from One Screen to Another
+- L963 Example: Product List to Product Details
+- L965 Product model
+- L983 Product list screen
+- L1038 Product details screen
+- L1100 20. Complete Example: `build()`, `BuildContext`, Constructor Data
+- L1191 21. Code Explanation
+- L1193 `build()`
+- L1208 Immutability
+- L1222 `BuildContext`
+- L1234 Passing data via constructor
+- L1266 22. When to Use Each Concept
+- L1279 23. Common Beginner Mistakes
+- L1281 Mistake 1: Changing widget variables directly
+- L1322 Mistake 2: Doing API calls inside `build()`
+- L1346 Mistake 3: Forgetting `required`
+- L1386 Mistake 4: Using wrong `BuildContext`
+- L1409 24. Best Practices
+- L1411 1. Keep widget fields `final`
+- L1421 2. Use `const` constructors when possible
+- L1433 3. Keep `build()` clean
+- L1448 4. Split large UI into smaller widgets
+- L1468 5. Use constructor passing for simple parent-to-child data
+- L1483 25. Mini Project: Student Profile App
+- L1485 Requirement
+- L1502 Solution
+- L1602 26. Practice Tasks
+- L1604 Task 1
+- L1616 Task 2
+- L1630 Task 3
+- L1645 Task 4
+- L1657 27. Quick Revision
+- L1681 28. Final Summary
+- L1733 Quick Check & Interview Questions
+
+## [F06 06-StatefulWidgets](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/06-StatefulWidgets/Readme.md)
+
+- L1 StatefulWidget Lifecycle in Flutter
+- L3 Topics Covered
+- L19 1. Introduction
+- L40 2. What is `StatefulWidget`?
+- L42 Simple Definition
+- L65 Basic Syntax
+- L94 3. What is `State`?
+- L96 Simple Definition
+- L126 4. StatefulWidget and State Relationship
+- L157 5. Why StatefulWidget Has Two Classes
+- L203 6. StatefulWidget Lifecycle Overview
+- L233 7. `createState()`
+- L235 What is `createState()`?
+- L256 8. `initState()`
+- L258 What is `initState()`?
+- L270 Syntax
+- L289 When to Use `initState()`
+- L305 Example: API Loading Simulation
+- L345 Important Rule
+- L358 9. `didChangeDependencies()`
+- L360 What is `didChangeDependencies()`?
+- L382 Syntax
+- L395 When to Use `didChangeDependencies()`
+- L411 Example
+- L448 10. `build()`
+- L450 What is `build()`?
+- L478 When is `build()` Called?
+- L514 11. `setState()`
+- L516 What is `setState()`?
+- L530 Syntax
+- L540 Example: Counter
+- L598 Important Rule: Do Not Make `setState()` Async
+- L622 Keep `setState()` Small
+- L650 12. `didUpdateWidget()`
+- L652 What is `didUpdateWidget()`?
+- L664 Syntax
+- L677 When to Use `didUpdateWidget()`
+- L693 Example: Parent Passes Updated Color
+- L738 Example: Updating Local State When Constructor Value Changes
+- L797 13. `dispose()`
+- L799 What is `dispose()`?
+- L811 Syntax
+- L826 When to Use `dispose()`
+- L842 Example: TextEditingController
+- L881 Example: `StreamSubscription` Lifecycle (`initState` + `dispose`)
+- L927 13.5 `deactivate()` and `reassemble()`
+- L929 `deactivate()`
+- L943 `reassemble()`
+- L957 14. `mounted`
+- L959 What is `mounted`?
+- L973 Syntax
+- L985 Why `mounted` is Important
+- L1005 Example
+- L1055 15. Full Lifecycle Example
+- L1147 16. Expected Console Output
+- L1172 17. Lifecycle Method Summary Table
+- L1187 18. Lifecycle Flow Diagram
+- L1225 19. Real-Time Example: Password Visibility Toggle
+- L1292 20. Real-Time Example: Timer
+- L1349 21. Real-Time Example: API Call with `mounted`
+- L1395 22. Common Beginner Mistakes
+- L1397 Mistake 1: Forgetting `super.initState()`
+- L1420 Mistake 2: Calling `setState()` after `dispose()`
+- L1450 Mistake 3: Not Disposing Controllers
+- L1474 Mistake 4: Calling API Directly in `build()`
+- L1498 Mistake 5: Updating Variable Without `setState()`
+- L1522 23. Best Practices
+- L1524 1. Use `StatefulWidget` only when needed
+- L1532 2. Keep `setState()` small
+- L1546 3. Initialize once in `initState()`
+- L1559 4. Clean resources in `dispose()`
+- L1574 5. Use `didUpdateWidget()` for changed constructor values
+- L1580 6. Check `mounted` after async work
+- L1594 24. Practice Task 1: Counter App
+- L1616 25. Practice Task 2: Login Form
+- L1638 26. Practice Task 3: Timer App
+- L1660 27. Practice Task 4: didUpdateWidget Demo
+- L1676 28. Quick Revision
+- L1709 29. Final Summary
+- L1751 Quick Check & Interview Questions
+
+## [F07 07-HotReload&HotRestart](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/07-HotReload&HotRestart/Readme.md)
+
+- L1 Hot Reload, Hot Restart, State Persistence, State Reset, Debugging Workflow
+- L3 Topics :
+- L15 1. Introduction
+- L37 2. What is Hot Reload?
+- L39 Simple Definition
+- L73 Hot Reload Shortcut
+- L97 3. What Hot Reload Preserves
+- L123 Example
+- L153 4. What Hot Reload Does Not Do
+- L166 Example
+- L186 5. When to Use Hot Reload
+- L224 6. What is Hot Restart?
+- L226 Simple Definition
+- L240 Hot Restart Shortcut
+- L258 7. What Hot Restart Resets
+- L293 8. What Hot Restart Runs Again
+- L325 9. Hot Reload vs Hot Restart
+- L340 10. Simple Memory Trick
+- L356 11. Example: Counter App
+- L425 Test 1: Hot Reload
+- L449 Test 2: Hot Restart
+- L471 12. What Persists?
+- L473 During Hot Reload
+- L502 During Hot Restart
+- L524 What Can Persist Even After Hot Restart?
+- L552 13. When State Resets
+- L568 Example: Widget Removed
+- L592 14. When Hot Reload May Not Work Properly
+- L616 15. Hot Reload, Hot Restart, Full Restart
+- L627 16. Practical Rule
+- L653 17. Debugging Workflow in Flutter
+- L675 18. Step-by-Step Debugging Workflow
+- L677 Step 1: Read the Error Carefully
+- L703 Step 2: Reproduce the Problem
+- L720 Step 3: Use `print()` or `debugPrint()`
+- L742 Step 4: Use Breakpoints
+- L767 Step 5: Use Flutter Inspector (With Debug Paint & Overflow Debugging)
+- L793 Step 6: Use DevTools & Build Modes (`kDebugMode`, `kProfileMode`, `kReleaseMode`)
+- L802 Checking Build Mode in Code
+- L821 19. Debugging Workflow Example: Button Not Working
+- L831 Step 1: Check `onPressed`
+- L850 Step 2: Check Function Call
+- L867 Step 3: Check Values
+- L876 Step 4: Check Conditions
+- L887 Step 5: Fix and Test
+- L899 20. Debugging Workflow Example: State Not Updating
+- L933 21. Debugging Workflow Example: API Repeats Again and Again
+- L970 22. Debugging Workflow Example: Hot Reload Not Updating
+- L998 23. Common Commands
+- L1000 Run app
+- L1006 Hot reload from terminal
+- L1012 Hot restart from terminal
+- L1018 Quit running app
+- L1024 Clean build files
+- L1030 Get packages
+- L1036 Run with device ID
+- L1042 Analyze code
+- L1050 24. Complete Demo for Class
+- L1126 25. Classroom Experiment
+- L1128 Experiment 1: Hot Reload
+- L1147 Experiment 2: Hot Restart
+- L1163 26. Best Practices
+- L1165 1. Use hot reload for UI design
+- L1180 2. Use hot restart after initialization changes
+- L1195 3. Stop and rerun for native/config changes
+- L1211 4. Do not trust debug performance
+- L1225 27. Common Beginner Mistakes
+- L1227 Mistake 1: Expecting `initState()` to run after hot reload
+- L1244 Mistake 2: Expecting state to stay after hot restart
+- L1260 Mistake 3: Calling API inside `build()`
+- L1284 Mistake 4: Not checking console logs
+- L1299 Mistake 5: Using hot reload after package/config changes
+- L1314 28. Quick Revision
+- L1345 29. Final Summary
+
+## [F08 08-Keys](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/08-Keys/Readme.md)
+
+- L1 Flutter Keys
+- L3 Topics :
+- L16 1. Introduction
+- L38 2. Why Do We Need Keys?
+- L76 3. Simple Real-Life Analogy
+- L107 4. Types of Keys
+- L131 5. `ValueKey`
+- L133 5.1 What is `ValueKey`?
+- L154 5.2 When to Use `ValueKey`
+- L180 5.3 Example: Product List with `ValueKey`
+- L229 5.4 Best Use Case
+- L239 6. `ObjectKey`
+- L241 6.1 What is `ObjectKey`?
+- L259 6.2 Difference Between `ValueKey` and `ObjectKey`
+- L268 6.3 Example
+- L285 6.4 When to Use `ObjectKey`
+- L317 6.5 Important Warning
+- L342 7. `UniqueKey`
+- L344 7.1 What is `UniqueKey`?
+- L362 7.2 When to Use `UniqueKey`
+- L378 7.3 Example
+- L394 7.4 Important Warning
+- L429 8. `GlobalKey`
+- L431 8.1 What is `GlobalKey`?
+- L443 8.2 When to Use `GlobalKey`
+- L463 8.3 Example: `GlobalKey` with Form
+- L523 Example 2: Accessing Widget Size & Position via `GlobalKey`
+- L539 8.3.5 `PageStorageKey` (Preserving Scroll Position Across Tabs)
+- L555 8.4 Important Warning About `GlobalKey`
+- L580 9. Comparison Table
+- L591 10. When Keys Matter
+- L612 11. When Keys Usually Do Not Matter
+- L638 12. Problem Without Keys in Lists
+- L660 Runnable Demo: Swapping Two Stateful Tiles (Without Keys vs With Keys)
+- L704 13. Correct List Example with `ValueKey`
+- L768 14. Keys in `ReorderableListView`
+- L780 14.1 Basic Reorderable List Example
+- L842 14.2 Better Reorderable List with ID
+- L889 15. Common Mistake in Reorderable UI
+- L891 Mistake: Using Index as Key
+- L931 16. Index Key vs ID Key
+- L943 17. Stateful List Item Example
+- L1004 18. Practical Decision Guide
+- L1006 Use `ValueKey` when:
+- L1026 Use `ObjectKey` when:
+- L1041 Use `UniqueKey` when:
+- L1059 Use `GlobalKey` when:
+- L1077 19. Full Example: Reorderable Todo App
+- L1162 20. Code Explanation
+- L1164 Model
+- L1177 Key
+- L1193 Reorder Logic
+- L1205 21. Common Beginner Mistakes
+- L1207 Mistake 1: Using `UniqueKey` in every list item
+- L1227 Mistake 2: Using index as key in reorderable list
+- L1249 Mistake 3: Using duplicate keys
+- L1269 Mistake 4: Using `GlobalKey` everywhere
+- L1293 22. Best Practices
+- L1295 1. Prefer stable IDs
+- L1305 2. Do not use list index for moving items
+- L1317 3. Use keys only when needed
+- L1333 4. Keep keys stable
+- L1349 5. Use `GlobalKey` carefully
+- L1365 23. Quick Revision
+- L1392 24. Practice Tasks
+- L1394 Task 1
+- L1414 Task 2
+- L1430 Task 3
+- L1448 Task 4
+- L1463 25. Final Summary
+- L1492 Quick Check & Interview Questions
+
+## [F09 09-BasicWidgets](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/09-BasicWidgets/Readme.md)
+
+- L1 Basic Flutter UI Widgets
+- L3 Topics Covered
+- L20 1. Introduction
+- L47 2. `Text` Widget
+- L49 What is `Text`?
+- L55 Basic Example
+- L63 Styled Text Example
+- L78 Important Properties
+- L98 Detailed `TextStyle` & `TextOverflow` Subtopics with Examples
+- L131 Example: Product Price
+- L146 When to Use `Text`
+- L164 3. `RichText` Widget
+- L166 What is `RichText`?
+- L172 Basic Example
+- L205 `Text` vs `RichText`
+- L216 Better Alternative: `Text.rich` (Plus Clickable `TextSpan` & `WidgetSpan`)
+- L237 Clickable `TextSpan` & Inline `WidgetSpan` Example
+- L270 When to Use `RichText`
+- L304 4. `Image` Widget
+- L306 What is `Image`?
+- L312 Types of Images
+- L323 Asset Image Example
+- L343 Network Image Example (With `loadingBuilder` & `errorBuilder`)
+- L367 File & Memory Image Examples (`Image.file` & `Image.memory`)
+- L389 Important Properties
+- L410 Common `BoxFit` Values (With Explanations)
+- L432 When to Use `Image`
+- L447 5. `Icon` Widget
+- L449 What is `Icon`?
+- L455 Basic Example
+- L463 Styled Icon Example
+- L475 Important Properties
+- L486 Example: Rating Icon
+- L500 When to Use `Icon`
+- L516 6. `Container` Widget
+- L518 What is `Container`?
+- L524 Basic Example
+- L536 Container with Child
+- L552 Container with Decoration
+- L579 Important Properties
+- L594 `Container` with Gradient, Border, Constraints & Transform
+- L614 Important Rule
+- L641 When to Use `Container`
+- L659 7. `SizedBox` Widget
+- L661 What is `SizedBox`?
+- L667 Use as Space
+- L683 Use with Child
+- L698 Named Constructors of `SizedBox`
+- L708 `SizedBox` vs `Container`
+- L719 When to Use `SizedBox`
+- L745 8. `Card` Widget
+- L747 What is `Card`?
+- L753 Basic Example
+- L766 Product Card Example
+- L793 Important Properties
+- L804 Material 3 `Card` Variants (`elevated`, `Card.filled`, `Card.outlined`)
+- L818 When to Use `Card`
+- L834 9. `CircleAvatar` Widget
+- L836 What is `CircleAvatar`?
+- L842 Basic Example
+- L852 Initials Example
+- L867 Image Example
+- L878 Important Properties
+- L890 When to Use `CircleAvatar`
+- L905 10. `Divider` Widget
+- L907 What is `Divider`?
+- L913 Basic Example
+- L921 Styled Divider
+- L935 Important Properties
+- L947 When to Use `Divider`
+- L973 `VerticalDivider` (Used Inside `Row`)
+- L990 11. `ListTile` Widget
+- L992 What is `ListTile`?
+- L998 Basic Example
+- L1011 Important Properties
+- L1026 Example: `selected`, `isThreeLine`, `dense`, and `onLongPress`
+- L1045 Clickable ListTile
+- L1060 ListTile in ListView
+- L1083 When to Use `ListTile`
+- L1100 12. Combined Example: Profile Card UI
+- L1204 13. Food Item Card Example
+- L1236 14. Quick Comparison Table
+- L1253 15. Common Beginner Mistakes
+- L1255 Mistake 1: Using `Container` for only spacing
+- L1271 Mistake 2: Forgetting asset declaration
+- L1291 Mistake 3: Text overflow in small width
+- L1311 Mistake 4: Putting too many widgets inside one `Container`
+- L1334 16. Best Practices
+- L1350 17. Practice Tasks
+- L1352 Task 1: Profile UI
+- L1378 Task 2: Food List
+- L1401 Task 3: Offer Text
+- L1419 Task 4: Product Image Card
+- L1442 18. Final Summary
+
+## [F10 10-LayoutWidgets](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/10-LayoutWidgets/Readme.md)
+
+- L1 Flutter Layout Widgets
+- L3 Topics Covered
+- L22 1. Introduction
+- L38 2. `Row`
+- L40 What is `Row`?
+- L52 Basic Example
+- L72 Important Properties
+- L93 All `MainAxisAlignment` & `CrossAxisAlignment` Values Explained
+- L125 Main Axis and Cross Axis in `Row`
+- L146 Common Use Cases
+- L158 3. `Column`
+- L160 What is `Column`?
+- L172 Basic Example
+- L194 Main Axis and Cross Axis in `Column`
+- L216 Common Use Cases
+- L228 4. `Row` vs `Column`
+- L237 5. Common Row/Column Error: Overflow
+- L239 Problem
+- L260 Fix 1: Use `Expanded`
+- L278 Fix 2: Use Scroll View for Vertical Overflow
+- L292 6. `Expanded`
+- L294 What is `Expanded`?
+- L306 Example in `Row`
+- L328 Example with `flex`
+- L355 When to Use `Expanded`
+- L368 7. `Flexible`
+- L370 What is `Flexible`?
+- L382 Example
+- L399 `FlexFit.loose` vs `FlexFit.tight`
+- L421 `Expanded` vs `Flexible`
+- L433 8. `Spacer`
+- L435 What is `Spacer`?
+- L447 Example
+- L467 Spacer with Flex
+- L485 9. `Stack`
+- L487 What is `Stack`?
+- L499 Basic Example
+- L531 Stack Paint Order
+- L545 Important `Stack` Properties (`alignment`, `fit`, `clipBehavior`)
+- L574 When to Use `Stack`
+- L589 10. `Positioned`
+- L591 What is `Positioned`?
+- L603 Example
+- L630 Important Properties
+- L642 `Positioned.fill` and `Positioned.directional`
+- L665 Common Mistake
+- L697 11. `Wrap`
+- L699 What is `Wrap`?
+- L711 Basic Example
+- L736 Important Properties
+- L749 When to Use `Wrap`
+- L764 12. `Flow`
+- L766 What is `Flow`?
+- L778 Basic Concept
+- L793 Simple Flow Example
+- L839 When to Use `Flow`
+- L855 13. `Padding`
+- L857 What is `Padding`?
+- L869 Basic Example
+- L880 Common Padding Types (All `EdgeInsets` Constructors)
+- L892 Example
+- L911 14. `Center`
+- L913 What is `Center`?
+- L925 Example
+- L945 When to Use `Center`
+- L959 15. `Align`
+- L961 What is `Align`?
+- L973 Basic Example
+- L984 Common Alignment Values
+- L998 Custom `Alignment(x, y)` Coordinates, `widthFactor` / `heightFactor`, & `FractionalOffset`
+- L1024 `Center` vs `Align`
+- L1051 16. Combined Example: Product Card Layout
+- L1153 17. Combined Example: Stack Banner
+- L1198 18. Combined Example: Skills Using Wrap
+- L1219 19. Quick Comparison Table
+- L1238 20. Common Beginner Mistakes
+- L1240 Mistake 1: Using `Positioned` outside `Stack`
+- L1270 Mistake 2: Row overflow
+- L1301 Mistake 3: Using `Expanded` outside Row/Column/Flex
+- L1327 Mistake 4: Using `Row` for chips that should wrap
+- L1359 21. Best Practices
+- L1378 22. Practice Tasks
+- L1380 Task 1: Profile Header
+- L1401 Task 2: Product Row
+- L1424 Task 3: Offer Banner
+- L1446 Task 4: Skills Section
+- L1470 Task 5: Spacing Practice
+- L1486 23. Final Summary
+
+## [F11 11-Contraints](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/11-Contraints/Readme.md)
+
+- L1 Flutter Constraints and Sizing Widgets
+- L3 Topics Covered
+- L16 1. Introduction
+- L30 2. “Constraints Go Down, Sizes Go Up”
+- L32 Simple Meaning
+- L72 Real-Life Analogy
+- L96 3. What are Constraints?
+- L113 4. `BoxConstraints`
+- L115 What is `BoxConstraints`?
+- L148 Common Types of Constraints
+- L150 1. Tight Constraints
+- L171 2. Loose Constraints
+- L180 3. Bounded Constraints
+- L188 4. Unbounded Constraints
+- L196 5. Other Useful `BoxConstraints` Constructors
+- L205 5. Why Constraints Matter
+- L224 6. Simple Constraint Example
+- L245 7. `ConstrainedBox`
+- L247 What is `ConstrainedBox`?
+- L261 Basic Example
+- L284 Example: Minimum Button Width
+- L307 Example: Maximum Width Card
+- L339 Important Point
+- L355 8. `ConstrainedBox` Use Cases
+- L369 9. `AspectRatio`
+- L371 What is `AspectRatio`?
+- L385 Basic Syntax
+- L404 Common Aspect Ratios
+- L416 Example: Video Box
+- L438 Example: Product Image
+- L464 When to Use `AspectRatio`
+- L480 10. `IntrinsicHeight`
+- L482 What is `IntrinsicHeight`?
+- L496 Basic Example
+- L525 Practical Example: Vertical Divider in Row
+- L556 Important Performance Warning
+- L566 When to Use `IntrinsicHeight`
+- L588 11. `FractionallySizedBox`
+- L590 What is `FractionallySizedBox`?
+- L604 Basic Example
+- L624 Width and Height Factor
+- L647 Example: Responsive Login Button
+- L669 Example: Bottom Sheet Width
+- L696 Alignment in `FractionallySizedBox`
+- L721 11.5 `UnconstrainedBox`, `LimitedBox`, `OverflowBox`, and `IntrinsicWidth`
+- L723 `UnconstrainedBox`
+- L738 `LimitedBox`
+- L753 `OverflowBox`
+- L769 `IntrinsicWidth`
+- L787 12. `FractionallySizedBox` vs `Expanded`
+- L822 13. Combined Example: Constraint Demo App
+- L935 14. Code Explanation
+- L937 `ConstrainedBox`
+- L952 `AspectRatio`
+- L964 `FractionallySizedBox`
+- L976 `IntrinsicHeight`
+- L988 15. Common Beginner Mistakes
+- L990 Mistake 1: Thinking Child Controls Everything
+- L1021 Mistake 2: Using `IntrinsicHeight` Everywhere
+- L1050 Mistake 3: Using `AspectRatio` Without Bounded Constraints
+- L1072 Mistake 4: Confusing `ConstrainedBox` and `SizedBox`
+- L1105 Mistake 5: Using `FractionallySizedBox` Without Available Parent Size
+- L1127 16. Best Practices
+- L1141 17. Quick Comparison Table
+- L1156 18. Practice Tasks
+- L1158 Task 1: Minimum Button Size
+- L1172 Task 2: Video Card
+- L1186 Task 3: Responsive Login Form
+- L1200 Task 4: Equal Height Row
+- L1212 Task 5: Constraint Experiment
+- L1237 19. Final Summary
+- L1278 Quick Check & Interview Questions
+
+## [F12 12-Lists&Grids](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/12-Lists&Grids/Readme.md)
+
+- L1 Flutter Scrollable Lists and Grids
+- L3 Topics Covered
+- L18 1. Introduction
+- L39 2. `ListView`
+- L41 What is `ListView`?
+- L82 3. Basic `ListView` Example
+- L115 4. `ListView.builder`
+- L117 What is `ListView.builder`?
+- L131 Syntax
+- L151 Example: Food List
+- L187 When to Use `ListView.builder`
+- L213 5. `ListView.separated`
+- L215 What is `ListView.separated`?
+- L229 Syntax
+- L245 Example
+- L288 When to Use `ListView.separated`
+- L305 6. `ListView` vs `ListView.builder` vs `ListView.separated`
+- L316 7. `ListTile`
+- L318 What is `ListTile`?
+- L324 Basic Syntax
+- L340 Important Properties
+- L355 Example: Settings List
+- L381 8. `GridView`
+- L383 What is `GridView`?
+- L408 8.1 `GridView.count`
+- L437 8.2 `GridView.builder`
+- L489 8.3 `GridView.extent` & `SliverGridDelegateWithMaxCrossAxisExtent` (Responsive Grid)
+- L523 9. Grid Important Properties
+- L525 `crossAxisCount`
+- L539 `crossAxisSpacing`
+- L549 `mainAxisSpacing`
+- L559 `childAspectRatio`
+- L575 10. `ListView` vs `GridView`
+- L587 11. Scroll Physics
+- L589 What is Scroll Physics?
+- L603 Common Scroll Physics
+- L614 Example: Bouncing Scroll
+- L632 Example: Clamping Scroll
+- L650 Example: Disable Inner List Scrolling
+- L669 Example: Always Scrollable (`AlwaysScrollableScrollPhysics`)
+- L687 11.5 `ScrollController` (Programmatic Scroll & Infinite Pagination)
+- L746 12. `shrinkWrap`
+- L748 What is `shrinkWrap`?
+- L766 Normal ListView Behavior
+- L787 Problem: ListView Inside Column
+- L809 Fix 1: Use `Expanded`
+- L831 Fix 2: Use `shrinkWrap: true`
+- L852 Important Performance Note
+- L872 13. `itemExtent`
+- L874 What is `itemExtent`?
+- L888 Example
+- L911 Why Use `itemExtent`?
+- L925 When Not to Use `itemExtent`
+- L951 14. `itemExtent` vs `shrinkWrap`
+- L962 15. Complete Example: ListView.builder with `itemExtent`
+- L992 16. Complete Example: Nested List with `shrinkWrap`
+- L1050 17. Complete Example: GridView.builder
+- L1100 18. Common Beginner Mistakes
+- L1102 Mistake 1: Using `Column` for long lists
+- L1129 Mistake 2: Using `ListView` inside `Column` without height
+- L1163 Mistake 3: Using `shrinkWrap: true` for huge lists unnecessarily
+- L1188 Mistake 4: Forgetting `itemCount`
+- L1215 Mistake 5: Using `itemExtent` when item heights differ
+- L1246 19. Best Practices
+- L1263 20. Practice Task 1: Student List
+- L1280 21. Practice Task 2: Settings Screen
+- L1297 22. Practice Task 3: Food Grid
+- L1313 23. Practice Task 4: Nested List
+- L1337 24. Practice Task 5: Item Extent
+- L1351 25. Quick Revision
+- L1381 26. Final Summary
+
+## [F13 13-Scrolling&Slivers](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/13-Scrolling&Slivers/Readme.md)
+
+- L1 Advanced Flutter Scrolling and Slivers
+- L3 Topics Covered
+- L17 1. Introduction
+- L50 2. What is `SingleChildScrollView`?
+- L52 Simple Definition
+- L66 Basic Example
+- L91 3. When to Use `SingleChildScrollView`
+- L139 4. When Not to Use `SingleChildScrollView`
+- L184 5. `SingleChildScrollView` Common Pattern
+- L186 Pattern: Scrollable Form
+- L227 6. What is a Sliver?
+- L229 Simple Definition
+- L243 Normal Widget vs Sliver Widget
+- L255 7. What is `CustomScrollView`?
+- L257 Simple Definition
+- L271 Basic Syntax
+- L314 8. Why Use `CustomScrollView`?
+- L342 9. `SliverAppBar`
+- L344 What is `SliverAppBar`?
+- L358 Basic Example
+- L386 Important Properties of `SliverAppBar`
+- L401 Example: Stretchable `SliverAppBar` with `actions` and `StretchMode`
+- L431 10. `SliverAppBar` with Expanded Header
+- L457 11. `pinned`
+- L459 What is `pinned`?
+- L496 12. `floating`
+- L498 What is `floating`?
+- L533 13. `snap`
+- L535 What is `snap`?
+- L565 14. Pinned vs Floating
+- L576 15. `SliverList`
+- L578 What is `SliverList`?
+- L592 Basic `SliverList` Example
+- L610 `SliverChildBuilderDelegate`
+- L627 Static `SliverList`
+- L645 15.5 `SliverFixedExtentList` & `SliverPadding` & `SliverFillRemaining`
+- L647 `SliverFixedExtentList`
+- L661 `SliverPadding`
+- L677 `SliverFillRemaining`
+- L692 16. `SliverGrid`
+- L694 What is `SliverGrid`?
+- L708 Basic `SliverGrid` Example
+- L733 Important `SliverGrid` Properties
+- L746 17. `SliverToBoxAdapter`
+- L748 What is `SliverToBoxAdapter`?
+- L790 18. Complete Example: SliverAppBar + SliverList
+- L864 19. Code Explanation
+- L866 `CustomScrollView`
+- L878 `SliverAppBar`
+- L891 `SliverList`
+- L903 20. Complete Example: SliverAppBar + SliverGrid + SliverList
+- L1016 21. Pinned Headers
+- L1018 What is a Pinned Header?
+- L1047 22. Floating Headers
+- L1049 What is a Floating Header?
+- L1088 23. Section Headers with `SliverPersistentHeader`
+- L1203 24. `SingleChildScrollView` vs `CustomScrollView`
+- L1216 25. `ListView` vs `SliverList`
+- L1227 26. `GridView` vs `SliverGrid`
+- L1237 27. Common Beginner Mistakes
+- L1239 Mistake 1: Putting Normal Widgets Directly in `slivers`
+- L1265 Mistake 2: Using `SingleChildScrollView` with Huge Lists
+- L1299 Mistake 3: Forgetting `floating: true` with `snap: true`
+- L1320 Mistake 4: Using `SliverAppBar` in `Scaffold.appBar`
+- L1348 28. Best Practices
+- L1365 29. Practice Task 1: Scrollable Form
+- L1389 30. Practice Task 2: Collapsing Product Page
+- L1409 31. Practice Task 3: Dashboard with Grid and List
+- L1431 32. Practice Task 4: Floating Header
+- L1446 33. Practice Task 5: Sticky Section Headers
+- L1468 34. Quick Revision
+- L1498 35. Final Summary
+
+## [F14 14-AppBars&Navigation](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/14-AppBars&Navigation/Readme.md)
+
+- L1 Flutter Navigation & App Structure Widgets
+- L3 Topics :
+- L17 1. Introduction
+- L45 2. `AppBar`
+- L47 What is `AppBar`?
+- L55 Basic Example
+- L70 Common Properties
+- L84 AppBar with Actions
+- L115 3. `BottomNavigationBar`
+- L117 What is `BottomNavigationBar`?
+- L125 Basic Example
+- L182 Important Properties
+- L194 Important Note: `BottomNavigationBarType.fixed` vs `.shifting`
+- L217 When to Use `BottomNavigationBar`
+- L233 4. `NavigationBar` Material 3
+- L235 What is `NavigationBar`?
+- L243 Material 3 Setup
+- L256 Basic Example
+- L312 `BottomNavigationBar` vs `NavigationBar`
+- L324 5. `NavigationRail`
+- L326 What is `NavigationRail`?
+- L334 Basic Example
+- L397 When to Use `NavigationRail`
+- L401 `NavigationRail` Properties: `extended`, `labelType`, `leading`, and `trailing`
+- L440 6. `Drawer`
+- L442 What is `Drawer`?
+- L450 Basic Example
+- L505 Important Properties
+- L517 Opening and Closing Drawer
+- L539 Opening Drawer Programmatically & Material 3 `NavigationDrawer`
+- L564 7. `TabBar`
+- L566 What is `TabBar`?
+- L574 Basic Example with `DefaultTabController`
+- L610 Important Rule
+- L651 Common Properties
+- L664 Scrollable TabBar
+- L684 Explicit `TabController` (Programmatic Tab Switching)
+- L741 8. `FloatingActionButton`
+- L743 What is `FloatingActionButton`?
+- L751 Basic Example
+- L772 FAB with Location
+- L786 Extended FAB
+- L798 When to Use FAB
+- L814 FAB Variants & Docked `BottomAppBar`
+- L847 9. Combined Example: AppBar + Drawer + NavigationBar + FAB
+- L995 10. Combined Example: AppBar + TabBar + FAB
+- L1036 11. Which Navigation Widget Should You Use?
+- L1050 12. Common Beginner Mistakes
+- L1052 Mistake 1: Using too many bottom navigation items
+- L1070 Mistake 2: Forgetting `setState()` for selected index
+- L1092 Mistake 3: Tab count mismatch
+- L1109 Mistake 4: Using FAB for every action
+- L1132 Mistake 5: Using `NavigationRail` on small mobile screens
+- L1143 13. Best Practices
+- L1159 14. Practice Tasks
+- L1161 Task 1: AppBar Practice
+- L1174 Task 2: Bottom Navigation
+- L1188 Task 3: Material 3 NavigationBar
+- L1200 Task 4: Drawer Menu
+- L1214 Task 5: TabBar Screen
+- L1228 Task 6: NavigationRail
+- L1248 15. Quick Revision
+- L1275 16. Final Summary
+
+## [F15 15-Overlays&Feedbacks](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/15-Overlays&Feedbacks/Readme.md)
+
+- L1 Flutter Feedback & Overlay Widgets
+- L3 Topics Covered
+- L17 1. Introduction
+- L48 2. Dialogs and `showDialog()`
+- L50 What is a Dialog?
+- L64 When to Use Dialogs
+- L80 Basic `AlertDialog`
+- L116 Code Explanation
+- L138 Closing a Dialog
+- L159 Dialog Returning Result
+- L207 3. Custom Dialog
+- L259 `SimpleDialog`, `barrierDismissible`, and `AlertDialog.adaptive`
+- L297 4. BottomSheet
+- L299 What is BottomSheet?
+- L313 Types of Bottom Sheets
+- L321 Fixed `Scaffold.bottomSheet` Example
+- L341 5. Modal Bottom Sheet
+- L343 Basic Example
+- L385 Rounded Modal Bottom Sheet
+- L425 Scrollable Bottom Sheet
+- L456 6. Persistent Bottom Sheet
+- L512 7. SnackBar
+- L514 What is SnackBar?
+- L528 Basic SnackBar
+- L545 SnackBar with Action
+- L563 SnackBar with Duration
+- L576 Floating SnackBar
+- L593 Hide Current SnackBar
+- L599 Remove Current SnackBar Immediately
+- L607 8. MaterialBanner
+- L609 What is MaterialBanner?
+- L623 When to Use MaterialBanner
+- L638 Basic MaterialBanner
+- L659 MaterialBanner with Action
+- L686 9. Tooltip
+- L688 What is Tooltip?
+- L702 Basic Tooltip
+- L716 IconButton Tooltip Property
+- L728 Tooltip with Wait Duration
+- L744 When to Use Tooltip
+- L768 9.5 `PopupMenuButton` & `OverlayPortal`
+- L770 `PopupMenuButton` (Contextual Dropdown Menu)
+- L784 `OverlayPortal` (Custom Floating Overlays)
+- L826 10. Toast Alternatives in Flutter
+- L843 11. `fluttertoast` Package
+- L845 What is `fluttertoast`?
+- L851 Add Dependency
+- L871 Basic Toast Example
+- L885 Styled Toast Example
+- L900 When to Use Toast
+- L916 12. SnackBar vs Toast
+- L929 13. Dialog vs BottomSheet vs SnackBar vs Banner
+- L941 14. Complete Demo App
+- L1145 15. Common Beginner Mistakes
+- L1147 Mistake 1: Using Dialog for Small Messages
+- L1165 Mistake 2: Forgetting `Navigator.pop(context)`
+- L1177 Mistake 3: Using Wrong Context
+- L1202 Mistake 4: Showing Too Many SnackBars
+- L1218 Mistake 5: Using Toast for Important Warnings
+- L1239 16. Best Practices
+- L1254 17. Practice Tasks
+- L1256 Task 1: Delete Confirmation Dialog
+- L1270 Task 2: Image Picker Bottom Sheet
+- L1284 Task 3: SnackBar with Undo
+- L1301 Task 4: No Internet Banner
+- L1313 Task 5: Tooltip Practice
+- L1327 18. Quick Revision
+- L1351 19. Final Summary
+
+## [F16 16-Forms&Inputs](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/16-Forms&Inputs/Readme.md)
+
+- L1 Flutter Form & Input Widgets
+- L3 Topics Covered
+- L19 1. Introduction
+- L41 2. `TextField`
+- L43 What is `TextField`?
+- L66 Basic Example
+- L80 Common Properties
+- L95 Example: Email TextField
+- L120 Password TextField
+- L137 3. `TextEditingController`
+- L139 What is `TextEditingController`?
+- L176 Important: Dispose Controller
+- L208 4. `TextFormField`
+- L210 What is `TextFormField`?
+- L224 Basic Example
+- L250 5. `TextField` vs `TextFormField`
+- L270 6. `Form`
+- L272 What is `Form`?
+- L300 7. `GlobalKey<FormState>`
+- L302 What is `GlobalKey<FormState>`?
+- L324 Basic Form Key
+- L356 8. Form Validation
+- L358 What is Validation?
+- L374 Validator Example
+- L393 Email Validation Example
+- L418 Password Validation Example
+- L443 8.5 `AutovalidateMode` (When Validation Runs)
+- L467 9. Complete Login Form Example
+- L599 10. `DropdownButton`
+- L601 What is `DropdownButton`?
+- L615 Basic Dropdown Example
+- L646 Dropdown with List
+- L671 `DropdownButtonFormField`
+- L706 Material 3 `DropdownMenu` (Searchable Dropdown)
+- L727 11. `Checkbox`
+- L729 What is Checkbox?
+- L743 Basic Checkbox Example
+- L760 Checkbox with Text
+- L780 Better: `CheckboxListTile`
+- L796 `tristate` Checkbox (`true`, `false`, `null`)
+- L812 12. `Radio`
+- L814 What is Radio?
+- L828 Basic Radio Example
+- L871 Important Radio Properties
+- L895 13. `Switch`
+- L897 What is Switch?
+- L911 Basic Switch Example
+- L928 Switch with ListTile
+- L945 Checkbox vs Switch
+- L956 14. `Slider`
+- L958 What is Slider?
+- L972 Basic Slider Example
+- L991 Slider with Divisions and Label
+- L1012 `RangeSlider` (Min & Max Range Selection)
+- L1047 When to Use Slider
+- L1064 15. Complete Form Example with All Inputs
+- L1323 16. Input Widgets Comparison
+- L1340 17. Common Beginner Mistakes
+- L1342 Mistake 1: Using `TextField` when validation is needed
+- L1365 Mistake 2: Forgetting `Form` widget
+- L1394 Mistake 3: Forgetting `setState()`
+- L1418 Mistake 4: Dropdown value not matching items
+- L1454 Mistake 5: Not disposing controllers
+- L1476 18. Best Practices
+- L1493 19. Practice Tasks
+- L1495 Task 1: Login Form
+- L1516 Task 2: Registration Form
+- L1531 Task 3: Settings Screen
+- L1544 Task 4: Food Filter UI
+- L1557 20. Quick Revision
+- L1593 21. Final Summary
+- L1650 Quick Check & Interview Questions
+
+## [F17 17-Pickers&Device_inputs](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/17-Pickers&Device_inputs/Readme.md)
+
+- L1 Flutter Advanced Input Handling
+- L3 Topics Covered
+- L16 1. Introduction
+- L37 2. Date Picker
+- L39 What is Date Picker?
+- L53 Basic Date Picker Example
+- L76 Usage with Button
+- L89 Display Selected Date
+- L101 Important Properties
+- L115 Date of Birth Example
+- L147 `showDateRangePicker` & `selectableDayPredicate`
+- L172 3. Time Picker
+- L174 What is Time Picker?
+- L188 Basic Time Picker Example
+- L209 Display Selected Time
+- L223 Time Picker Use Cases
+- L236 4. Date + Time Picker Combined Example
+- L328 5. `file_picker`
+- L330 What is `file_picker`?
+- L344 Add Dependency
+- L366 Pick Single File
+- L388 Pick Specific File Types
+- L406 Pick Multiple Files
+- L424 Common Use Cases
+- L438 6. `image_picker`
+- L440 What is `image_picker`?
+- L452 Add Dependency
+- L474 Pick Image from Gallery
+- L528 Pick Image from Camera
+- L546 Pick Image with Quality and Size
+- L561 Common Use Cases
+- L575 7. `file_picker` vs `image_picker`
+- L594 8. Input Formatters
+- L596 What are Input Formatters?
+- L610 Allow Only Numbers
+- L631 Limit Input Length
+- L647 Allow Only Letters
+- L665 Deny Special Characters
+- L683 Phone Number Field Example
+- L713 Custom `TextInputFormatter` (Example: Auto Uppercase)
+- L737 9. Keyboard Types
+- L739 What is `keyboardType`?
+- L753 Common Keyboard Types
+- L767 Examples for Additional `TextInputType` & `TextInputAction` Values
+- L794 Email Keyboard
+- L808 Number Keyboard
+- L822 Multi-line Keyboard
+- L837 Keyboard Type + Formatter
+- L861 10. Focus Handling
+- L863 What is Focus?
+- L877 `FocusNode`
+- L896 Move Focus to Next Field
+- L925 Hide Keyboard
+- L944 Tap Outside to Hide Keyboard
+- L962 Dispose FocusNodes
+- L977 11. Complete Focus Handling Example
+- L1083 12. Complete Example: Registration Form with Date, File, Image, Formatter, Focus
+- L1351 13. Common Beginner Mistakes
+- L1353 Mistake 1: Not Handling Cancel Result
+- L1376 Mistake 2: Using Only `keyboardType` for Restrictions
+- L1401 Mistake 3: Not Disposing FocusNodes
+- L1423 Mistake 4: Calling `setState()` After Async Without Checking `mounted`
+- L1439 Mistake 5: Forgetting Platform Permissions
+- L1445 14. Best Practices
+- L1464 15. Quick Comparison Table
+- L1480 16. Practice Tasks
+- L1482 Task 1: Date of Birth Picker
+- L1495 Task 2: Appointment Picker
+- L1508 Task 3: Resume Upload
+- L1522 Task 4: Profile Image Picker
+- L1530 Task 5: Phone Number Formatter
+- L1544 Task 6: Focus Flow
+- L1560 17. Final Summary
+
+## [F18 18-Material3&Cupertino](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/18-Material3&Cupertino/Readme.md)
+
+- L1 Material 3, Dynamic Color, and Cupertino Widgets in Flutter
+- L3 Topics Covered
+- L16 1. Introduction
+- L41 2. What is Material 3?
+- L80 3. Basic Material 3 Setup
+- L129 4. `ColorScheme`
+- L131 What is `ColorScheme`?
+- L165 5. `ColorScheme.fromSeed`
+- L167 What is `ColorScheme.fromSeed`?
+- L181 Basic Example
+- L206 Light and Dark Theme Example
+- L243 6. Using ColorScheme Inside UI
+- L303 7. Material 3 Components
+- L305 7.1 `FilledButton`
+- L327 7.2 `OutlinedButton`
+- L340 7.3 `TextButton`
+- L353 7.4 `NavigationBar`
+- L412 7.5 `BottomNavigationBar` vs `NavigationBar`
+- L423 7.6 `SegmentedButton`
+- L483 7.7 `Badge`
+- L508 7.8 `SearchBar`
+- L532 8. Material 3 Theme Customization
+- L534 App-wide Button Theme
+- L555 AppBar Theme
+- L572 Card Theme
+- L591 9. Dynamic Color
+- L593 What is Dynamic Color?
+- L607 Add Package
+- L625 Basic Dynamic Color Example
+- L681 Why Use Fallback Color?
+- L704 10. Dynamic Color + Custom Brand Color
+- L728 11. Complete Material 3 Demo Screen
+- L810 12. CupertinoApp
+- L812 What is `CupertinoApp`?
+- L826 Basic CupertinoApp Example
+- L869 13. Common Cupertino Widgets
+- L890 14. Cupertino Page Scaffold
+- L927 15. Cupertino Button
+- L947 16. Cupertino Text Field
+- L963 17. Cupertino Switch
+- L992 18. Cupertino Alert Dialog
+- L1025 19. Cupertino Date Picker
+- L1073 20. Cupertino Tab App
+- L1135 20.5 More Cupertino Widgets (`CupertinoSlider`, `CupertinoActivityIndicator`, `CupertinoActionSheet`, `CupertinoPicker`)
+- L1187 Built-In `.adaptive` Constructors
+- L1199 21. `MaterialApp` vs `CupertinoApp`
+- L1214 22. Cupertino Theme
+- L1243 23. Mixing Material and Cupertino
+- L1302 24. Platform-Adaptive UI
+- L1350 25. Important Warning About Cupertino on Android
+- L1364 26. Complete Example: Material 3 + Dynamic Color App
+- L1473 27. Complete Example: Pure Cupertino App
+- L1558 28. Common Beginner Mistakes
+- L1560 Mistake 1: Hardcoding Colors Everywhere
+- L1590 Mistake 2: Using Old Color Roles
+- L1612 Mistake 3: Not Providing Dynamic Color Fallback
+- L1633 Mistake 4: Using CupertinoApp for Android-First App Without Reason
+- L1639 Mistake 5: Mixing Material and Cupertino Randomly
+- L1662 29. Best Practices
+- L1679 30. Practice Tasks
+- L1681 Task 1: Material 3 Theme
+- L1697 Task 2: Light and Dark Theme
+- L1710 Task 3: Dynamic Color
+- L1724 Task 4: Cupertino Login Screen
+- L1738 Task 5: Adaptive Button
+- L1751 31. Quick Revision
+- L1781 32. Final Summary
+
+## [F19 19-Themeing&Styling](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/19-Themeing&Styling/Readme.md)
+
+- L1 Flutter Theming System
+- L3 Topics Covered
+- L16 1. Introduction
+- L41 2. Why Do We Need Themes?
+- L98 3. `ThemeData`
+- L100 What is `ThemeData`?
+- L114 Basic Example
+- L144 Common `ThemeData` Properties
+- L173 4. Light Theme
+- L175 What is Light Theme?
+- L202 5. Dark Theme
+- L204 What is Dark Theme?
+- L232 6. Using Light and Dark Theme in `MaterialApp`
+- L244 `themeMode`
+- L267 7. Complete Light/Dark Theme Example
+- L342 8. `ColorScheme`
+- L344 What is `ColorScheme`?
+- L358 Why Not Use Only `primaryColor`?
+- L387 9. Common `ColorScheme` Roles
+- L430 10. `ColorScheme.fromSeed`
+- L432 What is `ColorScheme.fromSeed`?
+- L446 Example
+- L468 Light and Dark from Same Seed
+- L486 11. Important Material 3 Color Role Update
+- L517 12. `TextTheme`
+- L519 What is `TextTheme`?
+- L533 Common TextTheme Roles
+- L553 Practical Showcase: All `TextTheme` Roles Together
+- L569 Granular Theme Lookups (`ColorScheme.of` & `TextTheme.of`)
+- L580 Defining a TextTheme
+- L623 13. Using `TextTheme` in UI
+- L659 14. `copyWith()` in Theme Styling
+- L686 15. Complete ThemeData with ColorScheme and TextTheme
+- L756 16. Component Themes
+- L758 What are Component Themes?
+- L778 AppBar Theme
+- L789 FilledButton Theme
+- L808 InputDecoration Theme
+- L831 Card Theme
+- L845 17. Complete Production-Style ThemeData
+- L903 18. `ThemeExtension`
+- L905 What is `ThemeExtension`?
+- L919 Why Use `ThemeExtension`?
+- L943 19. Example: Custom App Colors with `ThemeExtension`
+- L945 Step 1: Create Extension Class
+- L997 Step 2: Add Extension to ThemeData
+- L1036 Step 3: Use ThemeExtension in UI
+- L1056 20. Why `copyWith()` and `lerp()` Matter
+- L1058 `copyWith()`
+- L1072 `lerp()`
+- L1088 21. Custom Design Tokens
+- L1090 What are Design Tokens?
+- L1134 22. Types of Custom Design Tokens
+- L1136 1. Spacing Tokens
+- L1159 2. Radius Tokens
+- L1182 3. Duration Tokens
+- L1204 4. Icon Size Tokens
+- L1226 23. Static Tokens vs ThemeExtension Tokens
+- L1230 Static Constants
+- L1252 ThemeExtension
+- L1272 24. Design Token Decision Guide
+- L1288 25. Example: Design Token File Structure
+- L1304 26. Example: `app_spacing.dart`
+- L1321 27. Example: `app_radius.dart`
+- L1337 28. Example: `app_colors.dart` with ThemeExtension
+- L1401 29. Example: `app_theme.dart`
+- L1481 30. Using the Theme in `main.dart`
+- L1511 31. Using Custom Design Tokens in UI
+- L1571 32. Local Theme Override
+- L1605 33. Theme Access Shortcuts
+- L1629 34. Common Beginner Mistakes
+- L1631 Mistake 1: Hardcoding Colors Everywhere
+- L1651 Mistake 2: Using Wrong Text Color on Background
+- L1691 Mistake 3: Creating TextStyle Manually Everywhere
+- L1716 Mistake 4: Putting Spacing in ThemeExtension
+- L1732 Mistake 5: Forgetting `lerp()` in ThemeExtension
+- L1761 35. Best Practices
+- L1779 36. Practice Tasks
+- L1781 Task 1: Create Basic Theme
+- L1796 Task 2: Add Light and Dark Theme
+- L1810 Task 3: Add TextTheme
+- L1825 Task 4: Add Component Themes
+- L1838 Task 5: Create ThemeExtension
+- L1853 Task 6: Create Design Tokens
+- L1868 37. Quick Revision
+- L1898 38. Final Summary
+
+## [F20 20-Assets&Media](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/20-Assets&Media/Readme.md)
+
+- L1 Flutter Images, SVG, Fonts, Caching & Asset Resolution
+- L3 Topics Covered
+- L19 1. Introduction
+- L39 2. Image Widget
+- L41 What is `Image`?
+- L55 3. Types of Images in Flutter
+- L71 4. `Image.asset`
+- L73 What is `Image.asset`?
+- L91 Declare Assets in `pubspec.yaml`
+- L108 Basic Example
+- L118 Image with Size
+- L130 Image with `BoxFit`
+- L143 5. Important Image Properties
+- L168 6. `BoxFit`
+- L184 Example: Product Image
+- L202 7. `Image.network`
+- L204 What is `Image.network`?
+- L229 Network Image with Loading UI
+- L254 Network Image with Error UI
+- L278 8. `Image.file`
+- L280 What is `Image.file`?
+- L308 9. `Image.memory`
+- L310 What is `Image.memory`?
+- L324 Memory Optimization (`cacheWidth` / `cacheHeight`) & `precacheImage`
+- L358 10. SVG in Flutter
+- L360 What is SVG?
+- L391 11. `flutter_svg`
+- L393 What is `flutter_svg`?
+- L407 Add Package
+- L426 Import Package
+- L434 Display SVG Asset
+- L464 Display SVG from Network
+- L476 Change SVG Color
+- L494 SVG Button Example
+- L509 12. SVG Best Practices
+- L522 13. Fonts in Flutter
+- L524 What are Custom Fonts?
+- L544 14. Adding Custom Fonts
+- L546 Folder Structure
+- L560 Declare Fonts in `pubspec.yaml`
+- L584 Use Font in Entire App
+- L597 Use Font in One Text
+- L612 Use Font with `TextTheme`
+- L632 15. Font Weight Mapping
+- L662 16. Common Font Mistakes
+- L664 Mistake 1: Wrong indentation
+- L686 Mistake 2: Wrong font path
+- L702 Mistake 3: Using wrong family name
+- L724 17. `cached_network_image`
+- L726 What is `cached_network_image`?
+- L738 Why Use Cached Network Image?
+- L758 Add Package
+- L777 Import
+- L785 Basic Example
+- L795 Cached Image with Placeholder and Error
+- L827 Cached Image in CircleAvatar
+- L842 Product Card with Cached Image
+- L891 18. `Image.network` vs `CachedNetworkImage`
+- L904 19. Asset Variants and Resolution
+- L906 What are Asset Variants?
+- L928 20. Why Do We Need Resolution-Aware Images?
+- L946 21. Asset Variant Folder Structure
+- L982 22. Important Rule for Asset Variants
+- L1006 23. Asset Image vs Resolution Variant
+- L1024 24. Complete Example: Assets, SVG, Font, Cached Image
+- L1026 `pubspec.yaml`
+- L1053 Full Flutter Example
+- L1196 25. Common Beginner Mistakes
+- L1198 Mistake 1: Forgetting asset declaration
+- L1224 Mistake 2: Wrong path
+- L1240 Mistake 3: Wrong YAML indentation
+- L1260 Mistake 4: Trying to load SVG using `Image.asset`
+- L1276 Mistake 5: Using huge images without resizing
+- L1297 Mistake 6: Font family mismatch
+- L1319 Mistake 7: Asset variant file names do not match
+- L1337 26. Best Practices
+- L1358 27. Quick Comparison Table
+- L1375 28. Practice Tasks
+- L1377 Task 1: Local Image Card
+- L1399 Task 2: SVG Icons
+- L1415 Task 3: Custom Font
+- L1429 Task 4: Cached Network Image
+- L1444 Task 5: Resolution Variants
+- L1464 29. Final Summary
+
+## [F21 21-Responsive&AdaptiveUI](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/21-Responsive&AdaptiveUI/Readme.md)
+
+- L1 Responsive & Adaptive Flutter UI
+- L3 Topics Covered
+- L16 1. Introduction
+- L50 2. Responsive vs Adaptive Design
+- L52 Responsive Design
+- L78 Adaptive Design
+- L104 Responsive vs Adaptive Table
+- L115 3. `MediaQuery`
+- L117 What is `MediaQuery`?
+- L131 Common MediaQuery Values
+- L161 4. Old Style vs New Style MediaQuery
+- L192 5. Basic MediaQuery Example
+- L230 6. Responsive Width with MediaQuery
+- L262 7. Responsive Layout with MediaQuery
+- L295 8. `LayoutBuilder`
+- L297 What is `LayoutBuilder`?
+- L311 MediaQuery vs LayoutBuilder
+- L322 Simple LayoutBuilder Example
+- L336 Practical Example: Card Layout Changes
+- L368 9. Full LayoutBuilder Example
+- L438 10. `SafeArea`
+- L440 What is `SafeArea`?
+- L454 Basic SafeArea Example
+- L476 SafeArea with Specific Sides
+- L495 SafeArea Common Use Cases
+- L518 11. `SafeArea` vs `MediaQuery.padding`
+- L547 11.5 `OrientationBuilder`, `FittedBox`, and `MediaQuery.viewInsetsOf` (Keyboard)
+- L549 `OrientationBuilder`
+- L564 `FittedBox`
+- L578 `MediaQuery.viewInsetsOf(context)` (Keyboard Height)
+- L591 12. Breakpoints
+- L593 What are Breakpoints?
+- L615 Common Breakpoint Example
+- L645 13. Breakpoint Helper Class
+- L682 14. Responsive Grid with Breakpoints
+- L735 15. Adaptive Navigation Example
+- L840 16. `flutter_screenutil`
+- L842 What is `flutter_screenutil`?
+- L856 Add Package
+- L881 17. Setup `ScreenUtilInit`
+- L921 18. Using `flutter_screenutil`
+- L967 19. Complete ScreenUtil Example
+- L1026 20. Should You Always Use `flutter_screenutil`?
+- L1065 21. Better Responsive Strategy
+- L1080 22. Responsive Login Page Example
+- L1164 23. Responsive Dashboard Example
+- L1210 24. Orientation Handling
+- L1212 Using MediaQuery Orientation
+- L1226 Better: Use Width Instead of Orientation
+- L1253 25. Common Beginner Mistakes
+- L1255 Mistake 1: Hardcoding fixed width
+- L1285 Mistake 2: Using MediaQuery everywhere
+- L1316 Mistake 3: Ignoring SafeArea
+- L1348 Mistake 4: Thinking ScreenUtil replaces responsive design
+- L1365 Mistake 5: Using one design for all devices
+- L1383 26. Best Practices
+- L1401 27. Practice Tasks
+- L1403 Task 1: MediaQuery Screen Info
+- L1425 Task 2: LayoutBuilder Card
+- L1438 Task 3: SafeArea Screen
+- L1456 Task 4: Responsive Grid
+- L1470 Task 5: Adaptive Navigation
+- L1481 Task 6: ScreenUtil Demo
+- L1499 28. Quick Revision
+- L1526 29. Final Summary
+
+## [F22 22-Animations](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/22-Animations/Readme.md)
+
+- L1 Flutter Animations
+- L3 Topics Covered
+- L21 1. Introduction
+- L41 2. Types of Animations in Flutter
+- L54 3. Implicit Animations
+- L56 What are Implicit Animations?
+- L87 4. `AnimatedContainer`
+- L89 What is `AnimatedContainer`?
+- L114 Basic Example
+- L169 Code Explanation
+- L199 When to Use `AnimatedContainer`
+- L215 5. `AnimatedOpacity`
+- L217 What is `AnimatedOpacity`?
+- L237 Basic Example
+- L296 Important Note
+- L324 6. `AnimatedPositioned`
+- L326 What is `AnimatedPositioned`?
+- L346 Basic Example
+- L403 When to Use `AnimatedPositioned`
+- L418 7. Implicit Animation Comparison
+- L430 Examples of Additional Implicit Animations
+- L480 8. `TweenAnimationBuilder`
+- L482 What is `TweenAnimationBuilder`?
+- L496 Basic Syntax
+- L510 Example: Animated Progress Bar
+- L555 Example: Scale Animation
+- L580 When to Use `TweenAnimationBuilder`
+- L594 9. `Hero` Animation
+- L596 What is `Hero`?
+- L610 Common Use Cases
+- L622 Important Rule
+- L634 Example: Product List to Product Details
+- L636 First Screen
+- L686 Second Screen
+- L732 Hero Common Mistakes
+- L759 10. Explicit Animations
+- L761 What are Explicit Animations?
+- L795 11. `AnimationController`
+- L797 What is `AnimationController`?
+- L811 Important Methods
+- L824 `SingleTickerProviderStateMixin`
+- L843 `TickerProviderStateMixin` & `addStatusListener`
+- L860 12. `Tween`
+- L862 What is `Tween`?
+- L896 13. `CurvedAnimation`
+- L898 What is `CurvedAnimation`?
+- L912 Without Curve
+- L918 With Curve
+- L938 14. AnimationController + Tween + CurvedAnimation Example
+- L1031 Code Explanation
+- L1080 15. Explicit Animation Flow
+- L1105 16. Implicit vs Explicit Animations
+- L1127 17. Multiple Tweens with One Controller
+- L1171 Staggered Animations Using `Interval` & `AnimatedWidget`
+- L1205 18. Lottie
+- L1207 What is Lottie?
+- L1221 When to Use Lottie
+- L1238 Add Package
+- L1255 Add Asset
+- L1275 Basic Lottie Asset Example
+- L1289 Lottie Network Example
+- L1301 Lottie with Controller
+- L1358 19. Rive
+- L1360 What is Rive?
+- L1374 Lottie vs Rive
+- L1387 Add Package
+- L1404 Add Asset
+- L1424 Basic Rive Asset Example
+- L1436 Rive with Animation Name
+- L1447 Rive with State Machine
+- L1501 When to Use Rive
+- L1518 20. Complete Animation Decision Guide
+- L1535 21. Common Beginner Mistakes
+- L1537 Mistake 1: Using `AnimationController` for simple animations
+- L1553 Mistake 2: Forgetting `setState()` in implicit animation
+- L1571 Mistake 3: Forgetting to dispose controller
+- L1593 Mistake 4: Using `AnimatedPositioned` outside `Stack`
+- L1617 Mistake 5: Duplicate Hero tags
+- L1636 Mistake 6: Large Lottie files
+- L1655 Mistake 7: Rive input name mismatch
+- L1667 22. Best Practices
+- L1685 23. Recommended Durations
+- L1699 24. Practice Tasks
+- L1701 Task 1: AnimatedContainer Card
+- L1716 Task 2: AnimatedOpacity Login Error
+- L1729 Task 3: AnimatedPositioned Ball
+- L1741 Task 4: TweenAnimationBuilder Progress
+- L1753 Task 5: Hero Product Image
+- L1766 Task 6: Explicit Animation
+- L1781 Task 7: Lottie Success Animation
+- L1787 Task 8: Rive Button Animation
+- L1793 25. Quick Revision
+- L1829 26. Final Summary
+- L1873 Quick Check & Interview Questions
+
+## [F23 23-CustomPainting](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/23-CustomPainting/Readme.md)
+
+- L1 Custom Painting, Canvas, Paths, ClipPath, and Shaders in Flutter
+- L3 Topics Covered
+- L19 1. Introduction
+- L67 2. Big Picture
+- L95 3. `CustomPaint`
+- L97 What is `CustomPaint`?
+- L118 Important Properties
+- L140 4. `CustomPainter`
+- L142 What is `CustomPainter`?
+- L168 Basic CustomPainter Example
+- L202 5. `Canvas`
+- L204 What is Canvas?
+- L231 Canvas Coordinate System
+- L266 6. `Paint`
+- L268 What is Paint?
+- L301 Fill vs Stroke
+- L303 Fill
+- L317 Stroke
+- L334 7. Drawing Basic Shapes
+- L336 Draw Line
+- L362 Draw Circle
+- L388 Draw Rectangle
+- L413 Draw Rounded Rectangle
+- L440 8. `Path`
+- L442 What is Path?
+- L474 9. Basic Path Example: Triangle
+- L511 10. Curved Path Example: Wave Header
+- L566 Understanding `quadraticBezierTo`
+- L586 11. Gradient Painting
+- L626 12. `shouldRepaint`
+- L628 What is `shouldRepaint`?
+- L651 Example with Changing Color
+- L690 13. CustomPaint with Child
+- L761 14. `ClipPath`
+- L763 What is `ClipPath`?
+- L777 Difference Between CustomPaint and ClipPath
+- L793 15. `CustomClipper`
+- L795 What is `CustomClipper`?
+- L809 16. ClipPath Example: Wave Image
+- L862 17. ClipPath Example: Custom Header
+- L893 18. ClipPath Performance Note
+- L906 Examples of `ClipRect`, `ClipRRect`, and `ClipOval`
+- L923 18.5 Canvas Transforms (`save`, `restore`, `translate`, `rotate`) & `TextPainter`
+- L952 19. CustomPaint vs ClipPath Example
+- L954 CustomPaint Draws Shape
+- L969 ClipPath Clips Widget
+- L986 20. Combining ClipPath and CustomPaint
+- L1027 21. Animated CustomPainter
+- L1101 22. Real-Time Use Cases of CustomPainter
+- L1134 23. Shaders
+- L1136 What is a Shader?
+- L1170 24. Fragment Shaders Awareness
+- L1172 What is a Fragment Shader?
+- L1188 25. Fragment Shader Mental Model
+- L1216 26. Shader Asset Awareness
+- L1245 Example GLSL `.frag` File & Setting Uniforms in Dart
+- L1280 27. Simple Shader Painter Awareness Example
+- L1326 28. When to Use Fragment Shaders
+- L1365 29. Shader vs Gradient
+- L1377 30. Complete Example: Custom Painted Wave Header
+- L1497 31. Complete Example: ClipPath Wave Header
+- L1569 32. CustomPainter vs ClipPath vs Shader
+- L1584 33. Common Beginner Mistakes
+- L1586 Mistake 1: Using CustomPainter for simple UI
+- L1608 Mistake 2: Forgetting `size`
+- L1643 Mistake 3: Wrong `shouldRepaint`
+- L1667 Mistake 4: Confusing drawing and clipping
+- L1684 Mistake 5: Using ClipPath for simple rounded corners
+- L1706 Mistake 6: Complex shaders for simple gradients
+- L1724 34. Performance Best Practices
+- L1753 35. Best Practices
+- L1770 36. Practice Tasks
+- L1772 Task 1: Draw Basic Shapes
+- L1787 Task 2: Draw a Triangle
+- L1801 Task 3: Wave Header
+- L1815 Task 4: ClipPath Banner
+- L1827 Task 5: Circular Progress
+- L1840 Task 6: Ticket Shape
+- L1854 Task 7: Shader Awareness
+- L1874 37. Quick Revision
+- L1907 38. Final Summary
+
+## [F24 24-Guestures&Interactivity](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/24-Guestures&Interactivity/Readme.md)
+
+- L1 Flutter User Interaction Widgets
+- L3 Topics Covered
+- L17 1. Introduction
+- L50 2. GestureDetector
+- L52 What is `GestureDetector`?
+- L66 Basic Example
+- L88 Common GestureDetector Callbacks
+- L104 Example: Tap, Double Tap, Long Press
+- L132 Example: Drag a Box Manually
+- L182 When to Use GestureDetector
+- L205 3. InkWell
+- L207 What is `InkWell`?
+- L221 Basic Example
+- L240 InkWell with Card
+- L263 InkWell with Rounded Corners
+- L284 GestureDetector vs InkWell
+- L304 Common InkWell Mistake: Splash Not Visible
+- L339 4. Draggable
+- L341 What is `Draggable`?
+- L355 Basic Draggable Example
+- L395 Important Draggable Properties
+- L411 Example: Restrict Drag Direction
+- L436 5. DragTarget
+- L438 What is `DragTarget`?
+- L452 Draggable + DragTarget Example
+- L543 Important DragTarget Properties
+- L558 Real-Time Use Cases
+- L575 6. Dismissible
+- L577 What is `Dismissible`?
+- L591 Basic Dismissible Example
+- L656 Important Dismissible Properties
+- L673 Dismissible with Confirm Dialog
+- L725 Dismissible with Two Directions
+- L757 Common Dismissible Mistake
+- L786 7. InteractiveViewer
+- L788 What is `InteractiveViewer`?
+- L802 Basic Example
+- L816 InteractiveViewer with Large Image
+- L837 Important InteractiveViewer Properties
+- L857 TransformationController Example
+- L909 Use Cases
+- L927 8. Hit Testing
+- L929 What is Hit Testing?
+- L955 HitTestBehavior
+- L969 GestureDetector Behavior Example
+- L992 `HitTestBehavior.translucent` Example (Tap Passes Through to Widgets Behind)
+- L1012 8.5 `LongPressDraggable`, `Listener`, `IgnorePointer`, and `AbsorbPointer`
+- L1014 `LongPressDraggable` (Drag Inside a Scrollable List)
+- L1026 `Listener` (Raw Pointer Events)
+- L1039 `IgnorePointer` vs `AbsorbPointer`
+- L1058 Default GestureDetector Behavior
+- L1064 9. Gesture Arena
+- L1066 What is Gesture Arena?
+- L1097 10. Parent and Child GestureDetector Example
+- L1134 11. Complete Example: Interaction Demo Screen
+- L1324 12. Common Beginner Mistakes
+- L1326 Mistake 1: Using InkWell without Material
+- L1356 Mistake 2: Using GestureDetector when InkWell is better
+- L1386 Mistake 3: Forgetting feedback in Draggable
+- L1411 Mistake 4: Not removing item after Dismissible
+- L1439 Mistake 5: Using unstable Dismissible key
+- L1455 Mistake 6: GestureDetector area too small
+- L1484 Mistake 7: InteractiveViewer inside another scrollable
+- L1499 13. Best Practices
+- L1517 14. Quick Comparison Table
+- L1532 15. Practice Tasks
+- L1534 Task 1: GestureDetector Card
+- L1550 Task 2: InkWell Product Card
+- L1565 Task 3: Drag and Drop Quiz
+- L1585 Task 4: Dismissible Todo List
+- L1600 Task 5: Confirm Dismiss
+- L1613 Task 6: Interactive Image Viewer
+- L1629 Task 7: Hit Testing Demo
+- L1644 16. Final Summary
+
+## [F25 25-Accessibility](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/25-Accessibility/Readme.md)
+
+- L1 Flutter Accessibility
+- L3 Topics Covered
+- L17 1. Introduction
+- L48 2. What is the `Semantics` Widget?
+- L50 Simple Definition
+- L64 Why Do We Need Semantics?
+- L110 3. Common Semantics Properties
+- L138 Examples for State & Live-Update `Semantics` Properties
+- L165 `BlockSemantics` & `SemanticsService.announce`
+- L178 4. `label`, `value`, and `hint`
+- L180 `label`
+- L196 `value`
+- L213 `hint`
+- L233 5. Semantics Example: Custom Product Card
+- L237 Not Accessible Enough
+- L258 Better Accessible Version
+- L291 6. `ExcludeSemantics`
+- L293 What is `ExcludeSemantics`?
+- L323 7. `MergeSemantics`
+- L325 What is `MergeSemantics`?
+- L367 8. Screen Readers
+- L369 What is a Screen Reader?
+- L385 What Screen Readers Need
+- L419 9. Accessibility Labels for Images
+- L421 Informative Image
+- L435 Decorative Image
+- L447 Product Image
+- L459 10. Accessibility for Custom Buttons
+- L461 Bad Custom Button
+- L478 Better Custom Button
+- L505 Best Option
+- L520 11. Contrast
+- L522 What is Contrast?
+- L552 Bad Example
+- L567 Better Example
+- L580 Use `ColorScheme` Correctly
+- L604 12. Do Not Use Color Alone
+- L640 13. Scalable Text
+- L642 What is Scalable Text?
+- L656 Good Text Example
+- L669 Avoid Fixed Layout That Breaks Large Text
+- L699 Use Flexible Layouts
+- L732 14. Reading Text Scale
+- L747 15. Focus Traversal
+- L749 What is Focus Traversal?
+- L774 16. Basic Focus Traversal
+- L812 17. `FocusTraversalGroup`
+- L814 What is `FocusTraversalGroup`?
+- L822 Example
+- L847 18. Custom Focus Order
+- L870 Example: Numeric Focus Order
+- L903 19. Focus Highlight
+- L949 20. Tap Target Size
+- L951 What is Tap Target Size?
+- L969 Bad Tap Target
+- L985 Better Tap Target
+- L1001 Custom Tap Target
+- L1030 21. Complete Accessible Login Form Example
+- L1221 22. Semantics Debugging
+- L1246 22.5 Automated Accessibility Testing (`meetsGuideline`)
+- L1285 Manual Screen Reader Testing Checklist
+- L1291 23. Accessibility Checklist
+- L1311 24. Common Beginner Mistakes
+- L1313 Mistake 1: Icon Button Without Meaning
+- L1336 Mistake 2: Decorative Images Read by Screen Reader
+- L1354 Mistake 3: Small Tap Target
+- L1381 Mistake 4: Fixed Height Text Containers
+- L1406 Mistake 5: Color Only Status
+- L1430 Mistake 6: Custom Button Without Semantics
+- L1469 25. Best Practices
+- L1491 26. Practice Tasks
+- L1493 Task 1: Semantic Icon Buttons
+- L1508 Task 2: Accessible Product Card
+- L1529 Task 3: Decorative vs Informative Images
+- L1540 Task 4: Contrast Fix
+- L1553 Task 5: Scalable Text Layout
+- L1569 Task 6: Focus Traversal Form
+- L1592 Task 7: Tap Target Fix
+- L1604 27. Quick Revision
+- L1634 28. Final Summary
+
+## [F26 26-Internationalization](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/26-Internationalization/Readme.md)
+
+- L1 Flutter Localization & Internationalization
+- L3 Topics :
+- L22 1. Introduction
+- L63 2. Required Packages
+- L89 3. What is the `intl` Package?
+- L91 Simple Definition
+- L105 Common `intl` Classes
+- L114 Example: `BidiFormatter` (Mixing LTR & RTL Text Safely)
+- L127 4. Project Setup for `gen-l10n`
+- L133 Step 1: Enable generation in `pubspec.yaml`
+- L144 Step 2: Create `l10n.yaml`
+- L175 5. Recommended Folder Structure
+- L199 6. What are ARB Files?
+- L201 Simple Definition
+- L227 7. English ARB File
+- L272 8. Hindi ARB File
+- L291 9. Telugu ARB File
+- L310 10. Arabic ARB File
+- L331 11. Generate Localization Files
+- L350 12. Import Generated Localizations
+- L362 13. Configure `MaterialApp`
+- L395 14. Manual Delegate Setup
+- L428 15. Using Localized Text in UI
+- L477 16. Messages with Parameters
+- L524 17. Plural Messages
+- L569 18. Select Messages
+- L612 19. Locale Switching
+- L614 What is Locale Switching?
+- L628 Step 1: Store Selected Locale in State
+- L665 20. Simple Locale Provider Using `InheritedWidget`
+- L697 21. Language Selection Screen
+- L762 22. Persisting Locale with `shared_preferences`
+- L798 23. Complete Locale Switching Example
+- L957 24. RTL Support
+- L959 What is RTL?
+- L988 25. Use Directional Properties
+- L992 Avoid
+- L998 Prefer
+- L1006 Common Directional Classes
+- L1017 26. RTL-Friendly Example
+- L1050 27. Checking Current Text Direction
+- L1064 28. Forcing Directionality for Testing
+- L1079 29. RTL Icon Awareness
+- L1106 30. Date Formatting with `intl`
+- L1108 Why Format Dates?
+- L1125 Import
+- L1133 Basic Date Formatting
+- L1151 Date Formatting with Locale
+- L1169 Time Formatting
+- L1185 Date + Time Formatting
+- L1201 Custom Date Pattern
+- L1228 31. Date Formatting Initialization Note
+- L1250 32. Number Formatting with `intl`
+- L1266 Basic Number Format
+- L1284 Number Format with Locale
+- L1307 33. Currency Formatting
+- L1328 Currency Without Decimal Digits
+- L1350 Percentage Formatting
+- L1368 34. Formatting Using Current App Locale
+- L1418 35. Date and Number Formatting Inside ARB
+- L1449 Currency Placeholder Example
+- L1478 36. Complete Example ARB Files
+- L1480 `app_en.arb`
+- L1546 `app_hi.arb`
+- L1561 37. Common Beginner Mistakes
+- L1563 Mistake 1: Forgetting `flutter.generate`
+- L1584 Mistake 2: Wrong ARB File Name
+- L1608 Mistake 3: Missing Key in Another Language
+- L1637 Mistake 4: Hardcoding Text
+- L1653 Mistake 5: Using Left/Right Instead of Start/End
+- L1669 Mistake 6: Formatting Dates Manually
+- L1687 Mistake 7: Using Same Currency Symbol for Every Locale
+- L1706 38. Best Practices
+- L1728 39. Practice Tasks
+- L1730 Task 1: Basic Localization Setup
+- L1753 Task 2: Use AppLocalizations
+- L1768 Task 3: Locale Switcher
+- L1784 Task 4: RTL Testing
+- L1802 Task 5: Date Formatting
+- L1821 Task 6: Number and Currency Formatting
+- L1841 40. Quick Revision
+- L1871 41. Final Summary
+
+## [F27 27-Dart_Essentials_for_Flutter](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/27-Dart_Essentials_for_Flutter/Readme.md)
+
+- L1 Dart Essentials for Flutter Developers
+- L3 Topics Covered
+- L27 1. Introduction
+- L42 1A. Dart Fundamentals (Variables, Control Flow, Functions, Collections & Errors)
+- L44 1A.1 Variables, `var`, `final`, `const`, and Data Types
+- L75 1A.2 Operators & Control Flow (`if/else`, `switch`, `for`, `while`)
+- L110 1A.3 Functions (Positional, Optional, Named, Arrow & Closures)
+- L134 1A.4 Collections (`List`, `Set`, `Map` & `.map` / `.where` / `.fold`)
+- L165 1A.5 Exception Handling (`try`, `on`, `catch`, `finally`, Custom Exception)
+- L200 2. Sound Null Safety
+- L202 2.1 Nullable vs Non-Nullable Types (`?`)
+- L211 2.2 Null-Aware Operators (`?.`, `??`, `??=`)
+- L226 2.3 Null Assertion (`!`) vs Safe Promotion
+- L240 2.4 `late` Keyword
+- L251 3. Object-Oriented Programming in Dart
+- L253 3.1 Named, `const`, `factory`, and Redirecting Constructors
+- L283 3.2 `extends` vs `implements` vs `abstract`
+- L304 4. Mixins (`mixin`, `with`, `on`)
+- L334 5. Extension Methods & Extension Types
+- L336 5.1 Extension Methods (`extension ... on ...`)
+- L356 5.2 Extension Types (Zero-Cost Wrappers in Dart 3.3+)
+- L372 6. Generics (`<T>`)
+- L397 7. Dart 3 Records & Destructuring
+- L416 8. Pattern Matching & `switch` Expressions
+- L439 9. `sealed` Classes & Exhaustive State Modeling
+- L467 10. Collections, Spread (`...`) & Collection `if` / `for`
+- L484 11. `Future`, `async` / `await`, and `Future.wait`
+- L512 12. `Stream` & `StreamController`
+- L546 13. Isolates & `Isolate.run()`
+- L563 14. Common Beginner Mistakes
+- L572 15. Practice Tasks
+- L611 15A. Quick Check & Interview Questions
+- L636 16. Quick Revision & Final Summary
+
+## [F28 28-Navigation_and_Deep_Linking](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/28-Navigation_and_Deep_Linking/Readme.md)
+
+- L1 Navigation, Declarative Routing & Deep Linking
+- L3 Topics Covered
+- L21 1. Introduction
+- L32 2. `Navigator` 1.0 Stack Operations
+- L34 2.1 `push` & `pop`
+- L47 2.2 `pushReplacement` (Login → Home)
+- L58 2.3 `pushAndRemoveUntil` (Logout → Clear Entire Stack)
+- L70 2.4 Returning Data from a Screen
+- L85 2.5 Custom Page Transitions (`PageRouteBuilder`)
+- L111 3. Declarative Routing with `go_router`
+- L115 3.1 Install Package
+- L121 3.2 Basic `GoRouter` Setup with `MaterialApp.router`
+- L159 3.3 `context.go()` vs `context.push()`
+- L170 4. Path Parameters, Query Parameters & `extra`
+- L198 5. Nested Tab Navigation (`StatefulShellRoute`)
+- L235 6. Auth Redirects & Route Guards
+- L259 7. Deep Linking (Android App Links & iOS Universal Links)
+- L263 7.1 Android Setup (`AndroidManifest.xml`)
+- L279 7.2 iOS Setup (`Runner.entitlements` + `Info.plist`)
+- L287 8. Web Clean URLs (`usePathUrlStrategy`)
+- L302 9. `auto_route` Awareness
+- L308 9A. Routing & Auth Guard Architecture (Visual Flow)
+- L324 9B. Complete Runnable Example: Protected Checkout Flow
+- L408 Code Explanation
+- L419 10. Common Mistakes & Best Practices
+- L427 11. Practice Tasks
+- L467 11A. Quick Check & Interview Questions
+- L492 12. Quick Revision & Final Summary
+
+## [F29 29-State_Management](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/29-State_Management/Readme.md)
+
+- L1 State Management in Flutter
+- L3 Topics Covered
+- L20 1. Introduction
+- L31 2. Built-In Flutter State Tools (Zero Packages)
+- L33 2.1 Lifting State Up
+- L37 2.2 `ValueNotifier` & `ValueListenableBuilder`
+- L77 2.3 `ChangeNotifier` & `ListenableBuilder`
+- L99 2.4 `InheritedWidget` & `InheritedNotifier`
+- L119 3. `Provider` Package
+- L121 3.1 Setup
+- L127 3.2 `ChangeNotifierProvider` & `MultiProvider`
+- L142 3.3 `watch` vs `read` vs `select`
+- L167 4. `Riverpod` (`flutter_riverpod`)
+- L171 4.1 Setup & `ProviderScope`
+- L185 4.2 `NotifierProvider` (Synchronous Mutable State)
+- L199 4.3 `FutureProvider` & `AsyncValue` (Async Data)
+- L225 4.4 `AsyncNotifierProvider` & `ref.watch` / `ref.read` / `ref.listen`
+- L249 5. `Bloc` & `Cubit` (`flutter_bloc`)
+- L253 5.1 Setup
+- L259 5.2 `Cubit` (Simpler Method-Based Bloc)
+- L270 5.3 `Bloc` (Event-Driven Architecture)
+- L300 5.4 `BlocProvider`, `BlocBuilder`, `BlocListener`, `BlocConsumer`
+- L331 6. Choosing the Right State Management Solution
+- L351 6A. Complete Runnable Example: Multi-Filter Task Cart (`ChangeNotifier` + `ListenableBuilder`)
+- L424 Code Explanation
+- L434 7. Common Mistakes & Best Practices
+- L442 8. Practice Tasks
+- L485 8A. Quick Check & Interview Questions
+- L510 9. Quick Revision & Final Summary
+
+## [F30 30-Networking_and_APIs](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/30-Networking_and_APIs/Readme.md)
+
+- L1 Networking, Real-Time Streams & API Integration
+- L3 Topics Covered
+- L19 1. Introduction
+- L25 2. `FutureBuilder` & `StreamBuilder`
+- L27 2.1 `FutureBuilder` (One-Time Async Result)
+- L78 2.2 `StreamBuilder` (Continuous Async Events)
+- L94 3. `http` Package Basics
+- L126 4. Production HTTP Client with `dio`
+- L134 4.1 `Dio` Instance & Auth/Logging Interceptor
+- L178 4.2 Multipart File Upload & Progress
+- L197 4.3 Cancelling Outdated Requests (`CancelToken`)
+- L225 5. JSON Serialization (`fromJson`, `json_serializable`, `freezed`)
+- L227 5.1 Manual Model Class
+- L247 5.2 Code Generation with `json_serializable` & `freezed`
+- L278 6. GraphQL in Flutter (`graphql_flutter`)
+- L308 7. WebSockets (Real-Time Chat & Live Updates)
+- L351 8. gRPC Awareness
+- L357 8A. Dio Auth Interceptor & Token Refresh Flow
+- L379 8B. Complete Runnable Example: Debounced Search with Safe Async Guard
+- L451 Code Explanation
+- L461 9. Common Mistakes & Best Practices
+- L470 10. Practice Tasks
+- L503 10A. Quick Check & Interview Questions
+- L528 11. Quick Revision & Final Summary
+
+## [F31 31-Local_Storage_and_Offline_Sync](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/31-Local_Storage_and_Offline_Sync/Readme.md)
+
+- L1 Local Storage, Caching & Offline-First Architecture
+- L3 Topics Covered
+- L19 1. Introduction
+- L25 2. Storage Comparison Guide
+- L38 3. `shared_preferences` (Simple Key-Value Settings)
+- L65 4. `flutter_secure_storage` (Sensitive Tokens & Secrets)
+- L92 5. Reactive SQLite with `drift` (Recommended for Structured Offline Data)
+- L101 5.1 Define Table & Database
+- L135 5.2 Connect `drift` Stream to Flutter UI
+- L156 6. `sqflite` (Direct SQLite Without Codegen)
+- L178 7. NoSQL Local Storage (`hive_ce` / `isar` / `objectbox`)
+- L191 8. File System & `path_provider`
+- L214 9. Offline-First Sync Strategy
+- L255 Code Explanation
+- L265 10. Common Mistakes & Best Practices
+- L273 11. Practice Tasks
+- L309 11A. Quick Check & Interview Questions
+- L334 12. Quick Revision & Final Summary
+
+## [F32 32-Backend_Integration_Firebase_Supabase_Custom](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/32-Backend_Integration_Firebase_Supabase_Custom/Readme.md)
+
+- L1 Backend Integration for Flutter (Firebase, Supabase, Custom REST & Full-Stack Dart)
+- L3 Topics Covered
+- L17 1. Introduction
+- L30 2. Firebase Integration (`FlutterFire`)
+- L32 2.1 Setup with `flutterfire_cli`
+- L53 2.2 Firebase Authentication (`authStateChanges`)
+- L69 2.3 Cloud Firestore (CRUD, Queries & Pagination)
+- L92 2.4 Firestore Security Rules (Never Leave Test Mode in Production!)
+- L108 2.5 Cloud Functions (Trusted Server Logic)
+- L117 2.6 Push Notifications with FCM (`firebase_messaging`)
+- L148 2.7 Remote Config, Crashlytics & App Check
+- L156 3. Supabase Integration (PostgreSQL + RLS + Realtime)
+- L175 3.1 Querying PostgreSQL & Realtime Streams
+- L194 3.2 Row-Level Security (RLS) Policy Example
+- L205 4. Custom REST / Microservice Backends (Node.js, FastAPI, Spring Boot)
+- L209 4.1 Standardized API Response Envelope & Cursor Pagination
+- L225 4.2 Direct Cloud Uploads via Pre-Signed S3 / GCS URLs
+- L264 Code Explanation
+- L274 5. Full-Stack Dart Backends (**Serverpod** & **Dart Frog**)
+- L307 6. Appwrite & PocketBase Awareness
+- L314 7. Common Mistakes & Best Practices
+- L322 8. Practice Tasks
+- L355 8A. Quick Check & Interview Questions
+- L380 9. Quick Revision & Final Summary
+
+## [F33 33-Architecture_and_Monorepos](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/33-Architecture_and_Monorepos/Readme.md)
+
+- L1 Architecture, Clean Code, Code Generation & Monorepos
+- L3 Topics Covered
+- L18 1. Introduction
+- L24 2. Feature-First vs Layer-First Structure
+- L26 Layer-First (Fine for Small Apps)
+- L35 Feature-First (Recommended for Medium & Large Apps)
+- L58 3. Repository Pattern & Typed `Result<T>` Error Handling
+- L116 4. Dependency Injection (`get_it` & `injectable`)
+- L145 5. Code Generation (`build_runner`, `freezed`, `envied`)
+- L164 6. Monorepos, Dart Workspaces & Packages (`pub.dev`)
+- L196 7. Creating & Publishing a Package (`flutter create --template=package`)
+- L206 7A. Clean Architecture Layers Diagram & Complete Runnable Example
+- L293 Code Explanation
+- L303 8. Common Mistakes & Best Practices
+- L311 9. Practice Tasks
+- L338 9A. Quick Check & Interview Questions
+- L363 10. Quick Revision & Final Summary
+
+## [F34 34-Device_Hardware_and_Platform_Channels](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/34-Device_Hardware_and_Platform_Channels/Readme.md)
+
+- L1 Device Hardware, Lifecycle, Platform Channels & FFI
+- L3 Topics Covered
+- L21 1. Introduction
+- L27 2. Runtime Permissions (`permission_handler`)
+- L50 3. Location (`geolocator`) & Maps (`google_maps_flutter`)
+- L75 4. Biometrics (`local_auth`) & Local Notifications
+- L77 4.1 Fingerprint / Face ID (`local_auth`)
+- L94 4.2 Local Notifications (`flutter_local_notifications`)
+- L100 5. Camera, Video, Audio, BLE & NFC
+- L110 6. App Lifecycle (`AppLifecycleListener`) & Background Work
+- L151 7. Platform Channels (`MethodChannel` & `EventChannel`)
+- L160 7.1 Dart Side (`MethodChannel`)
+- L179 7.2 Android Native Side (`MainActivity.kt`)
+- L207 7.3 Streaming Native Events (`EventChannel`)
+- L218 8. Type-Safe Native Bridges with `pigeon`
+- L234 9. `dart:ffi`, `ffigen`, and `jnigen` (Direct C/Rust/Native Interop)
+- L242 9A. Complete Runnable Example: Lifecycle-Aware Timer (`AppLifecycleListener`)
+- L308 Code Explanation
+- L318 10. Common Mistakes & Best Practices
+- L326 11. Practice Tasks
+- L358 11A. Quick Check & Interview Questions
+- L383 12. Quick Revision & Final Summary
+
+## [F35 35-Payments_Analytics_and_Auth_Flows](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/35-Payments_Analytics_and_Auth_Flows/Readme.md)
+
+- L1 Payments, OAuth2, Analytics & Production SDKs
+- L3 Topics Covered
+- L17 1. Introduction
+- L23 2. In-App Purchases vs Payment Gateways (Store Rules!)
+- L35 3. Payment Gateways (Stripe / Razorpay Flow)
+- L65 4. In-App Purchases & Subscriptions (`in_app_purchase` / RevenueCat)
+- L75 5. OAuth 2.0 + PKCE, Social Sign-In & Passkeys
+- L83 6. Analytics & Funnel Tracking
+- L99 7. Crash Reporting (`Sentry` & `Firebase Crashlytics`)
+- L125 8. Feature Flags & Remote Kill-Switches
+- L131 8A. Server-Verified Payment Architecture & Checkout Example
+- L170 Code Explanation
+- L180 9. Common Mistakes & Best Practices
+- L188 10. Practice Tasks
+- L213 10A. Quick Check & Interview Questions
+- L238 11. Quick Revision & Final Summary
+
+## [F36 36-Testing_and_QA](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/36-Testing_and_QA/Readme.md)
+
+- L1 Testing & Quality Assurance in Flutter
+- L3 Topics Covered
+- L18 1. Introduction
+- L31 2. Unit Testing & Mocking (`flutter_test` + `mocktail`)
+- L79 3. Widget Testing (`testWidgets`)
+- L81 3.1 `pump()` vs `pumpAndSettle()`
+- L92 3.2 Complete Widget Test Example
+- L135 3.3 Common Finders & Actions
+- L143 4. Golden (Visual Regression) Testing
+- L176 5. Integration & E2E Testing (`integration_test` & `patrol`)
+- L214 6. Mocking Platform Channels in Tests
+- L229 7. Code Coverage
+- L238 7A. Testing Pyramid & Complete Runnable Widget Test
+- L319 Code Explanation
+- L329 8. Common Mistakes & Best Practices
+- L337 9. Practice Tasks
+- L365 9A. Quick Check & Interview Questions
+- L390 10. Quick Revision & Final Summary
+
+## [F37 37-Performance_Isolates_and_Rendering](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/37-Performance_Isolates_and_Rendering/Readme.md)
+
+- L1 Performance, Isolates & Rendering Internals
+- L3 Topics Covered
+- L20 1. Introduction
+- L26 2. Impeller Rendering Engine
+- L34 3. Scoping Rebuilds & Avoiding Expensive `build()`
+- L36 3.1 Keep `setState()` Close to the Changing Leaf Widget
+- L48 3.2 Prefer Stateless Widgets Over Helper Methods
+- L52 3.3 Avoid `Opacity` Widget for Animations
+- L58 4. `RepaintBoundary` & `AutomaticKeepAliveClientMixin`
+- L60 4.1 `RepaintBoundary`
+- L70 4.2 `AutomaticKeepAliveClientMixin`
+- L96 5. Isolates (True Multi-Core Concurrency)
+- L100 5.1 One-Off Background Task (`Isolate.run`)
+- L114 5.2 Long-Lived Worker Isolate (`ReceivePort` & `SendPort`)
+- L147 6. Custom `RenderObject` & `RenderBox` Awareness
+- L153 7. Profiling in **Profile Mode** (Never Profile in Debug Mode!)
+- L168 8. Reducing App Bundle Size
+- L182 8A. Complete Runnable Example: Keeping 60 FPS with `Isolate.run` + `RepaintBoundary`
+- L253 Code Explanation
+- L263 9. Common Mistakes & Best Practices
+- L271 10. Practice Tasks
+- L293 10A. Quick Check & Interview Questions
+- L318 11. Quick Revision & Final Summary
+
+## [F38 38-App_Security_and_Hardening](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/38-App_Security_and_Hardening/Readme.md)
+
+- L1 App Security & Production Hardening
+- L3 Topics Covered
+- L18 1. Introduction
+- L24 2. Never Hardcode Server Secrets in Flutter
+- L29 Safe Environment Config (`--dart-define-from-file`)
+- L61 3. Secure Local Storage
+- L69 4. Network Security & SSL/TLS Certificate Pinning
+- L96 5. Code Obfuscation (`--obfuscate` + `--split-debug-info`)
+- L111 6. Screen Capture Protection & Tamper Checks
+- L119 6A. Defense-in-Depth Flow & Complete Runnable App-Switcher Privacy Overlay
+- L183 Code Explanation
+- L193 7. Common Mistakes & Best Practices
+- L201 8. Practice Tasks
+- L226 8A. Quick Check & Interview Questions
+- L251 9. Quick Revision & Final Summary
+
+## [F39 39-Web_Desktop_and_Embedded](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/39-Web_Desktop_and_Embedded/Readme.md)
+
+- L1 Flutter Web, Desktop & Multi-Platform Essentials
+- L3 Topics Covered
+- L18 1. Introduction
+- L24 2. Flutter Web
+- L26 2.1 Web Renderers (`CanvasKit` vs `Skwasm` / WebAssembly)
+- L39 2.2 Clean URLs, SEO & Semantics
+- L45 2.3 Progressive Web App (`web/manifest.json`)
+- L51 3. Flutter Desktop (Windows, macOS, Linux)
+- L53 3.1 Keyboard `Shortcuts` & `Actions`
+- L93 3.2 Native Menu Bar (`PlatformMenuBar`)
+- L115 3.3 Window Sizing, System Tray & Drag-and-Drop
+- L123 4. Platform Guards (`kIsWeb` vs `defaultTargetPlatform`)
+- L140 5. Home Screen Widgets & Wear OS Awareness
+- L147 5A. Complete Runnable Example: Desktop & Web Ergonomics (`Scrollbar` + `SelectionArea` + Shortcut)
+- L214 Code Explanation
+- L224 6. Common Mistakes & Best Practices
+- L232 7. Practice Tasks
+- L258 7A. Quick Check & Interview Questions
+- L283 8. Quick Revision & Final Summary
+
+## [F40 40-Flavors_CICD_and_Deployment](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/40-Flavors_CICD_and_Deployment/Readme.md)
+
+- L1 Flavors, Signing, CI/CD & Store Deployment
+- L3 Topics Covered
+- L19 1. Introduction
+- L25 2. Flavors / Environments (`dev`, `staging`, `prod`)
+- L29 2.1 Android `productFlavors` (`android/app/build.gradle.kts`)
+- L48 2.2 Running & Building with `--flavor` + `--dart-define-from-file`
+- L59 3. App Icons & Splash Screens
+- L61 3.1 `flutter_launcher_icons`
+- L79 3.2 `flutter_native_splash`
+- L89 4. Android & iOS Release Signing
+- L91 4.1 Android Keystore
+- L114 4.2 iOS Signing & Privacy Manifest
+- L126 5. CI/CD with GitHub Actions
+- L180 6. Fastlane, Codemagic & Shorebird
+- L188 7. Store Release Checklist
+- L197 7A. Automated CI/CD Release Pipeline (Visual Flow & Flavor Config)
+- L238 Code Explanation
+- L248 8. Common Mistakes & Best Practices
+- L256 9. Practice Tasks
+- L284 9A. Quick Check & Interview Questions
+- L309 10. Quick Revision & Final Summary
+
+## [F41 41-AI_Foundations_and_LLM_Integration](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/41-AI_Foundations_and_LLM_Integration/Readme.md)
+
+- L1 AI Foundations, LLM Integration & Streaming Chat UI in Flutter
+- L3 Topics Covered
+- L21 1. Introduction
+- L32 2. Cloud LLM vs On-Device SLM vs Hybrid Architecture
+- L42 3. Core LLM Concepts Every Flutter Developer Must Know
+- L44 3.1 Tokens & Context Window
+- L51 3.2 Key Generation Parameters
+- L62 4. Security Rule: Never Put AI API Keys in Flutter
+- L79 5. Option A: Firebase AI Logic (`firebase_ai`)
+- L87 5.1 Basic & Streaming Call with `firebase_ai`
+- L129 6. Option B: Backend Proxy + Cancellable SSE Streaming (`Dio`)
+- L133 6.1 Sample Backend SSE Endpoint (Node.js / Express Concept)
+- L149 6.2 Flutter Streaming Client with `CancelToken` ("Stop Generating")
+- L215 7. Sliding Window Conversation Memory
+- L228 8. Production AI Chat Screen in Flutter
+- L421 8A. SSE Streaming Architecture & Line-by-Line Code Breakdown
+- L439 Code Explanation (`AiChatScreen`)
+- L450 9. AI-Assisted Flutter Development Workflow
+- L459 10. Common Beginner Mistakes
+- L468 11. Practice Tasks
+- L491 11A. Quick Check & Interview Questions
+- L516 12. Quick Revision & Final Summary
+
+## [F42 42-Structured_Output_Tools_and_Agents](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/42-Structured_Output_Tools_and_Agents/Readme.md)
+
+- L1 Structured JSON Output, Tool Calling & Mobile AI Agents
+- L3 Topics Covered
+- L20 1. Introduction
+- L32 2. Structured JSON Output (`responseSchema`)
+- L36 2.1 Example Use Case: Natural-Language Expense Extractor
+- L50 2.2 Defining Schema with `firebase_ai` / Gemini
+- L104 3. Function / Tool Calling
+- L116 3.1 Declaring Tools in Dart (`FunctionDeclaration`)
+- L137 3.2 Executing the Tool-Call Loop Safely
+- L178 4. Generative & Actionable UI Cards in Flutter
+- L200 5. Human-in-the-Loop Safety Confirmations
+- L249 6. Mobile AI Agent State Machine
+- L273 6A. Agent Tool-Calling Loop & Runnable Expense Parser Demo
+- L376 Code Explanation
+- L386 7. Handling Schema Errors & Hallucinations
+- L394 8. Common Beginner Mistakes
+- L402 9. Practice Tasks
+- L428 9A. Quick Check & Interview Questions
+- L453 10. Quick Revision & Final Summary
+
+## [F43 43-Multimodal_Vision_Voice_and_RAG](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/43-Multimodal_Vision_Voice_and_RAG/Readme.md)
+
+- L1 Multimodal AI (Vision, Documents, Voice) & RAG in Flutter
+- L3 Topics Covered
+- L19 1. Introduction
+- L25 2. Multimodal Vision AI (Image + Prompt)
+- L27 2.1 Compress Images Before Sending!
+- L47 2.2 Sending Image + Text to Gemini (`InlineDataPart`)
+- L85 3. Document & PDF Understanding
+- L93 4. Voice-Powered Mobile AI (`speech_to_text` + `flutter_tts`)
+- L101 4.1 Voice Assistant Loop
+- L145 5. RAG (Retrieval-Augmented Generation) for Mobile Apps
+- L147 5.1 Why RAG Instead of Fine-Tuning?
+- L155 5.2 End-to-End RAG Pipeline
+- L172 5.3 Example Supabase `pgvector` SQL Search Function
+- L190 5.4 Complete Runnable Example: Grounded RAG Answer Card with Source Chips
+- L248 Code Explanation
+- L258 6. Common Beginner Mistakes
+- L266 7. Practice Tasks
+- L292 7A. Quick Check & Interview Questions
+- L317 8. Quick Revision & Final Summary
+
+## [F44 44-OnDevice_AI_and_ML_in_Flutter](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/44-OnDevice_AI_and_ML_in_Flutter/Readme.md)
+
+- L1 On-Device AI & Edge Machine Learning in Flutter
+- L3 Topics Covered
+- L22 1. Introduction
+- L35 2. Google ML Kit (`google_mlkit_*`)
+- L39 2.1 Offline Text Recognition (OCR)
+- L64 2.2 Barcode & QR Scanning (`google_mlkit_barcode_scanning` / `mobile_scanner`)
+- L82 2.3 Face Detection (`google_mlkit_face_detection`)
+- L111 2.4 Image Labeling, Language ID & Offline Translation
+- L119 3. Custom TensorFlow Lite Models (`tflite_flutter`)
+- L155 4. On-Device Small Language Models (Gemma / MediaPipe GenAI)
+- L159 4.1 Key Practical Rules for On-Device LLMs
+- L167 5. Hybrid AI Routing Pattern (Best of Both Worlds)
+- L200 Code Explanation
+- L212 6. Common Beginner Mistakes
+- L220 7. Practice Tasks
+- L247 7A. Quick Check & Interview Questions
+- L272 8. Quick Revision & Final Summary
+
+## [F45 45-AI_Production_Guardrails_and_Capstone](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/45-AI_Production_Guardrails_and_Capstone/Readme.md)
+
+- L1 AI Production Guardrails, Cost Control, Evaluation & Capstone
+- L3 Topics Covered
+- L17 1. Introduction
+- L23 2. Cost Control & Latency Optimization
+- L33 2.1 Local Response Cache Example (Preventing Duplicate Paid Calls)
+- L53 3. Privacy, PII Redaction & Prompt Injection Defense
+- L55 3.1 Redacting PII Before Calling Cloud LLMs
+- L67 3.2 Defending Against Prompt Injection
+- L76 4. Responsible AI UX & Feedback Loops
+- L85 5. Testing & Evaluating AI Features
+- L87 5.1 Deterministic Widget & Unit Tests (Mock the AI Client!)
+- L100 5.2 Prompt Regression Eval Suite (Backend / CLI Script)
+- L106 6. Full Capstone Blueprint: "AI Smart Expense & Study Assistant"
+- L135 Code Explanation (Production Guardrail Pattern)
+- L143 Key User Flows in the Capstone
+- L150 7. Common Beginner Mistakes
+- L158 8. Practice Tasks
+- L182 8A. Quick Check & Interview Questions
+- L207 9. Quick Revision & Final Summary
+
+## [F46 46-2D_Games_with_Flame](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/46-2D_Games_with_Flame/Readme.md)
+
+- L1 2D Game Development in Flutter with Flame
+- L3 Topics Covered
+- L18 1. Introduction
+- L24 2. Setup
+- L32 3. `FlameGame`, `Component` Lifecycle & Delta Time (`dt`)
+- L78 4. Flutter HUD Overlays (`overlayBuilderMap`)
+- L115 5. Sprites & Collision Detection
+- L122 5A. Flame Engine Lifecycle & Complete HUD Score Example
+- L133 Code Explanation (`BouncingBallGame` + `GameScreen`)
+- L143 6. Common Beginner Mistakes
+- L151 7. Practice Tasks
+- L202 7A. Quick Check & Interview Questions
+- L227 8. Quick Revision & Final Summary
+
+## [D01 01-Dart_Fundamentals](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/01-Dart_Fundamentals/Readme.md)
+
+- L1 Module 01: Dart Fundamentals
+- L3 Topics Covered
+- L22 1. What is Dart & Why Do We Use It?
+- L24 Simple Meaning
+- L34 Real-Life Analogy
+- L42 2. How Dart Runs Your Code (JIT vs AOT)
+- L61 3. Your First Dart Program (`void main()`)
+- L63 Simple Meaning
+- L73 Output
+- L78 Line-by-Line Explanation
+- L89 3.1 Receiving Command-Line Arguments (`List<String> args`)
+- L102 Output (when run with `dart run hello.dart Javid`)
+- L114 4. Comments (`//`, `/* */`, `///`)
+- L116 Why Do We Need Comments?
+- L140 Output
+- L147 5. Variables: Storing Data Safely
+- L149 Simple Meaning & Analogy
+- L155 5.1 Explicit Type Declaration
+- L169 Output
+- L175 5.2 `var` (Type Inference — NOT Untyped!)
+- L191 Output
+- L199 5.3 `dynamic` vs `Object` vs `Object?`
+- L222 Output
+- L229 6. Constants & Single-Assignment (`final` vs `const` vs `late`)
+- L231 Why Do We Need `final` and `const`?
+- L242 6.1 Side-by-Side Example
+- L262 Output
+- L271 6.2 Understanding `late`
+- L285 Output
+- L292 7. Built-In Data Types Unpacked
+- L305 7.1 Strings: Interpolation, Multi-Line & Raw Strings
+- L328 Output
+- L338 8. Converting & Checking Types
+- L356 Output
+- L361 8.1 Type Check Operators (`is`, `is!`, `as`)
+- L371 9. Every Dart Operator Explained Step-by-Step
+- L373 9.1 Arithmetic & Truncating Division (`/` vs `~/`)
+- L388 Output
+- L398 9.2 Prefix (`++x`) vs Postfix (`x++`) — Dry-Run Trace
+- L417 Output
+- L423 9.3 Relational, Logical & Short-Circuit Evaluation
+- L443 Output
+- L448 9.4 Compound Assignment, Null-Aware (`??`, `??=`) & Cascade (`..`)
+- L471 Output
+- L479 10. Console Input & Output (`dart:io`)
+- L496 11. Complete Mini-Program: Time & Billing Summary
+- L510 Output
+- L515 Step-by-Step Dry Run
+- L522 12. Common Beginner Mistakes
+- L533 13. Practice Tasks
+- L564 14. Quick Check & Interview Questions
+- L589 15. Quick Revision & Final Summary
+
+## [D02 02-Control_Flow_and_Loops](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/02-Control_Flow_and_Loops/Readme.md)
+
+- L1 Module 02: Control Flow & Loops
+- L3 Topics Covered
+- L20 1. Introduction
+- L22 Simple Meaning
+- L31 Real-Life Analogy
+- L39 2. Control Flow Visual Overview
+- L55 3. Decision Branching (`if`, `else if`, `else`)
+- L59 3.1 Basic `if` / `else`
+- L73 Output
+- L78 3.2 `else if` Ladder (Mutually Exclusive Ranges)
+- L101 Output
+- L107 3.3 Ternary Operator (`condition ? whenTrue : whenFalse`)
+- L119 Output
+- L127 3.4 `if-case` Pattern Guard (Dart 3)
+- L146 Output
+- L154 4. Classic `switch` Statement vs Dart 3 `switch` Expression
+- L156 4.1 Classic `switch` Statement (Executing Actions)
+- L179 Output
+- L185 4.2 Modern Dart 3 `switch` Expression (Returning Values Cleanly!)
+- L204 Output
+- L211 Features Inside `switch` Expressions Unpacked
+- L221 4.3 Exhaustiveness Check (Why the Compiler Loves `switch`)
+- L227 5. Loops: Repeating Actions Cleanly
+- L229 5.1 Standard `for` Loop (With Dry-Run Trace!)
+- L243 Output
+- L251 Dry-Run Trace Table
+- L261 5.2 `for-in` Loop (Preferred When Index Isn't Needed)
+- L272 Output
+- L279 5.3 `while` vs `do-while`
+- L301 Output
+- L308 6. `continue`, `break`, and Labeled Loops
+- L316 6.1 Side-by-Side `continue` vs `break`
+- L328 Output
+- L334 6.2 Labeled Outer Break (`outerLoop:`)
+- L355 Output
+- L362 7. Complete Runnable Example & Breakdown
+- L388 Output
+- L397 8. Common Beginner Mistakes
+- L405 9. Practice Tasks
+- L440 10. Quick Check & Interview Questions
+- L465 11. Quick Revision & Final Summary
+
+## [D03 03-Functions_and_Closures](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/03-Functions_and_Closures/Readme.md)
+
+- L1 Module 03: Functions & Closures
+- L3 Topics Covered
+- L23 1. Introduction
+- L25 Simple Meaning
+- L29 Real-Life Analogy
+- L40 2. Anatomy of a Dart Function
+- L53 Output
+- L58 Line-by-Line Explanation
+- L67 2.1 Arrow Functions (`=>`) — Single-Expression Shorthand
+- L85 Output
+- L96 3. All 3 Parameter Styles Unpacked
+- L106 3.1 Named Parameters (`{required ..., optional = default}`)
+- L128 Output
+- L136 3.2 Optional Positional Parameters (`[...]`)
+- L147 Output
+- L158 4. First-Class Functions, `typedef`, & Anonymous Functions
+- L162 4.1 `typedef` (Giving Readable Names to Function Types)
+- L182 Output
+- L188 4.2 Function Tear-Offs
+- L201 Output
+- L209 5. Lexical Scope & Closures (Deep Explanation + Memory Trace)
+- L211 5.1 Lexical Scope ("Where Can a Variable Be Seen?")
+- L225 5.2 What Is a Closure?
+- L258 Output
+- L266 Step-by-Step Trace
+- L273 6. Higher-Order Functions (Building Your Own `.where`)
+- L296 Output
+- L304 7. Recursion & The Call Stack
+- L320 Output
+- L325 Call-Stack Unwind Trace
+- L341 8. Common Beginner Mistakes
+- L349 9. Practice Tasks
+- L382 10. Quick Check & Interview Questions
+- L407 11. Quick Revision & Final Summary
+
+## [D04 04-Object_Oriented_Programming](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/04-Object_Oriented_Programming/Readme.md)
+
+- L1 Module 04: Object-Oriented Programming (OOP) in Dart
+- L3 Topics Covered
+- L27 1. Introduction: Classes vs Objects
+- L29 Simple Meaning & Real-Life Analogy
+- L59 Output
+- L67 2. Instance vs `static` Members
+- L69 Why Do We Need `static`?
+- L89 Output
+- L96 3. Every Constructor Form Unpacked Step-by-Step
+- L98 3.1 Default Constructor + Initializer List (`: assert(...)`)
+- L117 Output
+- L122 3.2 Named & Redirecting Constructors
+- L151 Output
+- L157 3.3 `const` Constructors (Compile-Time Frozen Objects)
+- L174 Output
+- L179 3.4 `factory` Constructors (Caching, Subtypes & JSON)
+- L207 Output
+- L214 4. Encapsulation, Library Privacy (`_`) & Getters/Setters
+- L216 4.1 Crucial Dart Rule: `_` Is File-Scoped (Library-Scoped)!
+- L220 4.2 Controlled Access via Getters & Validating Setters
+- L241 Output
+- L248 5. Inheritance (`extends`), `@override`, & Polymorphism
+- L250 Simple Meaning & Analogy
+- L291 Output
+- L299 6. `extends` vs `implements` vs `mixin` (`with`)
+- L314 6.1 Mixins & Precedence Order (Which Wins?)
+- L334 Output
+- L343 7. Dart 3 Class Modifiers (`base`, `interface`, `final`, `sealed`)
+- L356 8. Value Equality (`==` & `hashCode`) & Callable Objects (`call()`)
+- L383 Output
+- L393 9. Common Beginner Mistakes
+- L401 10. Practice Tasks
+- L456 11. Quick Check & Interview Questions
+- L481 12. Quick Revision & Final Summary
+
+## [D05 05-Collections_and_Data_Structures](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/05-Collections_and_Data_Structures/Readme.md)
+
+- L1 Module 05: Collections & Data Structures
+- L3 Topics Covered
+- L21 1. Introduction: Choosing `List`, `Set`, or `Map`
+- L23 Simple Meaning & Real-Life Analogy
+- L40 2. `List<T>` Step-by-Step
+- L42 2.1 Creating Lists (Growable, Fixed, Generated, Locked)
+- L59 Output
+- L70 2.2 Adding, Removing & Slicing Safely
+- L85 Output
+- L93 3. `Set<T>` & Set Algebra
+- L108 Output
+- L117 4. `Map<K, V>` Patterns (`putIfAbsent`, `update`, Destructuring)
+- L137 Output
+- L146 5. Lazy `Iterable` Evaluation (Crucial Concept!)
+- L148 Simple Meaning
+- L174 Output
+- L185 6. Essential Collection Methods (`.fold` vs `.reduce`, `.whereType`, `.expand`)
+- L213 Output
+- L221 7. Declarative Collection Operators (`if`, `for`, `...`, `...?`)
+- L241 Output
+- L249 8. Sorting & Custom Data Structures
+- L251 8.1 Why `list.sort()` Surprises Beginners
+- L255 8.2 Custom Generic `Stack<T>` (LIFO)
+- L279 Output
+- L286 9. Common Beginner Mistakes
+- L294 10. Practice Tasks
+- L330 11. Quick Check & Interview Questions
+- L355 12. Quick Revision & Final Summary
+
+## [D06 06-Advanced_Language_Features](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/06-Advanced_Language_Features/Readme.md)
+
+- L1 Module 06: Advanced Language Features (Dart 3 Mastery)
+- L3 Topics Covered
+- L22 1. Sound Null Safety Deep Dive
+- L24 Simple Meaning & Why Do We Need It?
+- L39 1.1 Null-Aware Operators Unpacked
+- L50 1.2 Flow Promotion & The Mutable-Field Gotcha
+- L80 Output
+- L89 2. Generics (`<T>` & Bounded Type Parameters)
+- L91 Simple Meaning & Why Do We Need It?
+- L117 Output
+- L126 3. Enhanced Enums
+- L128 Why Do We Need Enhanced Enums?
+- L150 Output
+- L159 4. `extension` Methods vs Dart 3 `extension type`
+- L161 4.1 `extension` Methods (Add Helper Methods to Built-In Classes!)
+- L179 Output
+- L184 4.2 Dart 3 `extension type` (Zero-Cost ID Protection)
+- L208 Output
+- L215 5. Dart 3 Records & Pattern Matching
+- L217 5.1 Records (Returning Multiple Values Cleanly!)
+- L241 Output
+- L247 5.2 Pattern Matching on Lists, Maps & JSON Payloads
+- L266 Output
+- L275 6. `typedef` Aliases & Operator Overloading
+- L299 Output
+- L306 7. Common Beginner Mistakes
+- L314 8. Practice Tasks
+- L357 9. Quick Check & Interview Questions
+- L382 10. Quick Revision & Final Summary
+
+## [D07 07-Error_and_Exception_Handling](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/07-Error_and_Exception_Handling/Readme.md)
+
+- L1 Module 07: Error & Exception Handling
+- L3 Topics Covered
+- L19 1. Introduction: `Exception` vs `Error`
+- L21 Simple Meaning & Real-Life Analogy
+- L34 2. How `try / on / catch / finally` Flows
+- L46 2.1 Minimal Single-Concept Examples
+- L48 Example A: Handling One Known Exception (`try` + `on`)
+- L64 Output
+- L70 Example B: Specific `on` Blocks + `finally` Cleanup
+- L98 Output
+- L109 3. `rethrow` vs `throw e` (Critical Debugging Rule!)
+- L111 Why Do We Need `rethrow`?
+- L144 Output
+- L154 4. Writing Custom Domain Exceptions
+- L185 Output
+- L192 5. Assertions (`assert()`) — Debug-Time Only!
+- L208 6. Modern Alternative: `sealed class Result<T>` (No Hidden Surprises!)
+- L210 Why Do Modern Dart Apps Prefer `Result<T>` Over `throw` for Expected Failures?
+- L246 Output
+- L254 7. Common Beginner Mistakes
+- L263 8. Practice Tasks
+- L313 9. Quick Check & Interview Questions
+- L338 10. Quick Revision & Final Summary
+
+## [D08 08-Asynchronous_Programming](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/08-Asynchronous_Programming/Readme.md)
+
+- L1 Module 08: Asynchronous Programming (`Future`, `async`/`await`, `Stream`)
+- L3 Topics Covered
+- L21 1. Introduction: Why Do We Need Async Programming?
+- L23 Simple Meaning & Real-Life Analogy
+- L36 2. The Dart Event Loop (Visual Trace!)
+- L51 2.1 Execution Order Proof (Step-by-Step!)
+- L66 Output
+- L74 Step-by-Step Trace
+- L81 3. `Future<T>`, `async`, & `await` Unpacked
+- L83 3.1 The 3 States of a `Future<T>`
+- L91 3.2 Writing Clean `async` / `await` Code
+- L114 Output
+- L120 Rule Every Beginner Should Remember
+- L125 4. Sequential vs Parallel `await` (2x Faster Code!)
+- L151 Output (approx. 100ms instead of 200ms!)
+- L161 5. Bridging Legacy Callbacks with `Completer<T>`
+- L181 Output
+- L188 6. `Stream<T>`: Multiple Values Over Time
+- L190 Simple Meaning & Analogy
+- L194 6.1 Single-Subscription vs Broadcast Streams
+- L202 6.2 Creating Streams Declaratively with `async*`, `yield`, & `yield*`
+- L222 Output
+- L230 6.3 Creating Streams Imperatively with `StreamController`
+- L257 Output
+- L266 7. Common Beginner Mistakes
+- L275 8. Practice Tasks
+- L309 9. Quick Check & Interview Questions
+- L334 10. Quick Revision & Final Summary
+
+## [D09 09-Concurrency_Isolates_and_Memory](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/09-Concurrency_Isolates_and_Memory/Readme.md)
+
+- L1 Module 09: Concurrency, Isolates & Memory Management
+- L3 Topics Covered
+- L20 1. Introduction: Why Do We Need Isolates?
+- L22 Simple Meaning & Real-Life Analogy
+- L28 Shared Threads vs Dart Isolates
+- L39 2. Multi-Isolate Architecture Diagram
+- L57 3. `Isolate.run()` — Modern One-Shot Background Work
+- L59 Why `Isolate.run()` Is Awesome
+- L95 Sample Output
+- L106 4. Long-Lived Worker Isolates (`Isolate.spawn` + Ports)
+- L108 When Do You Need `Isolate.spawn` Instead of `Isolate.run`?
+- L154 Output
+- L162 5. Closure Capture Pitfalls & Sendable Objects
+- L177 6. Generational Garbage Collection (How Dart Cleans Memory)
+- L179 Simple Meaning & Analogy
+- L196 6.1 Top 4 Memory Leaks (Even With a Garbage Collector!)
+- L206 7. Common Beginner Mistakes
+- L214 8. Practice Tasks
+- L245 9. Quick Check & Interview Questions
+- L270 10. Quick Revision & Final Summary
+
+## [D10 10-Libraries_Packages_and_Project_Structure](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/10-Libraries_Packages_and_Project_Structure/Readme.md)
+
+- L1 Module 10: Libraries, Packages & Project Structure
+- L3 Topics Covered
+- L20 1. Introduction: Modular Code Without Spaghetti
+- L22 Simple Meaning & Real-Life Analogy
+- L33 2. Library Visibility & Barrel Export Diagram
+- L43 The Golden Visibility Rule in Dart
+- L50 3. Mastering `import` Modifiers
+- L62 3.1 Solving a Real Name Collision With `as`
+- L83 Output
+- L90 4. `export` Barrel Files vs `part` / `part of`
+- L92 4.1 Clean Barrel File (`export`)
+- L107 4.2 `part` and `part of` (Use Only When Required!)
+- L115 5. Standard Dart Package Folder Layout
+- L140 6. `pubspec.yaml` & Caret Versioning (`^1.2.3`)
+- L158 Decoding Semantic Versioning (`MAJOR.MINOR.PATCH`)
+- L166 `pubspec.lock`: Commit or Ignore?
+- L172 7. Pub Workspaces (Dart 3.5+ Monorepos) & Essential CLI Commands
+- L188 Quick CLI Reference
+- L200 8. Common Beginner Mistakes
+- L208 9. Practice Tasks
+- L224 10. Quick Check & Interview Questions
+- L249 11. Quick Revision & Final Summary
+
+## [D11 11-Testing_Debugging_and_Code_Quality](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/11-Testing_Debugging_and_Code_Quality/Readme.md)
+
+- L1 Module 11: Testing, Debugging & Code Quality
+- L3 Topics Covered
+- L20 1. Introduction: Why Automated Testing Matters
+- L22 Simple Meaning & Real-Life Analogy
+- L30 2. The Automated Quality Gate Workflow
+- L42 3. Writing Clean Unit Tests with `package:test`
+- L87 3.1 Why Must Exception Tests Wrap Code in `() => ...`?
+- L97 3.2 Most Useful `package:test` Matchers
+- L109 4. Testing Async Futures & Streams Cleanly
+- L135 5. Test Doubles Explained Simply: Fake vs Stub vs Mock
+- L170 6. Debugging & Strict Static Analysis
+- L172 6.1 Structured Logs (`dart:developer`) vs `print()`
+- L189 6.2 Strict `analysis_options.yaml` Settings
+- L203 6.3 Essential SDK Quality Commands
+- L215 7. Common Beginner Mistakes
+- L223 8. Practice Tasks
+- L266 9. Quick Check & Interview Questions
+- L291 10. Quick Revision & Final Summary
+
+## [D12 12-Professional_Dart_SOLID_and_Patterns](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/dart_programming/12-Professional_Dart_SOLID_and_Patterns/Readme.md)
+
+- L1 Module 12: Professional Dart — Clean Code, SOLID & Design Patterns
+- L3 Topics Covered
+- L25 1. Introduction: Writing Code Humans Love Maintaining
+- L27 Simple Meaning
+- L33 2. Clean Code Quick Habits (Before vs After)
+- L35 Habit 1: Guard Clauses (Avoid Deep Arrow-Head Nesting!)
+- L63 Habit 2: Immutability (`final` + `copyWith`)
+- L68 3. Clean Layered Architecture & Dependency Inversion (Diagram)
+- L82 4. All 5 SOLID Principles Unpacked With Examples
+- L84 4.1 S — Single Responsibility Principle (SRP)
+- L90 4.2 O — Open/Closed Principle (OCP)
+- L122 Output
+- L128 4.3 L — Liskov Substitution Principle (LSP)
+- L134 4.4 I — Interface Segregation Principle (ISP)
+- L148 4.5 D — Dependency Inversion Principle (DIP)
+- L177 Output
+- L184 5. Essential Design Patterns in Idiomatic Dart
+- L186 5.1 Repository + Observer Pattern (Via Broadcast Stream)
+- L193 5.2 Strategy Pattern (Dart Function Shorthand!)
+- L210 Output
+- L216 5.3 Decorator Pattern (Adding Logging Without Touching Core Classes)
+- L258 Output
+- L265 5.4 Why Global Singletons Hurt vs Constructor Injection
+- L271 6. Common Beginner Mistakes
+- L279 7. Practice Tasks
+- L317 8. Quick Check & Interview Questions
+- L342 9. Quick Revision & Final Summary
