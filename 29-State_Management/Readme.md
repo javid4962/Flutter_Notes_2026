@@ -1,5 +1,7 @@
 # State Management in Flutter
 
+[Compare seven implementations of the same cart](../projects/shopping_cart/README.md). Run the shared widget tests before changing any implementation.
+
 ## Topics Covered
 
 ```txt
@@ -126,6 +128,8 @@ flutter pub add provider
 
 ## 3.2 `ChangeNotifierProvider` & `MultiProvider`
 
+> **Assembly note** — Import provider and Flutter widgets. Include the CartModel from the preceding section and your MyApp.
+
 ```dart
 void main() {
   runApp(
@@ -175,6 +179,8 @@ flutter pub add flutter_riverpod
 ```
 
 Wrap the root app with `ProviderScope`:
+
+> **Assembly note** — Import flutter_riverpod and Flutter widgets. Supply MyApp as the child of ProviderScope.
 
 ```dart
 void main() {
