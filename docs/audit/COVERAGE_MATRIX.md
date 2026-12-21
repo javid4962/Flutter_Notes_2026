@@ -378,7 +378,7 @@ Original headings outside fenced blocks with source lines.
 ## [F05 05-StatelessWidget](https://github.com/javid4962/Flutter_Notes_2026/blob/848760e8e1c2160d33cb9fb857b50697af230b1e/05-StatelessWidget/Readme.md)
 
 - L1 `build()`, Immutability, When to Use, `BuildContext`, Passing Data via Constructor
-- L3 Topics: 
+- L3 Topics:
 - L15 1. Introduction
 - L40 2. What is `build()`?
 - L42 Simple Definition

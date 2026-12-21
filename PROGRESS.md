@@ -2,6 +2,19 @@
 
 [Roadmap](docs/roadmap/README.md) · [CODE_VALIDATION](docs/audit/CODE_VALIDATION.md) · [COVERAGE_MATRIX](docs/audit/COVERAGE_MATRIX.md) · [IMPROVEMENT_BACKLOG](docs/audit/IMPROVEMENT_BACKLOG.md) · [MODULE_AUDIT](docs/audit/MODULE_AUDIT.md) · [REPOSITORY_INVENTORY](docs/audit/REPOSITORY_INVENTORY.md) · [TECHNICAL_CORRECTIONS](docs/audit/TECHNICAL_CORRECTIONS.md) · [VERSION_VERIFICATION](docs/audit/VERSION_VERIFICATION.md)
 
+## First implementation pass · 2026-12-21
+
+[QA report](docs/audit/QA_REPORT.md) · [Dart 01 output](docs/audit/DART_01_RUNS.md) · [Dart 02–12 output](docs/audit/DART_02_12_RUNS.md) · [Flutter assembly notes](docs/audit/SNIPPET_TRIAGE.md)
+
+| Work | Evidence | Remaining |
+|---|---|---|
+| Inventory | 211 baseline entries, 59 module heading maps | Full text review, classification and seven evidence-backed scores per module |
+| Roadmap | All original module paths mapped to eight levels | Instructor and career resources |
+| Dart | 93 original entry-point locations exercised, [29-section workshop](dart_programming/01-Dart_Fundamentals/lessons/09-arithmetic-division-and-modulo.md) | Expand other concepts, including remaining D01 sections |
+| Flutter | 76 original entry-point fences screened, 33 assembly notes | Assemble and execute Flutter fences, review platform behavior and expand lessons |
+| Projects | [Shopping cart](projects/shopping_cart/README.md) with seven implementations | 20 additional projects |
+| QA | Local path and pilot checks, three tested packages, cart web build | Device runs, external links, anchor and diagram rendering, minimum and latest SDKs |
+
 ## Completion checklist
 
 - [ ] Verify claims, prerequisites, source links and SDK compatibility.
